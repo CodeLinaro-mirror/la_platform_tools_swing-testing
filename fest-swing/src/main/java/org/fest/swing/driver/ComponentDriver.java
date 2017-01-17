@@ -75,7 +75,7 @@ import org.fest.util.InternalApi;
  * @author Alex Ruiz
  */
 @InternalApi
-public class ComponentDriver {
+public class ComponentDriver<T extends Component> {
   private static final String ENABLED_PROPERTY = "enabled";
   private static final String SIZE_PROPERTY = "size";
   private static final String VISIBLE_PROPERTY = "visible";
@@ -102,7 +102,7 @@ public class ComponentDriver {
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
   @RunsInEDT
-  public void click(@Nonnull Component c) {
+  public void click(@Nonnull T c) {
     checkInEdtEnabledAndShowing(c);
     robot.click(c);
   }
@@ -117,7 +117,7 @@ public class ComponentDriver {
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
   @RunsInEDT
-  public void click(@Nonnull Component c, @Nonnull MouseButton button) {
+  public void click(@Nonnull T c, @Nonnull MouseButton button) {
     click(c, button, 1);
   }
 
@@ -131,7 +131,7 @@ public class ComponentDriver {
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
   @RunsInEDT
-  public void click(@Nonnull Component c, @Nonnull MouseClickInfo mouseClickInfo) {
+  public void click(@Nonnull T c, @Nonnull MouseClickInfo mouseClickInfo) {
     checkNotNull(mouseClickInfo);
     click(c, mouseClickInfo.button(), mouseClickInfo.times());
   }
@@ -144,7 +144,7 @@ public class ComponentDriver {
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
   @RunsInEDT
-  public void doubleClick(@Nonnull Component c) {
+  public void doubleClick(@Nonnull T c) {
     click(c, LEFT_BUTTON, 2);
   }
 
@@ -156,7 +156,7 @@ public class ComponentDriver {
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
   @RunsInEDT
-  public void rightClick(@Nonnull Component c) {
+  public void rightClick(@Nonnull T c) {
     click(c, RIGHT_BUTTON);
   }
 
@@ -171,7 +171,7 @@ public class ComponentDriver {
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
   @RunsInEDT
-  public void click(@Nonnull Component c, @Nonnull MouseButton button, int times) {
+  public void click(@Nonnull T c, @Nonnull MouseButton button, int times) {
     checkNotNull(button);
     checkInEdtEnabledAndShowing(c);
     robot.click(c, button, times);
@@ -186,7 +186,7 @@ public class ComponentDriver {
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
   @RunsInEDT
-  public void click(@Nonnull Component c, @Nonnull Point where) {
+  public void click(@Nonnull T c, @Nonnull Point where) {
     checkInEdtEnabledAndShowing(c);
     robot.click(c, where);
   }
@@ -203,7 +203,7 @@ public class ComponentDriver {
    * @throws AssertionError if the size of the {@code Component} is not equal to the given size.
    */
   @RunsInEDT
-  public void requireSize(@Nonnull Component c, @Nonnull Dimension size) {
+  public void requireSize(@Nonnull T c, @Nonnull Dimension size) {
     assertThat(sizeOf(c)).as(propertyName(c, SIZE_PROPERTY)).isEqualTo(size);
   }
 
@@ -214,7 +214,7 @@ public class ComponentDriver {
    * @throws AssertionError if the {@code Component} is not visible.
    */
   @RunsInEDT
-  public void requireVisible(@Nonnull Component c) {
+  public void requireVisible(@Nonnull T c) {
     assertThat(isVisible(c)).as(visibleProperty(c)).isTrue();
   }
 
@@ -225,7 +225,7 @@ public class ComponentDriver {
    * @throws AssertionError if the {@code Component} is visible.
    */
   @RunsInEDT
-  public void requireNotVisible(@Nonnull Component c) {
+  public void requireNotVisible(@Nonnull T c) {
     assertThat(isVisible(c)).as(visibleProperty(c)).isFalse();
   }
 
@@ -241,7 +241,7 @@ public class ComponentDriver {
    * @throws AssertionError if the {@code Component} does not have input focus.
    */
   @RunsInEDT
-  public void requireFocused(@Nonnull Component c) {
+  public void requireFocused(@Nonnull T c) {
     assertThat(hasFocus(c)).as(requiredFocusedErrorMessage(c)).isTrue();
   }
 
@@ -261,7 +261,7 @@ public class ComponentDriver {
    * @throws AssertionError if the {@code Component} is disabled.
    */
   @RunsInEDT
-  public void requireEnabled(@Nonnull Component c) {
+  public void requireEnabled(@Nonnull T c) {
     assertThat(isEnabled(c)).as(enabledProperty(c)).isTrue();
   }
 
@@ -273,7 +273,7 @@ public class ComponentDriver {
    * @throws WaitTimedOutError if the {@code Component} is never enabled.
    */
   @RunsInEDT
-  public void requireEnabled(@Nonnull Component c, @Nonnull Timeout timeout) {
+  public void requireEnabled(@Nonnull T c, @Nonnull Timeout timeout) {
     pause(untilIsEnabled(c), timeout);
   }
 
@@ -284,7 +284,7 @@ public class ComponentDriver {
    * @throws AssertionError if the {@code Component} is enabled.
    */
   @RunsInEDT
-  public void requireDisabled(@Nonnull Component c) {
+  public void requireDisabled(@Nonnull T c) {
     assertThat(isEnabled(c)).as(enabledProperty(c)).isFalse();
   }
 
@@ -305,7 +305,7 @@ public class ComponentDriver {
    * @see java.awt.event.KeyEvent
    */
   @RunsInEDT
-  public void pressAndReleaseKeys(@Nonnull Component c, @Nonnull int... keyCodes) {
+  public void pressAndReleaseKeys(@Nonnull T c, @Nonnull int... keyCodes) {
     checkNotNull(keyCodes);
     checkInEdtEnabledAndShowing(c);
     focusAndWaitForFocusGain(c);
@@ -326,7 +326,7 @@ public class ComponentDriver {
    * @see java.awt.event.InputEvent
    */
   @RunsInEDT
-  public void pressAndReleaseKey(@Nonnull Component c, @Nonnull KeyPressInfo keyPressInfo) {
+  public void pressAndReleaseKey(@Nonnull T c, @Nonnull KeyPressInfo keyPressInfo) {
     checkNotNull(keyPressInfo);
     pressAndReleaseKey(c, keyPressInfo.keyCode(), keyPressInfo.modifiers());
   }
@@ -345,7 +345,7 @@ public class ComponentDriver {
    * @see java.awt.event.InputEvent
    */
   @RunsInEDT
-  public void pressAndReleaseKey(@Nonnull Component c, int keyCode, @Nonnull int[] modifiers) {
+  public void pressAndReleaseKey(@Nonnull T c, int keyCode, @Nonnull int[] modifiers) {
     focusAndWaitForFocusGain(c);
     robot.pressAndReleaseKey(keyCode, modifiers);
   }
@@ -361,7 +361,7 @@ public class ComponentDriver {
    * @see java.awt.event.KeyEvent
    */
   @RunsInEDT
-  public void pressKey(@Nonnull Component c, int keyCode) {
+  public void pressKey(@Nonnull T c, int keyCode) {
     focusAndWaitForFocusGain(c);
     robot.pressKey(keyCode);
   }
@@ -377,7 +377,7 @@ public class ComponentDriver {
    * @see java.awt.event.KeyEvent
    */
   @RunsInEDT
-  public void releaseKey(@Nonnull Component c, int keyCode) {
+  public void releaseKey(@Nonnull T c, int keyCode) {
     focusAndWaitForFocusGain(c);
     robot.releaseKey(keyCode);
   }
@@ -416,7 +416,7 @@ public class ComponentDriver {
    * @param where the point where to start the drag action.
    */
   @RunsInEDT
-  protected final void drag(@Nonnull Component c, @Nonnull Point where) {
+  protected final void drag(@Nonnull T c, @Nonnull Point where) {
     dragAndDrop.drag(c, where);
   }
 
@@ -433,7 +433,7 @@ public class ComponentDriver {
    * @throws ActionFailedException if there is no drag action in effect.
    */
   @RunsInEDT
-  protected final void drop(@Nonnull Component c, @Nonnull Point where) {
+  protected final void drop(@Nonnull T c, @Nonnull Point where) {
     dragAndDrop.drop(c, where);
   }
 
@@ -444,7 +444,7 @@ public class ComponentDriver {
    * @param c the target {@code Component}.
    * @param where the point to drag over.
    */
-  protected final void dragOver(@Nonnull Component c, @Nonnull Point where) {
+  protected final void dragOver(@Nonnull T c, @Nonnull Point where) {
     dragAndDrop.dragOver(c, where);
   }
 
@@ -462,7 +462,7 @@ public class ComponentDriver {
    * @throws ActionFailedException if something goes wrong.
    */
   @RunsInCurrentThread
-  protected final void performAccessibleActionOf(@Nonnull Component c) {
+  protected final void performAccessibleActionOf(@Nonnull T c) {
     performDefaultAccessibleAction(c);
     robot.waitForIdle();
   }
@@ -483,7 +483,7 @@ public class ComponentDriver {
    * @return {@code true} if the {@code Component} is showing and ready, {@code false} otherwise.
    */
   @RunsInCurrentThread
-  protected final boolean waitForShowing(@Nonnull Component c, long timeout) {
+  protected final boolean waitForShowing(@Nonnull T c, long timeout) {
     // TODO test
     if (robot.isReadyForInput(c)) {
       return true;
@@ -515,7 +515,7 @@ public class ComponentDriver {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @RunsInEDT
-  public @Nonnull JPopupMenu invokePopupMenu(@Nonnull Component c) {
+  public @Nonnull JPopupMenu invokePopupMenu(@Nonnull T c) {
     checkInEdtEnabledAndShowing(c);
     return robot.showPopupMenu(c);
   }
@@ -533,7 +533,7 @@ public class ComponentDriver {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @RunsInEDT
-  public @Nonnull JPopupMenu invokePopupMenu(@Nonnull Component c, @Nonnull Point p) {
+  public @Nonnull JPopupMenu invokePopupMenu(@Nonnull T c, @Nonnull Point p) {
     checkNotNull(p);
     checkInEdtEnabledAndShowing(c);
     return robot.showPopupMenu(c, p);
@@ -586,7 +586,7 @@ public class ComponentDriver {
    * @param p coordinates relative to the given {@code Component}.
    */
   @RunsInEDT
-  protected final void moveMouseIgnoringAnyError(@Nonnull Component c, @Nonnull Point p) {
+  protected final void moveMouseIgnoringAnyError(@Nonnull T c, @Nonnull Point p) {
     moveMouseIgnoringAnyError(c, p.x, p.y);
   }
 
@@ -600,7 +600,7 @@ public class ComponentDriver {
    * @param y vertical coordinate relative to the given {@code Component}.
    */
   @RunsInEDT
-  protected final void moveMouseIgnoringAnyError(@Nonnull Component c, int x, int y) {
+  protected final void moveMouseIgnoringAnyError(@Nonnull T c, int x, int y) {
     try {
       robot.moveMouse(c, x, y);
     } catch (RuntimeException ignored) {
@@ -614,7 +614,7 @@ public class ComponentDriver {
    * @return the font of the given {@code Component}.
    */
   @RunsInEDT
-  public @Nonnull Font fontOf(final @Nonnull Component c) {
+  public @Nonnull Font fontOf(final @Nonnull T c) {
     Font result = execute(new GuiQuery<Font>() {
       @Override
       protected @Nullable Font executeInEDT() {
@@ -631,7 +631,7 @@ public class ComponentDriver {
    * @return the background color of the given {@code Component}.
    */
   @RunsInEDT
-  public @Nonnull Color backgroundOf(final @Nonnull Component c) {
+  public @Nonnull Color backgroundOf(final @Nonnull T c) {
     Color result = execute(new GuiQuery<Color>() {
       @Override
       protected @Nullable
@@ -649,7 +649,7 @@ public class ComponentDriver {
    * @return the foreground color of the given {@code Component}.
    */
   @RunsInEDT
-  public @Nonnull Color foregroundOf(final @Nonnull Component c) {
+  public @Nonnull Color foregroundOf(final @Nonnull T c) {
     Color result = execute(new GuiQuery<Color>() {
       @Override
       protected @Nullable Color executeInEDT() {

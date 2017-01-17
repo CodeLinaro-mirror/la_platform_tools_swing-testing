@@ -75,7 +75,7 @@ import org.fest.util.VisibleForTesting;
  * @author Yvonne Wang
  */
 @InternalApi
-public class JComboBoxDriver extends JComponentDriver {
+public class JComboBoxDriver extends JComponentDriver<JComboBox> {
   private static final String EDITABLE_PROPERTY = "editable";
   private static final String SELECTED_INDEX_PROPERTY = "selectedIndex";
 
@@ -425,6 +425,7 @@ public class JComboBoxDriver extends JComponentDriver {
    * @throws IllegalArgumentException if the given code is not a valid key code.
    * @see java.awt.event.KeyEvent
    */
+  @Override
   @RunsInEDT
   public void pressAndReleaseKeys(@Nonnull JComboBox comboBox, @Nonnull int... keyCodes) {
     checkNotNull(keyCodes);

@@ -53,7 +53,7 @@ import org.fest.util.InternalApi;
  * @author Yvonne Wang
  */
 @InternalApi
-public class JComponentDriver extends ContainerDriver {
+public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
   private static final String TOOL_TIP_TEXT_PROPERTY = "toolTipText";
 
   /**
@@ -79,7 +79,7 @@ public class JComponentDriver extends ContainerDriver {
    * @param r the visible {@code Rectangle}.
    */
   @RunsInCurrentThread
-  protected final void scrollToVisible(@Nonnull JComponent c, @Nonnull Rectangle r) {
+  protected final void scrollToVisible(@Nonnull T c, @Nonnull Rectangle r) {
     // From Abbot:
     // Ideally, we'd use scrollBar commands to effect the scrolling, but that gets really complicated for no real gain
     // in function. Fortunately, Swing's Scrollable makes for a simple solution.
@@ -124,7 +124,7 @@ public class JComponentDriver extends ContainerDriver {
    *         {@code Rectangle}.
    */
   @RunsInCurrentThread
-  protected final boolean isVisible(@Nonnull JComponent c, @Nonnull Point p) {
+  protected final boolean isVisible(@Nonnull T c, @Nonnull Point p) {
     return c.getVisibleRect().contains(p);
   }
 
@@ -188,7 +188,7 @@ public class JComponentDriver extends ContainerDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireToolTip(@Nonnull JComponent c, @Nonnull Pattern pattern) {
+  public void requireToolTip(@Nonnull T c, @Nonnull Pattern pattern) {
     verifyThat(toolTipOf(c)).as(propertyName(c, TOOL_TIP_TEXT_PROPERTY)).matches(pattern);
   }
 
@@ -202,7 +202,7 @@ public class JComponentDriver extends ContainerDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public @Nullable Object clientProperty(@Nonnull JComponent c, @Nonnull Object key) {
+  public @Nullable Object clientProperty(@Nonnull T c, @Nonnull Object key) {
     return clientPropertyIn(c, checkNotNull(key));
   }
 
