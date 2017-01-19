@@ -43,14 +43,17 @@ final class WindowChildrenFinder implements ChildrenFinderStrategy {
   }
 
   @RunsInCurrentThread
-  private @Nonnull Collection<Component> ownedWindows(Window w) {
-    return windows(w.getOwnedWindows());
-  }
-
-  private @Nonnull Collection<Component> windows(@Nonnull Component[] windows) {
+  private @Nonnull Collection<Component> ownedWindows(@Nonnull Window w) {
+    Component[] windows = w.getOwnedWindows();
     if (isNullOrEmpty(windows)) {
       return emptyList();
     }
-    return newArrayList(windows);
+    Collection<Component> windowsList = newArrayList();
+    for (Component c : windows) {
+      if (c.isDisplayable()) {
+        windowsList.add(c);
+      }
+    }
+    return windowsList;
   }
 }

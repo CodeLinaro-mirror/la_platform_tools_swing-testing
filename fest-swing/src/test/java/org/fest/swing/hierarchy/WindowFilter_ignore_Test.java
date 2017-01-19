@@ -15,11 +15,10 @@
 package org.fest.swing.hierarchy;
 
 import static org.fest.assertions.Assertions.assertThat;
-import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.builder.JButtons.button;
 import static org.fest.swing.test.builder.JDialogs.dialog;
 
-import java.awt.Component;
+import java.awt.*;
 
 import javax.swing.JDialog;
 
@@ -27,6 +26,7 @@ import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
 import org.fest.swing.test.swing.TestDialog;
 import org.fest.swing.test.swing.TestWindow;
+import org.junit.Assert;
 import org.junit.Test;
 
 /**
@@ -56,20 +56,45 @@ public class WindowFilter_ignore_Test extends WindowFilter_TestCase {
 
   @Test
   public void should_ignore_children_of_shared_invisible_Frame() {
-    JDialog dialog = dialog().createNew();
-    addToImplicitlyIgnoredMap(dialog);
-    ignore(filter, dialog.getOwner());
-    assertThat(allIgnored()).containsOnly(dialog);
+    JDialog dialog1 = dialog().createNew();
+    addToImplicitlyIgnoredMap(dialog1);
+
+    JDialog dialog2 = dialog().createNew();
+    addToImplicitlyIgnoredMap(dialog2);
+
+    try {
+      Window ownerWindow = dialog1.getOwner();
+      Assert.assertEquals(ownerWindow, dialog2.getOwner());
+
+      ignore(filter, ownerWindow);
+      assertThat(allIgnored()).isEmpty();
+
+      dialog1.setVisible(true);
+      dialog2.setVisible(true);
+
+      ignore(filter, ownerWindow);
+      assertThat(allIgnored()).containsOnly(dialog1, dialog2);
+
+      dialog1.dispose();
+      filter.ignored.clear();
+      ignore(filter, ownerWindow);
+      assertThat(allIgnored()).containsOnly(dialog2);
+
+      dialog2.dispose();
+      filter.ignored.clear();
+      ignore(filter, ownerWindow);
+      assertThat(allIgnored()).isEmpty();
+    }
+    finally {
+      dialog1.dispose();
+      dialog2.dispose();
+    }
+
     assertThatNoComponentsAreImplicitlyIgnored();
   }
 
   @RunsInEDT
   private static void ignore(final WindowFilter filter, final Component c) {
-    execute(new GuiTask() {
-      @Override
-      protected void executeInEDT() {
-        filter.ignore(c);
-      }
-    });
+    GuiTask.execute(() -> filter.ignore(c));
   }
 }
