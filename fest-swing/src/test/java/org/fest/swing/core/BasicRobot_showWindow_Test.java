@@ -15,7 +15,6 @@
 package org.fest.swing.core;
 
 import static org.fest.assertions.Assertions.assertThat;
-import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.CommonAssertions.failWhenExpectingException;
 import static org.fest.util.Strings.concat;
 
@@ -23,12 +22,9 @@ import java.util.logging.Logger;
 
 import javax.swing.JFrame;
 
-import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
 import org.fest.swing.exception.WaitTimedOutError;
-import org.fest.swing.test.core.EDTSafeTestCase;
-import org.junit.After;
-import org.junit.Before;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.junit.Test;
 
 /**
@@ -37,25 +33,13 @@ import org.junit.Test;
  * @author Yvonne Wang
  * @author Alex Ruiz
  */
-public class BasicRobot_showWindow_Test extends EDTSafeTestCase {
+public class BasicRobot_showWindow_Test extends RobotBasedTestCase {
   private static final Logger LOGGER = Logger.getAnonymousLogger();
-
-  private BasicRobot robot;
-
-  @Before
-  public void setUp() {
-    robot = (BasicRobot) BasicRobot.robotWithNewAwtHierarchy();
-  }
-
-  @After
-  public void tearDown() {
-    robot.cleanUp();
-  }
 
   @Test
   public void should_throw_error_if_window_never_shown() {
     try {
-      AlwaysInvisibleFrame window = AlwaysInvisibleFrame.createNew();
+      AlwaysInvisibleFrame window = GuiQuery.get(() -> new AlwaysInvisibleFrame());
       LOGGER.info(concat("Waiting for ", AlwaysInvisibleFrame.class.getSimpleName(), " to show up"));
       robot.showWindow(window);
       failWhenExpectingException();
@@ -65,16 +49,6 @@ public class BasicRobot_showWindow_Test extends EDTSafeTestCase {
   }
 
   private static class AlwaysInvisibleFrame extends JFrame {
-    @RunsInEDT
-    static AlwaysInvisibleFrame createNew() {
-      return execute(new GuiQuery<AlwaysInvisibleFrame>() {
-        @Override
-        protected AlwaysInvisibleFrame executeInEDT() {
-          return new AlwaysInvisibleFrame();
-        }
-      });
-    }
-
     @Override
     public void setVisible(boolean b) {
       super.setVisible(false);

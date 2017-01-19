@@ -20,11 +20,9 @@ import static org.fest.swing.query.ComponentVisibleQuery.isVisible;
 import static org.fest.swing.test.task.ComponentSetVisibleTask.hide;
 import static org.fest.swing.timing.Pause.pause;
 
-import org.fest.swing.test.core.EDTSafeTestCase;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.fest.swing.test.swing.TestWindow;
 import org.fest.swing.timing.Condition;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
 
 /**
@@ -33,20 +31,13 @@ import org.junit.Test;
  * @author Yvonne Wang
  * @author Alex Ruiz
  */
-public class BasicRobot_closeWindow_Test extends EDTSafeTestCase {
-  private BasicRobot robot;
+public class BasicRobot_closeWindow_Test extends RobotBasedTestCase {
   private TestWindow w;
 
-  @Before
-  public void setUp() {
-    robot = (BasicRobot) BasicRobot.robotWithNewAwtHierarchy();
+  @Override
+  public void onSetUp() {
     w = TestWindow.createNewWindow(getClass());
     w.display();
-  }
-
-  @After
-  public void tearDown() {
-    robot.cleanUp();
   }
 
   @Test

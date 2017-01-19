@@ -25,9 +25,7 @@ import java.awt.Dimension;
 import javax.swing.JWindow;
 
 import org.fest.swing.edt.GuiQuery;
-import org.fest.swing.test.core.EDTSafeTestCase;
-import org.junit.After;
-import org.junit.Before;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.junit.Test;
 
 /**
@@ -36,18 +34,7 @@ import org.junit.Test;
  * @author Yvonne Wang
  * @author Alex Ruiz
  */
-public class BasicRobot_showWindowBySizeAndPacking_Test extends EDTSafeTestCase {
-  private BasicRobot robot;
-
-  @Before
-  public void setUp() {
-    robot = (BasicRobot) BasicRobot.robotWithNewAwtHierarchy();
-  }
-
-  @After
-  public void tearDown() {
-    robot.cleanUp();
-  }
+public class BasicRobot_showWindowBySizeAndPacking_Test extends RobotBasedTestCase {
 
   @Test
   public void should_not_pack_window_as_specified() {

@@ -16,7 +16,6 @@ package org.fest.swing.awt;
 
 import static org.fest.assertions.Assertions.assertThat;
 import static org.fest.swing.core.BasicRobot.robotWithNewAwtHierarchy;
-import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.query.ContainerInsetsQuery.insetsOf;
 
 import java.awt.Container;
@@ -58,32 +57,17 @@ public class AWT_insetsFromContainer_Test {
 
   @Test
   public void should_return_empty_insets_if_container_insets_is_null() {
-    TestWindow window = WindowWithNullInsets.createNew();
+    TestWindow window = GuiQuery.get(() -> new WindowWithNullInsets());
     Insets insets = insetsFrom(window);
     assertThat(insets).isEqualTo(EMPTY_INSETS);
   }
 
   @RunsInEDT
   private static Insets insetsFrom(final Container c) {
-    return execute(new GuiQuery<Insets>() {
-      @Override
-      protected Insets executeInEDT() {
-        return AWT.insetsFrom(c);
-      }
-    });
+    return GuiQuery.get(() -> AWT.insetsFrom(c));
   }
 
   private static class WindowWithNullInsets extends TestWindow {
-    @RunsInEDT
-    static WindowWithNullInsets createNew() {
-      return execute(new GuiQuery<WindowWithNullInsets>() {
-        @Override
-        protected WindowWithNullInsets executeInEDT() {
-          return new WindowWithNullInsets();
-        }
-      });
-    }
-
     private WindowWithNullInsets() {
       super(AWT_insetsFromContainer_Test.class);
     }
