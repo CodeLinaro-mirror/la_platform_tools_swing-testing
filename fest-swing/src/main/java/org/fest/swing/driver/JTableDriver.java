@@ -537,7 +537,7 @@ public class JTableDriver extends JComponentDriver {
       @Nullable Description description) {
     String descriptionValue = description != null ? description.value() : null;
     String message = descriptionValue == null ? "" : String.format("[%s] ", descriptionValue);
-    fail(message + String.format("expected:<%s> but was<%s>", Arrays.format(expected), Arrays.format(actual)));
+    fail(message + String.format("expected:<%s> but was:<%s>", Arrays.format(expected), Arrays.format(actual)));
   }
 
   /**
