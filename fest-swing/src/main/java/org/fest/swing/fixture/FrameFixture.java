@@ -19,13 +19,10 @@ import java.awt.Frame;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import org.fest.swing.core.BasicRobot;
 import org.fest.swing.core.Robot;
 import org.fest.swing.driver.FrameDriver;
 import org.fest.swing.exception.ActionFailedException;
 import org.fest.swing.exception.ComponentLookupException;
-
-import static org.fest.util.Preconditions.checkNotNull;
 
 /**
  * Supports functional testing of {@code Frame}s.
@@ -35,17 +32,6 @@ import static org.fest.util.Preconditions.checkNotNull;
  */
 public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, FrameDriver> implements
     FrameLikeFixture<FrameFixture> {
-  /**
-   * Creates a new {@link FrameFixture}. This constructor creates a new {@link Robot} containing the current AWT
-   * hierarchy.
-   *
-   * @param target the {@code Frame} to be managed by this fixture.
-   * @throws NullPointerException if the given frame is {@code null}.
-   * @see BasicRobot#robotWithCurrentAwtHierarchy()
-   */
-  public FrameFixture(@Nonnull Frame target) {
-    super(FrameFixture.class, checkNotNull(target));
-  }
 
   /**
    * Creates a new {@link FrameFixture}.
@@ -70,18 +56,6 @@ public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, Fra
    */
   public FrameFixture(@Nonnull Robot robot, @Nullable String name) {
     super(FrameFixture.class, robot, name, Frame.class);
-  }
-
-  /**
-   * Creates a new {@link FrameFixture}. This constructor creates a new {@link Robot} containing the current AWT
-   * hierarchy.
-   *
-   * @param name the name of the {@code Frame} to find.
-   * @throws ComponentLookupException if a {@code Frame} having a matching name could not be found.
-   * @throws ComponentLookupException if more than one {@code Frame} having a matching name is found.
-   */
-  public FrameFixture(@Nullable String name) {
-    super(FrameFixture.class, name, Frame.class);
   }
 
   @Override

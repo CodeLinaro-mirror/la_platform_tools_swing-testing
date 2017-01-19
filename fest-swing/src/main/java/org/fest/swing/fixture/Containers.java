@@ -44,14 +44,15 @@ public final class Containers {
    * <strong>Note:</strong>This method creates a new {@link Robot}. When using this method, please do not create any
    * additional instances of {@code Robot}. Only one instance of {@code Robot} can exist per test class.
    * </p>
-   * 
+   *
+   * @param robot performs user events on the given window and verifies expected output.
    * @param contentPane the {@code Container} to use as content pane for the {@code JFrame} to create.
    * @return the created {@code FrameFixture}.
    * @see #frameFor(Container)
    */
   @RunsInEDT
-  public static @Nonnull FrameFixture showInFrame(@Nonnull Container contentPane) {
-    FrameFixture frameFixture = frameFixtureFor(contentPane);
+  public static @Nonnull FrameFixture showInFrame(@Nonnull Robot robot, @Nonnull Container contentPane) {
+    FrameFixture frameFixture = frameFixtureFor(robot, contentPane);
     frameFixture.show();
     return frameFixture;
   }
@@ -64,14 +65,15 @@ public final class Containers {
    * <strong>Note:</strong>This method creates a new {@link Robot}. When using this method, please do not create any
    * additional instances of {@code Robot}. Only one instance of {@code Robot} can exist per test class.
    * </p>
-   * 
+   *
+   * @param robot performs user events on the given window and verifies expected output.
    * @param contentPane the {@code Container} to use as content pane for the {@code JFrame} to create.
    * @return the created {@code FrameFixture}.
    * @see #frameFor(Container)
    */
   @RunsInEDT
-  public static @Nonnull FrameFixture frameFixtureFor(@Nonnull Container contentPane) {
-    return new FrameFixture(frameFor(contentPane));
+  public static @Nonnull FrameFixture frameFixtureFor(@Nonnull Robot robot, @Nonnull Container contentPane) {
+    return new FrameFixture(robot, frameFor(contentPane));
   }
 
   /**

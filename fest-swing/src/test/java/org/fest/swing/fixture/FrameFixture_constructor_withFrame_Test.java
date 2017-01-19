@@ -19,8 +19,7 @@ import static org.fest.swing.test.builder.JFrames.frame;
 
 import java.awt.Frame;
 
-import org.fest.swing.test.core.EDTSafeTestCase;
-import org.junit.After;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.junit.Test;
 
 /**
@@ -28,11 +27,11 @@ import org.junit.Test;
  *
  * @author Alex Ruiz
  */
-public class FrameFixture_constructor_withFrame_Test extends EDTSafeTestCase {
+public class FrameFixture_constructor_withFrame_Test extends RobotBasedTestCase {
   private FrameFixture fixture;
 
-  @After
-  public void tearDown() {
+  @Override
+  public void onTearDown() {
     if (fixture != null) {
       fixture.cleanUp();
     }
@@ -41,13 +40,13 @@ public class FrameFixture_constructor_withFrame_Test extends EDTSafeTestCase {
   @Test
   public void should_create_new_Robot_and_use_given_frame_as_target() {
     Frame target = frame().createNew();
-    fixture = new FrameFixture(target);
+    fixture = new FrameFixture(robot, target);
     assertThat(fixture.robot()).isNotNull();
     assertThat(fixture.target()).isSameAs(target);
   }
 
   @Test(expected = NullPointerException.class)
   public void should_throw_error_if_Frame_is_null() {
-    fixture = new FrameFixture((Frame) null);
+    fixture = new FrameFixture(robot, (Frame) null);
   }
 }

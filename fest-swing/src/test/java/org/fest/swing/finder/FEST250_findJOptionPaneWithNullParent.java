@@ -14,19 +14,14 @@
  */
 package org.fest.swing.finder;
 
-import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.finder.JOptionPaneFinder.findOptionPane;
 
 import javax.swing.JOptionPane;
 
-import org.fest.swing.core.BasicRobot;
-import org.fest.swing.core.Robot;
 import org.fest.swing.edt.GuiQuery;
 import org.fest.swing.fixture.JOptionPaneFixture;
-import org.fest.swing.test.core.EDTSafeTestCase;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.fest.swing.test.swing.JOptionPaneLauncher;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
 
 /**
@@ -34,24 +29,11 @@ import org.junit.Test;
  * 
  * @author Alex Ruiz
  */
-public class FEST250_findJOptionPaneWithNullParent extends EDTSafeTestCase {
-  private Robot robot;
+public class FEST250_findJOptionPaneWithNullParent extends RobotBasedTestCase {
 
-  @Before
-  public void setUp() {
-    JOptionPane optionPane = execute(new GuiQuery<JOptionPane>() {
-      @Override
-      protected JOptionPane executeInEDT() {
-        return new JOptionPane("Hello World!");
-      }
-    });
-    JOptionPaneLauncher.launch(optionPane);
-    robot = BasicRobot.robotWithCurrentAwtHierarchy();
-  }
-
-  @After
-  public void tearDown() {
-    robot.cleanUp();
+  @Override
+  public void onSetUp() {
+    JOptionPaneLauncher.launch(GuiQuery.get(() -> new JOptionPane("Hello World!")));
   }
 
   @Test

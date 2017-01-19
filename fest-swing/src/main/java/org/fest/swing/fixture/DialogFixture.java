@@ -19,12 +19,9 @@ import java.awt.Dialog;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import org.fest.swing.core.BasicRobot;
 import org.fest.swing.core.Robot;
 import org.fest.swing.driver.DialogDriver;
 import org.fest.swing.exception.ComponentLookupException;
-
-import static org.fest.util.Preconditions.checkNotNull;
 
 /**
  * Supports functional testing of {@code Dialog}s.
@@ -32,18 +29,6 @@ import static org.fest.util.Preconditions.checkNotNull;
  * @author Alex Ruiz
  */
 public class DialogFixture extends AbstractWindowFixture<DialogFixture, Dialog, DialogDriver> {
-  /**
-   * Creates a new {@link DialogFixture}. This constructor creates a new {@link Robot} containing the current AWT
-   * hierarchy.
-   *
-   * @param target the {@code Dialog} to be managed by this fixture.
-   * @throws NullPointerException if {@code target} is {@code null}.
-   * @see BasicRobot#robotWithCurrentAwtHierarchy()
-   */
-  public DialogFixture(@Nonnull Dialog target) {
-    super(DialogFixture.class, checkNotNull(target));
-  }
-
   /**
    * Creates a new {@link DialogFixture}.
    *
@@ -67,19 +52,6 @@ public class DialogFixture extends AbstractWindowFixture<DialogFixture, Dialog, 
    */
   public DialogFixture(@Nonnull Robot robot, @Nullable String dialogName) {
     super(DialogFixture.class, robot, dialogName, Dialog.class);
-  }
-
-  /**
-   * Creates a new {@link DialogFixture}. This constructor creates a new {@link Robot} containing the current AWT
-   * hierarchy.
-   *
-   * @param dialogName the name of the {@code Dialog} to find.
-   * @throws ComponentLookupException if a {@code Dialog} having a matching name could not be found.
-   * @throws ComponentLookupException if more than one {@code Dialog} having a matching name is found.
-   * @see BasicRobot#robotWithCurrentAwtHierarchy()
-   */
-  public DialogFixture(@Nullable String dialogName) {
-    super(DialogFixture.class, dialogName, Dialog.class);
   }
 
   @Override

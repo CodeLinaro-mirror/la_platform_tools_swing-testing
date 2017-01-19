@@ -19,8 +19,7 @@ import static org.fest.swing.test.builder.JFrames.frame;
 
 import java.awt.Frame;
 
-import org.fest.swing.test.core.EDTSafeTestCase;
-import org.junit.After;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.junit.Test;
 
 /**
@@ -28,11 +27,11 @@ import org.junit.Test;
  *
  * @author Alex Ruiz
  */
-public class FrameFixture_constructor_withName_Test extends EDTSafeTestCase {
+public class FrameFixture_constructor_withName_Test extends RobotBasedTestCase {
   private FrameFixture fixture;
 
-  @After
-  public void tearDown() {
+  @Override
+  public void onTearDown() {
     if (fixture != null) {
       fixture.cleanUp();
     }
@@ -43,7 +42,7 @@ public class FrameFixture_constructor_withName_Test extends EDTSafeTestCase {
     Frame target = frame().withName("frame")
                           .withTitle(getClass().getSimpleName())
                           .createAndShow();
-    fixture = new FrameFixture("frame");
+    fixture = new FrameFixture(robot, "frame");
     assertThat(fixture.robot()).isNotNull();
     assertThat(fixture.target()).isSameAs(target);
   }

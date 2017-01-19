@@ -17,7 +17,6 @@ package org.fest.swing.fixture;
 import static java.awt.GridBagConstraints.REMAINDER;
 import static javax.swing.BorderFactory.createEmptyBorder;
 import static org.fest.assertions.Assertions.assertThat;
-import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -30,7 +29,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 import org.fest.swing.edt.GuiQuery;
-import org.junit.Before;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.junit.Test;
 
 /**
@@ -38,47 +37,34 @@ import org.junit.Test;
  *
  * @author Alex Ruiz
  */
-public class Containers_Test {
+public class Containers_Test extends RobotBasedTestCase{
   private MyPanel panel;
+  private FrameFixture frameFixture;
 
-  @Before
-  public void setUp() {
-    panel = execute(new GuiQuery<MyPanel>() {
-      @Override
-      protected MyPanel executeInEDT() {
-        return new MyPanel();
-      }
-    });
+  @Override
+  public void onSetUp() {
+    panel = GuiQuery.get(() -> new MyPanel());
+  }
+
+  @Override
+  public void onTearDown() {
+    if (frameFixture != null) {
+      frameFixture.cleanUp();
+    }
   }
 
   @Test
   public void should_show_container_in_JFrame() {
-    FrameFixture frameFixture = null;
-    try {
-      frameFixture = Containers.showInFrame(panel);
-      frameFixture.requireShowing();
-      assertThat(frameFixture.target()).isNotNull();
-    } finally {
-      cleanUp(frameFixture);
-    }
+    frameFixture = Containers.showInFrame(robot, panel);
+    frameFixture.requireShowing();
+    assertThat(frameFixture.target()).isNotNull();
   }
 
   @Test
   public void should_place_Container_in_JFrame_without_showing() {
-    FrameFixture frameFixture = null;
-    try {
-      frameFixture = Containers.frameFixtureFor(panel);
+      frameFixture = Containers.frameFixtureFor(robot, panel);
       frameFixture.requireNotVisible();
       assertThat(frameFixture.target()).isNotNull();
-    } finally {
-      cleanUp(frameFixture);
-    }
-  }
-
-  private void cleanUp(FrameFixture frameFixture) {
-    if (frameFixture != null) {
-      frameFixture.cleanUp();
-    }
   }
 
   private static class MyPanel extends JPanel {

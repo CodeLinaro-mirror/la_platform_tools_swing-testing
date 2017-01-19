@@ -19,8 +19,7 @@ import static org.fest.swing.test.builder.JDialogs.dialog;
 
 import java.awt.Dialog;
 
-import org.fest.swing.test.core.EDTSafeTestCase;
-import org.junit.After;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.junit.Test;
 
 /**
@@ -29,11 +28,12 @@ import org.junit.Test;
  * @author Alex Ruiz
  * @author Yvonne Wang
  */
-public class DialogFixture_constructor_withDialog_Test extends EDTSafeTestCase {
+public class DialogFixture_constructor_withDialog_Test extends RobotBasedTestCase {
   private DialogFixture fixture;
 
-  @After
-  public void tearDown() {
+
+  @Override
+  public void onTearDown() {
     if (fixture != null) {
       fixture.cleanUp();
     }
@@ -42,13 +42,13 @@ public class DialogFixture_constructor_withDialog_Test extends EDTSafeTestCase {
   @Test
   public void should_create_new_Robot_and_use_given_dialog_as_target() {
     Dialog target = dialog().createNew();
-    fixture = new DialogFixture(target);
+    fixture = new DialogFixture(robot, target);
     assertThat(fixture.robot()).isNotNull();
     assertThat(fixture.target()).isSameAs(target);
   }
 
   @Test(expected = NullPointerException.class)
   public void should_throw_error_if_dialog_is_null() {
-    fixture = new DialogFixture((Dialog) null);
+    fixture = new DialogFixture(robot, (Dialog) null);
   }
 }

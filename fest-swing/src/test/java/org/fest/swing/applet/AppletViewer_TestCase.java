@@ -23,29 +23,36 @@ import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
 import org.fest.swing.edt.GuiTask;
 import org.fest.swing.fixture.FrameFixture;
-import org.fest.swing.test.core.EDTSafeTestCase;
+import org.fest.swing.test.core.RobotBasedTestCase;
 import org.fest.swing.test.swing.TestApplet;
 import org.fest.swing.timing.Condition;
-import org.junit.After;
-import org.junit.Before;
 
 /**
  * Base class for GUI tests for {@link AppletViewer}.
  * 
  * @author Alex Ruiz
  */
-public abstract class AppletViewer_TestCase extends EDTSafeTestCase {
+public abstract class AppletViewer_TestCase extends RobotBasedTestCase {
   TestApplet applet;
   FrameFixture fixture; // TODO should not depend on fixture
   AppletViewer viewer;
 
-  @Before
-  public final void setUp() {
+  @Override
+  public final void onSetUp() {
     applet = createApplet();
     viewer = createViewer();
-    fixture = new FrameFixture(viewer);
+    fixture = new FrameFixture(robot, viewer);
     fixture.show();
     assertThatIsInitializedAndStarted(applet);
+  }
+
+  @Override
+  public final void onTearDown() {
+    unloadAppletIn(viewer);
+    assertThatAppletIsStoppedAndDestroyed();
+    if (fixture != null) {
+      fixture.cleanUp();
+    }
   }
 
   @RunsInEDT
@@ -72,13 +79,6 @@ public abstract class AppletViewer_TestCase extends EDTSafeTestCase {
         assertThat(applet.started()).isTrue();
       }
     });
-  }
-
-  @After
-  public final void tearDown() {
-    unloadAppletIn(viewer);
-    assertThatAppletIsStoppedAndDestroyed();
-    fixture.cleanUp();
   }
 
   @RunsInEDT

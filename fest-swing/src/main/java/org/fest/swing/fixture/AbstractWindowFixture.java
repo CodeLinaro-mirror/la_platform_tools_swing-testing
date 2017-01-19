@@ -14,8 +14,6 @@
  */
 package org.fest.swing.fixture;
 
-import static org.fest.swing.core.BasicRobot.robotWithCurrentAwtHierarchy;
-
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Window;
@@ -23,7 +21,6 @@ import java.awt.Window;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import org.fest.swing.core.BasicRobot;
 import org.fest.swing.core.Robot;
 import org.fest.swing.driver.ComponentDriver;
 import org.fest.swing.driver.WindowDriver;
@@ -43,20 +40,6 @@ import org.fest.swing.lock.ScreenLock;
  */
 public abstract class AbstractWindowFixture<S, C extends Window, D extends WindowDriver> extends
     AbstractContainerFixture<S, C, D> implements WindowLikeContainerFixture<S>, JPopupMenuInvokerFixture {
-  /**
-   * Creates a new {@link AbstractWindowFixture}. This constructor creates a new {@link Robot} containing the current AWT
-   * hierarchy.
-   *
-   * @param selfType the "self type."
-   * @param type the type of {@code Window} to find using the created {@code Robot}.
-   * @throws NullPointerException if the given {@code Window} type is {@code null}.
-   * @throws ComponentLookupException if a {@code Window} having a matching type could not be found.
-   * @throws ComponentLookupException if more than one {@code Window} having a matching type is found.
-   * @see BasicRobot#robotWithCurrentAwtHierarchy()
-   */
-  public AbstractWindowFixture(@Nonnull Class<S> selfType, @Nonnull Class<? extends C> type) {
-    this(selfType, robotWithCurrentAwtHierarchy(), type);
-  }
 
   /**
    * Creates a new {@link AbstractWindowFixture}.
@@ -74,22 +57,6 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
   }
 
   /**
-   * Creates a new {@link AbstractWindowFixture}. This constructor creates a new {@link Robot} containing the current AWT
-   * hierarchy.
-   *
-   * @param selfType the "self type."
-   * @param name the name of the {@code Window} to find.
-   * @param type the type of {@code Window} to find using the created {@code Robot}.
-   * @throws NullPointerException if the given {@code Window} type is {@code null}.
-   * @throws ComponentLookupException if a {@code Window} having a matching name could not be found.
-   * @throws ComponentLookupException if more than one {@code Window} having a matching name is found.
-   * @see BasicRobot#robotWithCurrentAwtHierarchy()
-   */
-  public AbstractWindowFixture(@Nonnull Class<S> selfType, @Nullable String name, @Nonnull Class<? extends C> type) {
-    this(selfType, robotWithCurrentAwtHierarchy(), name, type);
-  }
-
-  /**
    * Creates a new {@link AbstractWindowFixture}.
    *
    * @param selfType the "self type."
@@ -104,18 +71,6 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
   public AbstractWindowFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nullable String name,
       @Nonnull Class<? extends C> type) {
     super(selfType, robot, name, type);
-  }
-
-  /**
-   * Creates a new {@link AbstractWindowFixture}. This constructor creates a new {@link Robot} containing the current AWT
-   * hierarchy.
-   *
-   * @param selfType the "self type."
-   * @param target the {@code Window} to be managed by this fixture.
-   * @throws NullPointerException if the given target {@code Window} is {@code null}.
-   */
-  public AbstractWindowFixture(@Nonnull Class<S> selfType, @Nonnull C target) {
-    this(selfType, robotWithCurrentAwtHierarchy(), target);
   }
 
   /**
