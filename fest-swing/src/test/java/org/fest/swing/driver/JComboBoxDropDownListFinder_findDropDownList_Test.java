@@ -51,6 +51,11 @@ public class JComboBoxDropDownListFinder_findDropDownList_Test extends RobotBase
     robot.showWindow(window);
   }
 
+  @Override
+  protected void onTearDown() {
+    window.destroy();
+  }
+
   @Test
   public void should_find_drop_down_list() {
     showJComboBoxDropDownList();
@@ -79,12 +84,7 @@ public class JComboBoxDropDownListFinder_findDropDownList_Test extends RobotBase
 
   @RunsInEDT
   private void showJComboBoxDropDownList() {
-    execute(new GuiTask() {
-      @Override
-      protected void executeInEDT() {
-        window.comboBox.showPopup();
-      }
-    });
+    GuiTask.execute(() -> window.comboBox.showPopup());
     robot.waitForIdle();
   }
 
@@ -121,12 +121,7 @@ public class JComboBoxDropDownListFinder_findDropDownList_Test extends RobotBase
 
     @RunsInEDT
     static MyWindow createNew() {
-      return execute(new GuiQuery<MyWindow>() {
-        @Override
-        protected MyWindow executeInEDT() {
-          return new MyWindow();
-        }
-      });
+      return GuiQuery.get(() -> new MyWindow());
     }
 
     private MyWindow() {

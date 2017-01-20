@@ -35,8 +35,13 @@ public class JLabelMatcher_matches_byTextAndShowing_Test extends SequentialEDTSa
   @Test
   public void should_return_true_if_JLabel_is_showing_and_text_is_equal_to_expected() {
     MyWindow window = MyWindow.createAndShow();
-    JLabelMatcher matcher = JLabelMatcher.withText("Hello").andShowing();
-    assertThat(matcher.matches(window.label)).isTrue();
+    try {
+      JLabelMatcher matcher = JLabelMatcher.withText("Hello").andShowing();
+      assertThat(matcher.matches(window.label)).isTrue();
+    }
+    finally {
+      window.destroy();
+    }
   }
 
   @Test
@@ -49,8 +54,13 @@ public class JLabelMatcher_matches_byTextAndShowing_Test extends SequentialEDTSa
   @Test
   public void should_return_false_if_JLabel_is_showing_and_text_is_not_equal_to_expected() {
     MyWindow window = MyWindow.createAndShow();
-    JLabelMatcher matcher = JLabelMatcher.withText("Bye").andShowing();
-    assertThat(matcher.matches(window.label)).isFalse();
+    try {
+      JLabelMatcher matcher = JLabelMatcher.withText("Bye").andShowing();
+      assertThat(matcher.matches(window.label)).isFalse();
+    }
+    finally {
+      window.destroy();
+    }
   }
 
   @Test
@@ -63,12 +73,7 @@ public class JLabelMatcher_matches_byTextAndShowing_Test extends SequentialEDTSa
   private static class MyWindow extends TestWindow {
     @RunsInEDT
     static MyWindow createAndShow() {
-      return execute(new GuiQuery<MyWindow>() {
-        @Override
-        protected MyWindow executeInEDT() {
-          return display(new MyWindow());
-        }
-      });
+      return GuiQuery.get(() -> display(new MyWindow()));
     }
 
     final JLabel label = new JLabel("Hello");

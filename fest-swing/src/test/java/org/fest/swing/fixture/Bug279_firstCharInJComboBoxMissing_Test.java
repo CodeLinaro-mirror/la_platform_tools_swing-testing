@@ -40,6 +40,11 @@ public class Bug279_firstCharInJComboBoxMissing_Test extends RobotBasedTestCase 
     window.show();
   }
 
+  @Override
+  protected void onTearDown() {
+    window.target().dispose();
+  }
+
   @Test
   public void should_enter_text_in_editable_JComboBox() {
     window.comboBox("comboBox").doubleClick().enterText("hey").pressAndReleaseKeys(VK_ENTER);

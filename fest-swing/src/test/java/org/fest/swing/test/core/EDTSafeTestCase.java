@@ -15,9 +15,12 @@
 package org.fest.swing.test.core;
 
 import org.fest.swing.edt.FailOnThreadViolationRepaintManager;
+import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.Rule;
 import org.junit.rules.Timeout;
+
+import java.awt.*;
 
 /**
  * Base test case that ensures that Swing components are created and accessed in the EDT.
@@ -26,10 +29,25 @@ import org.junit.rules.Timeout;
  */
 public abstract class EDTSafeTestCase {
   @Rule
-  public Timeout globalTimeout = Timeout.seconds(30);
+  public Timeout globalTimeout = Timeout.seconds(60);
 
   @BeforeClass
   public static void setUpOnce() {
     FailOnThreadViolationRepaintManager.install();
+  }
+
+  @After
+  public void checkOpenFrames() {
+    boolean frameFound = false;
+    for (Frame frame : Frame.getFrames()) {
+      if (frame.isDisplayable()) {
+        frameFound = true;
+        frame.dispose();
+      }
+    }
+
+    if (frameFound) {
+      throw new RuntimeException(String.format("Test in %s finished with open frames", getClass().getSimpleName()));
+    }
   }
 }

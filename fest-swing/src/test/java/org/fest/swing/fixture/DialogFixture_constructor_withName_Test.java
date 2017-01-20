@@ -44,9 +44,14 @@ public class DialogFixture_constructor_withName_Test extends RobotBasedTestCase 
     Dialog target = dialog().withName("dialog")
                             .withTitle(getClass().getSimpleName())
                             .createAndShow();
-    fixture = new DialogFixture(robot, "dialog");
-    assertThat(fixture.robot()).isNotNull();
-    assertThat(fixture.target()).isSameAs(target);
+    try {
+      fixture = new DialogFixture(robot, "dialog");
+      assertThat(fixture.robot()).isNotNull();
+      assertThat(fixture.target()).isSameAs(target);
+    }
+    finally {
+      target.dispose();
+    }
   }
 
   @Test(expected = ComponentLookupException.class)

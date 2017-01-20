@@ -31,10 +31,19 @@ import org.junit.Test;
  * @author Yvonne Wang
  */
 public class DialogMatcher_matches_byTitleAndShowing_Test extends SequentialEDTSafeTestCase {
+  private JDialog dialog;
+
+  @Override
+  protected void onTearDown() {
+    if (dialog != null) {
+      dialog.getOwner().dispose();
+    }
+  }
+
   @Test
   public void should_return_true_if_Dialog_is_showing_and_title_is_equal_to_expected() {
     String title = "Hello";
-    JDialog dialog = dialog().withTitle(title).createAndShow();
+    dialog = dialog().withTitle(title).createAndShow();
     DialogMatcher matcher = DialogMatcher.withTitle(title).andShowing();
     assertThat(matcher.matches(dialog)).isTrue();
   }
@@ -43,14 +52,14 @@ public class DialogMatcher_matches_byTitleAndShowing_Test extends SequentialEDTS
   public void should_return_false_if_Dialog_is_not_showing_and_title_is_equal_to_expected() {
     String title = "Hello";
     DialogMatcher matcher = DialogMatcher.withTitle(title).andShowing();
-    JDialog dialog = dialog().withTitle(title).createNew();
+    dialog = dialog().withTitle(title).createNew();
     assertThat(matcher.matches(dialog)).isFalse();
   }
 
   @Test
   public void should_return_false_if_Dialog_is_showing_and_title_is_not_equal_to_expected() {
     TestWindow window = TestWindow.createAndShowNewWindow(DialogMatcher.class);
-    TestDialog dialog = TestDialog.createAndShowNewDialog(window);
+    dialog = TestDialog.createAndShowNewDialog(window);
     DialogMatcher matcher = DialogMatcher.withTitle("Hello").andShowing();
     assertThat(matcher.matches(dialog)).isFalse();
   }
@@ -58,7 +67,7 @@ public class DialogMatcher_matches_byTitleAndShowing_Test extends SequentialEDTS
   @Test
   public void should_return_false_if_Dialog_is_not_showing_and_title_is_not_equal_to_expected() {
     DialogMatcher matcher = DialogMatcher.withTitle("Hello").andShowing();
-    JDialog dialog = dialog().withTitle("Bye").createNew();
+    dialog = dialog().withTitle("Bye").createNew();
     assertThat(matcher.matches(dialog)).isFalse();
   }
 }

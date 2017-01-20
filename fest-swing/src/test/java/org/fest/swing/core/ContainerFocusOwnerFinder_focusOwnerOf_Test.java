@@ -85,9 +85,14 @@ public class ContainerFocusOwnerFinder_focusOwnerOf_Test extends SequentialEDTSa
   public void should_return_null_if_top_window_or_owned_windows_do_not_have_focus_owner() {
     window.display();
     MyWindow window2 = MyWindow.createNew();
-    window2.display();
-    giveFocusAndWaitTillIsFocused(window2.textBox);
-    assertThat(focusOwnerOf(window)).isNull();
+    try {
+      window2.display();
+      giveFocusAndWaitTillIsFocused(window2.textBox);
+      assertThat(focusOwnerOf(window)).isNull();
+    }
+    finally {
+      window2.destroy();
+    }
   }
 
   @RunsInEDT

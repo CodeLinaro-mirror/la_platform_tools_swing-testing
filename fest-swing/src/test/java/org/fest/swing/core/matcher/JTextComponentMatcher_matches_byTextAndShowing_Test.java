@@ -15,7 +15,6 @@
 package org.fest.swing.core.matcher;
 
 import static org.fest.assertions.Assertions.assertThat;
-import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.builder.JTextFields.textField;
 
 import javax.swing.JTextField;
@@ -36,8 +35,13 @@ public class JTextComponentMatcher_matches_byTextAndShowing_Test extends Sequent
   @Test
   public void should_return_true_if_JTextComponent_is_showing_and_text_is_equal_to_expected() {
     MyWindow window = MyWindow.createAndShow();
-    JTextComponentMatcher matcher = JTextComponentMatcher.withText("Hello").andShowing();
-    assertThat(matcher.matches(window.textField)).isTrue();
+    try {
+      JTextComponentMatcher matcher = JTextComponentMatcher.withText("Hello").andShowing();
+      assertThat(matcher.matches(window.textField)).isTrue();
+    }
+    finally {
+      window.destroy();
+    }
   }
 
   @Test
@@ -50,8 +54,13 @@ public class JTextComponentMatcher_matches_byTextAndShowing_Test extends Sequent
   @Test
   public void should_return_false_if_JTextComponent_is_showing_and_text_is_not_equal_to_expected() {
     MyWindow window = MyWindow.createAndShow();
-    JTextComponentMatcher matcher = JTextComponentMatcher.withText("Bye").andShowing();
-    assertThat(matcher.matches(window.textField)).isFalse();
+    try {
+      JTextComponentMatcher matcher = JTextComponentMatcher.withText("Bye").andShowing();
+      assertThat(matcher.matches(window.textField)).isFalse();
+    }
+    finally {
+      window.destroy();
+    }
   }
 
   @Test
@@ -64,12 +73,7 @@ public class JTextComponentMatcher_matches_byTextAndShowing_Test extends Sequent
   private static class MyWindow extends TestWindow {
     @RunsInEDT
     static MyWindow createAndShow() {
-      return execute(new GuiQuery<MyWindow>() {
-        @Override
-        protected MyWindow executeInEDT() {
-          return display(new MyWindow());
-        }
-      });
+      return GuiQuery.get(() -> display(new MyWindow()));
     }
 
     final JTextField textField = new JTextField("Hello");

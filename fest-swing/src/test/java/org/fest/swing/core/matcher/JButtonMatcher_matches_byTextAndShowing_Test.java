@@ -36,8 +36,13 @@ public class JButtonMatcher_matches_byTextAndShowing_Test extends SequentialEDTS
   @Test
   public void should_return_true_if_JButton_is_showing_and_text_is_equal_to_expected() {
     MyWindow window = MyWindow.createAndShow();
-    JButtonMatcher matcher = JButtonMatcher.withText("Hello").andShowing();
-    assertThat(matcher.matches(window.button)).isTrue();
+    try {
+      JButtonMatcher matcher = JButtonMatcher.withText("Hello").andShowing();
+      assertThat(matcher.matches(window.button)).isTrue();
+    }
+    finally {
+      window.destroy();
+    }
   }
 
   @Test
@@ -50,8 +55,13 @@ public class JButtonMatcher_matches_byTextAndShowing_Test extends SequentialEDTS
   @Test
   public void should_return_false_if_JButton_is_showing_and_text_is_not_equal_to_expected() {
     MyWindow window = MyWindow.createAndShow();
-    JButtonMatcher matcher = JButtonMatcher.withText("Bye").andShowing();
-    assertThat(matcher.matches(window.button)).isFalse();
+    try {
+      JButtonMatcher matcher = JButtonMatcher.withText("Bye").andShowing();
+      assertThat(matcher.matches(window.button)).isFalse();
+    }
+    finally {
+      window.destroy();
+    }
   }
 
   @Test
@@ -64,12 +74,7 @@ public class JButtonMatcher_matches_byTextAndShowing_Test extends SequentialEDTS
   private static class MyWindow extends TestWindow {
     @RunsInEDT
     static MyWindow createAndShow() {
-      return execute(new GuiQuery<MyWindow>() {
-        @Override
-        protected MyWindow executeInEDT() {
-          return display(new MyWindow());
-        }
-      });
+      return GuiQuery.get(() -> display(new MyWindow()));
     }
 
     final JButton button = new JButton("Hello");
