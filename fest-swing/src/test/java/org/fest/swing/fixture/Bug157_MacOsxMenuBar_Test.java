@@ -15,12 +15,10 @@
 package org.fest.swing.fixture;
 
 import static org.fest.assertions.Assertions.assertThat;
-import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.finder.WindowFinder.findFrame;
+import static org.fest.swing.test.recorder.ClickRecorder.attachTo;
 
 import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -29,6 +27,7 @@ import javax.swing.JMenuItem;
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
 import org.fest.swing.test.core.RobotBasedTestCase;
+import org.fest.swing.test.recorder.ClickRecorder;
 import org.fest.swing.test.swing.TestWindow;
 import org.junit.Test;
 
@@ -46,32 +45,21 @@ public class Bug157_MacOsxMenuBar_Test extends RobotBasedTestCase {
     System.setProperty("apple.laf.useScreenMenuBar", "true");
     robot.showWindow(MyWindow.createNew());
     FrameFixture frameFixture = findFrame("myWindow").withTimeout(2000).using(robot);
+    frameFixture.menuItem("menu").click();
     menuItemFixture = frameFixture.menuItem("menuItem");
   }
 
   @Test
   public void should_select_menu() {
-    final boolean[] selected = new boolean[1];
-    JMenuItem menu = menuItemFixture.target();
-    menu.addActionListener(new ActionListener() {
-      @Override
-      public void actionPerformed(ActionEvent event) {
-        selected[0] = true;
-      }
-    });
+    ClickRecorder clickRecorder = attachTo(menuItemFixture.target());
     menuItemFixture.click();
-    assertThat(selected[0]).isTrue();
+    assertThat(clickRecorder).wasClicked();
   }
 
   private static class MyWindow extends TestWindow {
     @RunsInEDT
     static MyWindow createNew() {
-      return execute(new GuiQuery<MyWindow>() {
-        @Override
-        protected MyWindow executeInEDT() {
-          return new MyWindow();
-        }
-      });
+      return GuiQuery.get(() -> new MyWindow());
     }
 
     private MyWindow() {
