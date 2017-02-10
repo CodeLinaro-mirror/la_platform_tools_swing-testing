@@ -141,6 +141,6 @@ public final class JTreeLocation {
   }
 
   private @Nonnull Point pointAt(@Nonnull Rectangle cellBounds) {
-    return new Point(cellBounds.x + cellBounds.width / 2, cellBounds.y + cellBounds.height / 2);
+    return new Point(cellBounds.x, cellBounds.y + cellBounds.height / 2);
   }
 }
