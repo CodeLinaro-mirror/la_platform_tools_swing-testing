@@ -782,6 +782,7 @@ public class BasicRobot implements Robot {
   @RunsInEDT
   private void mouseRelease(int buttons) {
     eventGenerator.releaseMouse(buttons);
+    waitForIdle();
   }
 
   /** {@inheritDoc} */
