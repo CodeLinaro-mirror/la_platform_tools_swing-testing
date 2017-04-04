@@ -55,6 +55,9 @@ class Windows {
   @GuardedBy("lock")
   final Map<Window, Boolean> hidden = newWeakHashMap();
 
+  @GuardedBy("monitored")
+  final Map<Window, Boolean> monitored = newWeakHashMap();
+
   private final Timer windowReadyTimer;
 
   private final Object lock = new Object();
@@ -69,9 +72,15 @@ class Windows {
    * @param target the {@code Window} to attach the new monitor to.
    */
   void attachNewWindowVisibilityMonitor(Window target) {
-    WindowVisibilityMonitor monitor = new WindowVisibilityMonitor(this);
-    target.addWindowListener(monitor);
-    target.addComponentListener(monitor);
+    synchronized (monitored) {
+      if (monitored.containsKey(target)) {
+        return;
+      }
+      WindowVisibilityMonitor monitor = new WindowVisibilityMonitor(this);
+      target.addWindowListener(monitor);
+      target.addComponentListener(monitor);
+      monitored.put(target, true);
+    }
   }
 
   /**
