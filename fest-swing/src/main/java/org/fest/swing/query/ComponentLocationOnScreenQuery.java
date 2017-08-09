@@ -20,8 +20,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Component;
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -45,7 +45,7 @@ public final class ComponentLocationOnScreenQuery {
    * @see Component#getLocationOnScreen()
    */
   @RunsInEDT
-  public static @Nonnull Point locationOnScreen(final @Nonnull Component component) {
+  public static @NotNull Point locationOnScreen(final @NotNull Component component) {
     Point result = execute(new GuiQuery<Point>() {
       @Override
       protected @Nullable

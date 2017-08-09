@@ -17,7 +17,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -82,7 +82,7 @@ public class AbstractContainerFixture_progressBar_Test extends RobotBasedTestCas
     robot.showWindow(window);
     JProgressBarFixture progressBar = fixture.progressBar(new GenericTypeMatcher<JProgressBar>(JProgressBar.class) {
       @Override
-      protected boolean isMatching(@Nonnull JProgressBar b) {
+      protected boolean isMatching(@NotNull JProgressBar b) {
         return true;
       }
     });
@@ -99,7 +99,7 @@ public class AbstractContainerFixture_progressBar_Test extends RobotBasedTestCas
   private static class MyWindow extends TestWindow {
     final JProgressBar progressBar = new JProgressBar();
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -109,7 +109,7 @@ public class AbstractContainerFixture_progressBar_Test extends RobotBasedTestCas
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       progressBar.setName("progressBar");
       addComponents(progressBar);

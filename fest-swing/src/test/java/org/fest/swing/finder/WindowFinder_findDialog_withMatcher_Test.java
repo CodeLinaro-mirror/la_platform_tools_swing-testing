@@ -18,7 +18,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.fest.assertions.Assertions.assertThat;
 import static org.fest.swing.query.ComponentShowingQuery.isShowing;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JDialog;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -72,7 +72,7 @@ public class WindowFinder_findDialog_withMatcher_Test extends WindowFinder_TestC
     }
 
     @Override
-    protected boolean isMatching(@Nonnull JDialog dialog) {
+    protected boolean isMatching(@NotNull JDialog dialog) {
       return "dialog".equals(dialog.getName()) && isShowing(dialog);
     }
   }

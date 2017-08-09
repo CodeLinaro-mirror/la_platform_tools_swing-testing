@@ -17,7 +17,7 @@ package org.fest.swing.finder;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.fest.assertions.Assertions.assertThat;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -73,7 +73,7 @@ public class JOptionPaneFinder_findOptionPane_withMatcher_Test extends JOptionPa
     }
 
     @Override
-    protected boolean isMatching(@Nonnull JOptionPane optionPane) {
+    protected boolean isMatching(@NotNull JOptionPane optionPane) {
       return optionPane.isShowing();
     }
   }

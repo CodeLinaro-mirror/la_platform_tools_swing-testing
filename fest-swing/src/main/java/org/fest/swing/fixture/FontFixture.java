@@ -21,8 +21,8 @@ import static org.fest.util.Strings.isNullOrEmpty;
 
 import java.awt.Font;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.assertions.BasicDescription;
 import org.fest.assertions.Description;
@@ -52,7 +52,7 @@ public class FontFixture {
    * @param target the font to manage.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public FontFixture(@Nonnull Font target) {
+  public FontFixture(@NotNull Font target) {
     this(target, (Description) null);
   }
 
@@ -63,7 +63,7 @@ public class FontFixture {
    * @param description this fixture's description.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public FontFixture(@Nonnull Font target, @Nonnull String description) {
+  public FontFixture(@NotNull Font target, @NotNull String description) {
     this(target, new BasicDescription(description));
   }
 
@@ -74,7 +74,7 @@ public class FontFixture {
    * @param description this fixture's description.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public FontFixture(@Nonnull Font target, @Nullable Description description) {
+  public FontFixture(@NotNull Font target, @Nullable Description description) {
     this.target = checkNotNull(target);
     this.description = description;
   }
@@ -87,7 +87,7 @@ public class FontFixture {
    * @throws AssertionError if the family name of this fixture's font is not equal to the given one.
    * @see Font#getFamily()
    */
-  public @Nonnull FontFixture requireFamily(@Nonnull String family) {
+  public @NotNull FontFixture requireFamily(@NotNull String family) {
     assertThat(target.getFamily()).as(property(FAMILY_PROPERTY)).isEqualTo(family);
     return this;
   }
@@ -100,7 +100,7 @@ public class FontFixture {
    * @throws AssertionError if the logical name of this fixture's font is not equal to the given one.
    * @see Font#getName()
    */
-  public @Nonnull FontFixture requireName(@Nonnull String name) {
+  public @NotNull FontFixture requireName(@NotNull String name) {
     assertThat(target.getName()).as(property(NAME_PROPERTY)).isEqualTo(name);
     return this;
   }
@@ -113,7 +113,7 @@ public class FontFixture {
    * @throws AssertionError if the point size of this fixture's font is not equal to the given one.
    * @see Font#getSize()
    */
-  public @Nonnull FontFixture requireSize(int size) {
+  public @NotNull FontFixture requireSize(int size) {
     assertThat(target.getSize()).as(property(SIZE_PROPERTY)).isEqualTo(size);
     return this;
   }
@@ -125,7 +125,7 @@ public class FontFixture {
    * @throws AssertionError if this fixture's font is not bold.
    * @see Font#isBold()
    */
-  public @Nonnull FontFixture requireBold() {
+  public @NotNull FontFixture requireBold() {
     return requireBold(true);
   }
 
@@ -136,11 +136,11 @@ public class FontFixture {
    * @throws AssertionError if this fixture's font is bold.
    * @see Font#isBold()
    */
-  public @Nonnull FontFixture requireNotBold() {
+  public @NotNull FontFixture requireNotBold() {
     return requireBold(false);
   }
 
-  private @Nonnull FontFixture requireBold(boolean bold) {
+  private @NotNull FontFixture requireBold(boolean bold) {
     assertThat(target.isBold()).as(property(BOLD_PROPERTY)).isEqualTo(bold);
     return this;
   }
@@ -152,7 +152,7 @@ public class FontFixture {
    * @throws AssertionError if this fixture's font is not italic.
    * @see Font#isItalic()
    */
-  public @Nonnull FontFixture requireItalic() {
+  public @NotNull FontFixture requireItalic() {
     return requireItalic(true);
   }
 
@@ -163,11 +163,11 @@ public class FontFixture {
    * @throws AssertionError if this fixture's font is italic.
    * @see Font#isItalic()
    */
-  public @Nonnull FontFixture requireNotItalic() {
+  public @NotNull FontFixture requireNotItalic() {
     return requireItalic(false);
   }
 
-  private @Nonnull FontFixture requireItalic(boolean italic) {
+  private @NotNull FontFixture requireItalic(boolean italic) {
     assertThat(target.isItalic()).as(property(ITALIC_PROPERTY)).isEqualTo(italic);
     return this;
   }
@@ -179,7 +179,7 @@ public class FontFixture {
    * @throws AssertionError if this fixture's font is not plain.
    * @see Font#isPlain()
    */
-  public @Nonnull FontFixture requirePlain() {
+  public @NotNull FontFixture requirePlain() {
     return requirePlain(true);
   }
 
@@ -190,16 +190,16 @@ public class FontFixture {
    * @throws AssertionError if this fixture's font is plain.
    * @see Font#isPlain()
    */
-  public @Nonnull FontFixture requireNotPlain() {
+  public @NotNull FontFixture requireNotPlain() {
     return requirePlain(false);
   }
 
-  private @Nonnull FontFixture requirePlain(boolean plain) {
+  private @NotNull FontFixture requirePlain(boolean plain) {
     assertThat(target.isBold()).as(property(PLAIN_PROPERTY)).isEqualTo(plain);
     return this;
   }
 
-  private @Nonnull String property(@Nonnull String s) {
+  private @NotNull String property(@NotNull String s) {
     if (!isNullOrEmpty(description())) {
       return concat(description.value(), PROPERTY_SEPARATOR, s);
     }
@@ -209,7 +209,7 @@ public class FontFixture {
   /**
    * @return this fixture's font.
    */
-  public @Nonnull Font target() {
+  public @NotNull Font target() {
     return target;
   }
 

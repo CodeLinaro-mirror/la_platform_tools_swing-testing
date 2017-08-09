@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JRadioButton;
 
 import org.fest.swing.core.Robot;
@@ -36,7 +36,7 @@ public class JRadioButtonFixture extends AbstractTwoStateButtonFixture<JRadioBut
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JRadioButtonFixture(@Nonnull Robot robot, @Nonnull JRadioButton target) {
+  public JRadioButtonFixture(@NotNull Robot robot, @NotNull JRadioButton target) {
     super(JRadioButtonFixture.class, robot, target);
   }
 
@@ -49,7 +49,7 @@ public class JRadioButtonFixture extends AbstractTwoStateButtonFixture<JRadioBut
    * @throws ComponentLookupException if a matching {@code JRadioButton} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JRadioButton} is found.
    */
-  public JRadioButtonFixture(@Nonnull Robot robot, @Nullable String buttonName) {
+  public JRadioButtonFixture(@NotNull Robot robot, @Nullable String buttonName) {
     super(JRadioButtonFixture.class, robot, buttonName, JRadioButton.class);
   }
 }

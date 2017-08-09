@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,7 +32,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JOptionPaneOptionsQuery {
   @RunsInEDT
-  static @Nonnull Object[] optionsOf(final @Nonnull JOptionPane optionPane) {
+  static @NotNull Object[] optionsOf(final @NotNull JOptionPane optionPane) {
     Object[] result = execute(new GuiQuery<Object[]>() {
       @Override
       protected Object[] executeInEDT() throws Throwable {

@@ -20,7 +20,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Component;
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.edt.GuiQuery;
 
@@ -32,8 +32,8 @@ import org.fest.swing.edt.GuiQuery;
  * @author Yvonne Wang
  */
 final class ComponentLocationQuery {
-  static @Nonnull
-  Point locationOf(final @Nonnull Component component) {
+  static @NotNull
+  Point locationOf(final @NotNull Component component) {
     Point result = execute(new GuiQuery<Point>() {
       @Override
       protected Point executeInEDT() {

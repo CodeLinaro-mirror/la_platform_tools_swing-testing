@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -30,17 +30,17 @@ import org.fest.swing.edt.GuiTask;
  */
 public final class ComponentSetEnabledTask {
   @RunsInEDT
-  public static void enable(@Nonnull Component component) {
+  public static void enable(@NotNull Component component) {
     setEnabled(component, true);
   }
 
   @RunsInEDT
-  public static void disable(@Nonnull Component component) {
+  public static void disable(@NotNull Component component) {
     setEnabled(component, false);
   }
 
   @RunsInEDT
-  public static void setEnabled(final @Nonnull Component component, final boolean enabled) {
+  public static void setEnabled(final @NotNull Component component, final boolean enabled) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

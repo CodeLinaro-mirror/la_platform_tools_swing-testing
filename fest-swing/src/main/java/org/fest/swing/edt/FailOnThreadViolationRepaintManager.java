@@ -16,8 +16,8 @@ package org.fest.swing.edt;
 
 import static org.fest.reflect.core.Reflection.method;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComponent;
 import javax.swing.RepaintManager;
 import javax.swing.SwingUtilities;
@@ -47,7 +47,7 @@ public class FailOnThreadViolationRepaintManager extends CheckThreadViolationRep
    * @return the created (and installed) repaint manager.
    * @see RepaintManager#setCurrentManager(RepaintManager)
    */
-  public static @Nonnull FailOnThreadViolationRepaintManager install() {
+  public static @NotNull FailOnThreadViolationRepaintManager install() {
     Object m = currentRepaintManager();
     if (m instanceof FailOnThreadViolationRepaintManager) {
       return (FailOnThreadViolationRepaintManager) m;
@@ -66,7 +66,7 @@ public class FailOnThreadViolationRepaintManager extends CheckThreadViolationRep
     }
   }
 
-  private static @Nonnull FailOnThreadViolationRepaintManager installNew() {
+  private static @NotNull FailOnThreadViolationRepaintManager installNew() {
     FailOnThreadViolationRepaintManager m = new FailOnThreadViolationRepaintManager();
     setCurrentManager(m);
     return m;
@@ -86,7 +86,7 @@ public class FailOnThreadViolationRepaintManager extends CheckThreadViolationRep
    * @throws EdtViolationException when a EDT access violation is found.
    */
   @Override
-  void violationFound(@Nonnull JComponent c, @Nonnull StackTraceElement[] stackTraceElements) {
+  void violationFound(@NotNull JComponent c, @NotNull StackTraceElement[] stackTraceElements) {
     EdtViolationException e = new EdtViolationException("EDT violation detected");
     e.setStackTrace(stackTraceElements);
     throw e;

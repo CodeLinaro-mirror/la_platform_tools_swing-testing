@@ -14,8 +14,8 @@
  */
 package org.fest.swing.cell;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -48,5 +48,5 @@ public interface JComboBoxCellReader {
    * @param index the index of the cell.
    * @return the internal value of a cell in a {@code JComboBox} as expected in a test.
    */
-  @Nullable String valueAt(@Nonnull JComboBox comboBox, int index);
+  @Nullable String valueAt(@NotNull JComboBox comboBox, int index);
 }

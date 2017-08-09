@@ -19,8 +19,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -42,7 +42,7 @@ public final class ComponentVisibleQuery {
    * @see Component#isVisible()
    */
   @RunsInEDT
-  public static boolean isVisible(final @Nonnull Component component) {
+  public static boolean isVisible(final @NotNull Component component) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected @Nullable Boolean executeInEDT() {

@@ -20,8 +20,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
@@ -39,7 +39,7 @@ import org.fest.swing.edt.GuiQuery;
 public class BasicJComboBoxCellReader implements JComboBoxCellReader {
   private static final JList REFERENCE_JLIST = newJList();
 
-  private static @Nonnull JList newJList() {
+  private static @NotNull JList newJList() {
     JList result = execute(new GuiQuery<JList>() {
       @Override
       protected @Nullable JList executeInEDT() {
@@ -65,7 +65,7 @@ public class BasicJComboBoxCellReader implements JComboBoxCellReader {
    * @param rendererReader knows how to read values from the cell renderer {@code Component} in a {@code JComboBox}.
    * @throws NullPointerException if the given {@link CellRendererReader} is {@code null}.
    */
-  public BasicJComboBoxCellReader(@Nonnull CellRendererReader rendererReader) {
+  public BasicJComboBoxCellReader(@NotNull CellRendererReader rendererReader) {
     this.rendererReader = checkNotNull(rendererReader);
   }
 
@@ -86,7 +86,7 @@ public class BasicJComboBoxCellReader implements JComboBoxCellReader {
    */
   @Override
   @RunsInCurrentThread
-  public @Nullable String valueAt(@Nonnull JComboBox comboBox, int index) {
+  public @Nullable String valueAt(@NotNull JComboBox comboBox, int index) {
     Component c = cellRendererComponent(comboBox, index);
     String value = (c != null) ? rendererReader.valueFrom(c) : null;
     if (value != null) {
@@ -96,7 +96,7 @@ public class BasicJComboBoxCellReader implements JComboBoxCellReader {
   }
 
   @RunsInCurrentThread
-  private @Nullable Component cellRendererComponent(@Nonnull JComboBox comboBox, int index) {
+  private @Nullable Component cellRendererComponent(@NotNull JComboBox comboBox, int index) {
     Object item = comboBox.getItemAt(index);
     ListCellRenderer renderer = comboBox.getRenderer();
     return renderer.getListCellRendererComponent(REFERENCE_JLIST, item, index, true, true);

@@ -22,7 +22,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Dimension;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JList;
 import javax.swing.JScrollPane;
 
@@ -88,7 +88,7 @@ public class AbstractContainerFixture_scrollPane_Test extends RobotBasedTestCase
     robot.showWindow(window);
     JScrollPaneFixture scrollPane = fixture.scrollPane(new GenericTypeMatcher<JScrollPane>(JScrollPane.class) {
       @Override
-      protected boolean isMatching(@Nonnull JScrollPane s) {
+      protected boolean isMatching(@NotNull JScrollPane s) {
         return s.getViewport().getView() instanceof JList;
       }
     });
@@ -105,7 +105,7 @@ public class AbstractContainerFixture_scrollPane_Test extends RobotBasedTestCase
   private static class MyWindow extends TestWindow {
     final JScrollPane scrollPane = new JScrollPane(new JList(array("One", "Two")));
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -115,7 +115,7 @@ public class AbstractContainerFixture_scrollPane_Test extends RobotBasedTestCase
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       scrollPane.setName("scrollMeScrollBar");
       scrollPane.setPreferredSize(new Dimension(100, 50));

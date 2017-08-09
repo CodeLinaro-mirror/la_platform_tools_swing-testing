@@ -18,8 +18,8 @@ import java.awt.Component;
 import java.awt.Container;
 import java.io.PrintStream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.format.Formatting;
 
@@ -37,7 +37,7 @@ public interface ComponentPrinter {
    * @throws NullPointerException if the output stream is {@code null}.
    * @see Formatting#format(Component)
    */
-  void printComponents(@Nonnull PrintStream out);
+  void printComponents(@NotNull PrintStream out);
 
   /**
    * Prints all the AWT and Swing {@code Component}s in the hierarchy under the given root.
@@ -47,7 +47,7 @@ public interface ComponentPrinter {
    * @throws NullPointerException if the output stream is {@code null}.
    * @see Formatting#format(Component)
    */
-  void printComponents(@Nonnull PrintStream out, @Nullable Container root);
+  void printComponents(@NotNull PrintStream out, @Nullable Container root);
 
   /**
    * Prints only the AWT and Swing {@code Component}s of the given type in the hierarchy.
@@ -58,7 +58,7 @@ public interface ComponentPrinter {
    * @throws NullPointerException if {@code type} is {@code null}.
    * @see Formatting#format(Component)
    */
-  void printComponents(@Nonnull PrintStream out, @Nonnull Class<? extends Component> type);
+  void printComponents(@NotNull PrintStream out, @NotNull Class<? extends Component> type);
 
   /**
    * Prints all the AWT and Swing {@code Component}s of the given type in the hierarchy under the given root.
@@ -70,7 +70,7 @@ public interface ComponentPrinter {
    * @throws NullPointerException if {@code type} is {@code null}.
    * @see Formatting#format(Component)
    */
-  void printComponents(@Nonnull PrintStream out, @Nonnull Class<? extends Component> type, @Nullable Container root);
+  void printComponents(@NotNull PrintStream out, @NotNull Class<? extends Component> type, @Nullable Container root);
 
   /**
    * Prints only the AWT and Swing {@code Component}s that match the given search criteria in the hierarchy.
@@ -81,7 +81,7 @@ public interface ComponentPrinter {
    * @throws NullPointerException if {@code matcher} is {@code null}.
    * @see Formatting#format(Component)
    */
-  void printComponents(@Nonnull PrintStream out, @Nonnull ComponentMatcher matcher);
+  void printComponents(@NotNull PrintStream out, @NotNull ComponentMatcher matcher);
 
   /**
    * Prints all the AWT and Swing {@code Component}s that match the given search criteria under the given root.
@@ -93,5 +93,5 @@ public interface ComponentPrinter {
    * @throws NullPointerException if {@code matcher} is {@code null}.
    * @see Formatting#format(Component)
    */
-  void printComponents(@Nonnull PrintStream out, @Nonnull ComponentMatcher matcher, @Nullable Container root);
+  void printComponents(@NotNull PrintStream out, @NotNull ComponentMatcher matcher, @Nullable Container root);
 }

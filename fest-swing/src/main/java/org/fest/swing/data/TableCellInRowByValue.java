@@ -21,7 +21,7 @@ import static org.fest.util.Objects.areEqual;
 import static org.fest.util.Preconditions.checkNotNull;
 import static org.fest.util.Strings.concat;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -69,7 +69,7 @@ public class TableCellInRowByValue implements TableCellFinder {
    * @return the created builder.
    * @throws NullPointerException if the given array of values is {@code null}.
    */
-  public static @Nonnull TableCellBuilder rowWithValue(@Nonnull String... values) {
+  public static @NotNull TableCellBuilder rowWithValue(@NotNull String... values) {
     return new TableCellBuilder(values);
   }
 
@@ -86,7 +86,7 @@ public class TableCellInRowByValue implements TableCellFinder {
      * 
      * @param values the values of the cells of the row to find.
      */
-    TableCellBuilder(@Nonnull String[] values) {
+    TableCellBuilder(@NotNull String[] values) {
       this.values = checkNotNull(values);
     }
 
@@ -98,7 +98,7 @@ public class TableCellInRowByValue implements TableCellFinder {
      * @param column the index of the column in the table cell to find.
      * @return the created finder.
      */
-    public @Nonnull TableCellInRowByValue column(int column) {
+    public @NotNull TableCellInRowByValue column(int column) {
       return new TableCellInRowByValue(values, column);
     }
   }
@@ -112,7 +112,7 @@ public class TableCellInRowByValue implements TableCellFinder {
    * @param values the values in the cells of the row we are looking for.
    * @param column the index of the column in the table cell to find.
    */
-  protected TableCellInRowByValue(@Nonnull String[] values, int column) {
+  protected TableCellInRowByValue(@NotNull String[] values, int column) {
     this.values = values;
     this.column = column;
   }
@@ -133,7 +133,7 @@ public class TableCellInRowByValue implements TableCellFinder {
    */
   @RunsInEDT
   @Override
-  public @Nonnull TableCell findCell(@Nonnull JTable table, @Nonnull JTableCellReader cellReader) {
+  public @NotNull TableCell findCell(@NotNull JTable table, @NotNull JTableCellReader cellReader) {
     int row = findRowIndex(table, cellReader, values);
     if (row == -1) {
       throw actionFailure(concat("Unable to find a row with values:<", format(values), ">"));
@@ -142,8 +142,8 @@ public class TableCellInRowByValue implements TableCellFinder {
   }
 
   @RunsInEDT
-  private static int findRowIndex(final @Nonnull JTable table, final @Nonnull JTableCellReader cellReader,
-      final @Nonnull String[] values) {
+  private static int findRowIndex(final @NotNull JTable table, final @NotNull JTableCellReader cellReader,
+      final @NotNull String[] values) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected Integer executeInEDT() {
@@ -161,7 +161,7 @@ public class TableCellInRowByValue implements TableCellFinder {
   }
 
   @RunsInCurrentThread
-  private static void validateEqualSize(final @Nonnull JTable table, final @Nonnull String[] values) {
+  private static void validateEqualSize(final @NotNull JTable table, final @NotNull String[] values) {
     int columnCount = table.getColumnCount();
     if (values.length != columnCount) {
       throw new IllegalStateException(concat("The array of values should have size:<", columnCount, ">"));
@@ -169,8 +169,8 @@ public class TableCellInRowByValue implements TableCellFinder {
   }
 
   @RunsInCurrentThread
-  private static boolean matchingRow(@Nonnull JTable table, @Nonnull JTableCellReader cellReader,
-      @Nonnull String[] values, int row) {
+  private static boolean matchingRow(@NotNull JTable table, @NotNull JTableCellReader cellReader,
+      @NotNull String[] values, int row) {
     int columnCount = table.getColumnCount();
     for (int col = 0; col < columnCount; col++) {
       if (!areEqual(cellReader.valueAt(table, row, col), values[col])) {

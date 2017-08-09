@@ -14,7 +14,7 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.exception.ActionFailedException;
 
@@ -37,7 +37,7 @@ public interface JTreeNodeFixture<S> extends ItemFixture<S> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    * @throws ActionFailedException if this method fails to expand the row.
    */
-  @Nonnull S expand();
+  @NotNull S expand();
 
   /**
    * Simulates a user collapsing this fixture's tree node.
@@ -47,5 +47,5 @@ public interface JTreeNodeFixture<S> extends ItemFixture<S> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    * @throws ActionFailedException if this method fails to collapse the row.
    */
-  @Nonnull S collapse();
+  @NotNull S collapse();
 }

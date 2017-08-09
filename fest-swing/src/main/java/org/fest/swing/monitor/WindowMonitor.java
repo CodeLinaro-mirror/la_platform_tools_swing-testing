@@ -24,8 +24,8 @@ import java.awt.Toolkit;
 import java.awt.Window;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.swing.annotation.RunsInEDT;
@@ -58,13 +58,13 @@ public class WindowMonitor {
    * @param toolkit the {@code Toolkit} to use.
    */
   @RunsInCurrentThread
-  WindowMonitor(@Nonnull Toolkit toolkit) {
+  WindowMonitor(@NotNull Toolkit toolkit) {
     this(toolkit, new Context(toolkit), new WindowStatus(new Windows()));
   }
 
   @VisibleForTesting
   @RunsInCurrentThread
-  WindowMonitor(@Nonnull Toolkit toolkit, @Nonnull Context context, @Nonnull WindowStatus windowStatus) {
+  WindowMonitor(@NotNull Toolkit toolkit, @NotNull Context context, @NotNull WindowStatus windowStatus) {
     this.context = context;
     this.windowStatus = windowStatus;
     windows = windowStatus.windows();
@@ -82,7 +82,7 @@ public class WindowMonitor {
   }
 
   @RunsInCurrentThread
-  private void examine(@Nonnull Window w) {
+  private void examine(@NotNull Window w) {
     windows.attachNewWindowVisibilityMonitor(w);
     for (Window owned : w.getOwnedWindows()) {
       examine(checkNotNull(owned));
@@ -99,7 +99,7 @@ public class WindowMonitor {
    * @param w the given {@code Window}.
    * @return whether the {@code Window} is ready to receive OS-level event input.
    */
-  public boolean isWindowReady(@Nonnull Window w) {
+  public boolean isWindowReady(@NotNull Window w) {
     if (windows.isReady(w)) {
       return true;
     }
@@ -115,14 +115,14 @@ public class WindowMonitor {
    * @param c the given {@code Component}.
    * @return the event queue corresponding to the given component.
    */
-  public @Nullable EventQueue eventQueueFor(@Nonnull Component c) {
+  public @Nullable EventQueue eventQueueFor(@NotNull Component c) {
     return context.eventQueueFor(c);
   }
 
   /**
    * @return all known event queues.
    */
-  public @Nonnull Collection<EventQueue> allEventQueues() {
+  public @NotNull Collection<EventQueue> allEventQueues() {
     return context.allEventQueues();
   }
 
@@ -133,7 +133,7 @@ public class WindowMonitor {
    * 
    * @return all available root {@code Window}s.
    */
-  public @Nonnull Collection<Window> rootWindows() {
+  public @NotNull Collection<Window> rootWindows() {
     return context.rootWindows();
   }
 
@@ -141,7 +141,7 @@ public class WindowMonitor {
    * @return the singleton instance of this class.
    */
   @RunsInEDT
-  public static @Nonnull WindowMonitor instance() {
+  public static @NotNull WindowMonitor instance() {
     return SingletonLazyLoader.INSTANCE;
   }
 

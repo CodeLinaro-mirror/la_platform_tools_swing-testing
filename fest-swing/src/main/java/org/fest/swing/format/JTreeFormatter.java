@@ -21,8 +21,8 @@ import static org.fest.util.Strings.quote;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
 import javax.swing.tree.TreeSelectionModel;
@@ -52,14 +52,14 @@ public class JTreeFormatter extends ComponentFormatterTemplate {
    * @return the {@code String} representation of the given {@code JTree}.
    */
   @Override
-  protected @Nonnull String doFormat(@Nonnull Component c) {
+  protected @NotNull String doFormat(@NotNull Component c) {
     JTree tree = (JTree) c;
     String format = "%s[name=%s, selectionCount=%d, selectionPaths=%s, selectionMode=%s, enabled=%b, visible=%b, showing=%b";
     return String.format(format, tree.getClass().getName(), quote(tree.getName()), tree.getSelectionCount(),
         Arrays.format(selectionPaths(tree)), selectionMode(tree), tree.isEnabled(), tree.isVisible(), tree.isShowing());
   }
 
-  private @Nonnull String[] selectionPaths(@Nonnull JTree tree) {
+  private @NotNull String[] selectionPaths(@NotNull JTree tree) {
     TreePath[] paths = tree.getSelectionPaths();
     if (paths == null) {
       return EMPTY;
@@ -85,7 +85,7 @@ public class JTreeFormatter extends ComponentFormatterTemplate {
    * @return {@code JTree.class}.
    */
   @Override
-  public @Nonnull Class<? extends Component> targetType() {
+  public @NotNull Class<? extends Component> targetType() {
     return JTree.class;
   }
 }

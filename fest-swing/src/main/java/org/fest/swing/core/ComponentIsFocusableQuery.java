@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -33,7 +33,7 @@ import org.fest.util.Preconditions;
  */
 final class ComponentIsFocusableQuery {
   @RunsInEDT
-  static boolean isFocusable(final @Nonnull Component component) {
+  static boolean isFocusable(final @NotNull Component component) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {

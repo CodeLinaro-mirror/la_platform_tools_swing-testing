@@ -23,7 +23,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Point;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.test.recorder.ClickRecorder;
 import org.junit.Test;
@@ -43,11 +43,11 @@ public abstract class InputEventGenerator_pressMouse_TestCase extends InputEvent
   private final int buttonMask;
 
   @Parameters
-  public static @Nonnull Collection<Object[]> mouseButtons() {
+  public static @NotNull Collection<Object[]> mouseButtons() {
     return newArrayList(MouseButtonProvider.mouseButtons());
   }
 
-  public InputEventGenerator_pressMouse_TestCase(@Nonnull MouseButton button) {
+  public InputEventGenerator_pressMouse_TestCase(@NotNull MouseButton button) {
     this.button = checkNotNull(button);
     buttonMask = button.mask;
   }

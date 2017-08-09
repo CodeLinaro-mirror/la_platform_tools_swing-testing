@@ -21,7 +21,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JDesktopPane;
 import javax.swing.JInternalFrame;
 import javax.swing.JInternalFrame.JDesktopIcon;
@@ -36,7 +36,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
 final class JDesktopPaneChildrenFinder implements ChildrenFinderStrategy {
   @Override
   @RunsInCurrentThread
-  public @Nonnull Collection<Component> nonExplicitChildrenOf(@Nonnull Container c) {
+  public @NotNull Collection<Component> nonExplicitChildrenOf(@NotNull Container c) {
     if (!(c instanceof JDesktopPane)) {
       return emptyList();
     }
@@ -46,7 +46,7 @@ final class JDesktopPaneChildrenFinder implements ChildrenFinderStrategy {
   // From Abbot: add iconified frames, which are otherwise unreachable. For consistency, they are still considered
   // children of the desktop pane.
   @RunsInCurrentThread
-  private @Nonnull Collection<Component> internalFramesFromIcons(@Nonnull Container c) {
+  private @NotNull Collection<Component> internalFramesFromIcons(@NotNull Container c) {
     Collection<Component> frames = newArrayList();
     for (Component child : c.getComponents()) {
       if (child instanceof JDesktopIcon) {

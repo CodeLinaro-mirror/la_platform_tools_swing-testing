@@ -16,11 +16,11 @@ package org.fest.swing.fixture;
 
 import org.fest.swing.core.Robot;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import java.awt.*;
 
 public interface ContainerFixture<C extends Container> {
-  @Nonnull C target();
+  @NotNull C target();
 
-  @Nonnull Robot robot();
+  @NotNull Robot robot();
 }

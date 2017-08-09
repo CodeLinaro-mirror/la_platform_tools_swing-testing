@@ -25,7 +25,7 @@ import static org.fest.util.Arrays.array;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.text.JTextComponent;
@@ -149,7 +149,7 @@ public abstract class JComboBoxDriver_TestCase extends RobotBasedTestCase {
     final JComboBox comboBox = new JComboBox(array("first", "second", "third"));
 
     @RunsInEDT
-    static MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static MyWindow createNew(final @NotNull Class<?> testClass) {
       return execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -158,7 +158,7 @@ public abstract class JComboBoxDriver_TestCase extends RobotBasedTestCase {
       });
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       add(comboBox);
     }
@@ -170,7 +170,7 @@ public abstract class JComboBoxDriver_TestCase extends RobotBasedTestCase {
     JComboBoxCellReaderStub() {}
 
     @Override
-    public String valueAt(@Nonnull JComboBox comboBox, int index) {
+    public String valueAt(@NotNull JComboBox comboBox, int index) {
       methodInvocations.invoked("valueAt");
       return super.valueAt(comboBox, index);
     }

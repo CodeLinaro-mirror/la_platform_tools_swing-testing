@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -30,7 +30,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class ComponentRequestFocusTask {
   @RunsInEDT
-  static void giveFocusTo(final @Nonnull Component c) {
+  static void giveFocusTo(final @NotNull Component c) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

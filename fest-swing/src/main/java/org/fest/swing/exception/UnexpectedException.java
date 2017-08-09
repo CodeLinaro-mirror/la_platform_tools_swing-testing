@@ -14,7 +14,7 @@
  */
 package org.fest.swing.exception;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Error thrown when an unexpected error occurs.
@@ -29,7 +29,7 @@ public class UnexpectedException extends RuntimeException {
    * @param cause the unexpected exception.
    * @return the created exception.
    */
-  public static @Nonnull UnexpectedException unexpected(@Nonnull Throwable cause) {
+  public static @NotNull UnexpectedException unexpected(@NotNull Throwable cause) {
     return new UnexpectedException(cause);
   }
 
@@ -38,7 +38,7 @@ public class UnexpectedException extends RuntimeException {
    * 
    * @param cause the unexpected exception.
    */
-  public @Nonnull UnexpectedException(@Nonnull Throwable cause) {
+  public UnexpectedException(@NotNull Throwable cause) {
     super(cause);
   }
 
@@ -48,7 +48,7 @@ public class UnexpectedException extends RuntimeException {
    * @param message the detail message.
    * @param cause the unexpected exception.
    */
-  public UnexpectedException(@Nonnull String message, @Nonnull Throwable cause) {
+  public UnexpectedException(@NotNull String message, @NotNull Throwable cause) {
     super(message, cause);
   }
 }

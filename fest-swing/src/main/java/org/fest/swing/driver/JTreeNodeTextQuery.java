@@ -18,8 +18,8 @@ import static org.fest.swing.driver.JTreeMatchingPathQuery.matchingPathWithRootI
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
 
@@ -35,8 +35,8 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTreeNodeTextQuery {
   @RunsInEDT
-  static @Nullable String nodeText(final @Nonnull JTree tree, final int row, final @Nonnull JTreeLocation location,
-      final @Nonnull JTreePathFinder pathFinder) {
+  static @Nullable String nodeText(final @NotNull JTree tree, final int row, final @NotNull JTreeLocation location,
+      final @NotNull JTreePathFinder pathFinder) {
     return execute(new GuiQuery<String>() {
       @Override protected String executeInEDT() {
         TreePath matchingPath = location.pathFor(tree, row);
@@ -46,8 +46,8 @@ final class JTreeNodeTextQuery {
   }
 
   @RunsInEDT
-  static @Nullable String nodeText(final @Nonnull JTree tree, final @Nonnull String path,
-      final @Nonnull JTreePathFinder pathFinder) {
+  static @Nullable String nodeText(final @NotNull JTree tree, final @NotNull String path,
+      final @NotNull JTreePathFinder pathFinder) {
     return execute(new GuiQuery<String>() {
       @Override protected String executeInEDT() {
         TreePath matchingPath = matchingPathWithRootIfInvisible(tree, path, pathFinder);

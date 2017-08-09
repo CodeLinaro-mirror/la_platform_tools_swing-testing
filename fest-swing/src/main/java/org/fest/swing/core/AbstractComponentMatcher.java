@@ -16,7 +16,7 @@ package org.fest.swing.core;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -81,7 +81,7 @@ public abstract class AbstractComponentMatcher implements ResettableComponentMat
    *         this matcher, {@code false} otherwise.
    */
   @RunsInCurrentThread
-  protected final boolean requireShowingMatches(@Nonnull Component c) {
+  protected final boolean requireShowingMatches(@NotNull Component c) {
     return !requireShowing || c.isShowing();
   }
 

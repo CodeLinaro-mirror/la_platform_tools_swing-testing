@@ -21,7 +21,7 @@ import static org.fest.swing.timing.Timeout.timeout;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -33,7 +33,7 @@ import org.fest.swing.edt.GuiTask;
  */
 public final class ComponentRequestFocusAndWaitForFocusGainTask {
   @RunsInEDT
-  public static void giveFocusAndWaitTillIsFocused(final @Nonnull Component c) {
+  public static void giveFocusAndWaitTillIsFocused(final @NotNull Component c) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -44,7 +44,7 @@ public final class ComponentRequestFocusAndWaitForFocusGainTask {
   }
 
   @RunsInEDT
-  public static void waitTillHasFocus(final @Nonnull Component c) {
+  public static void waitTillHasFocus(final @NotNull Component c) {
     pause(untilFocused(c), timeout(500));
   }
 

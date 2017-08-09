@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.beans.PropertyVetoException;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JInternalFrame;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JInternalFrameSetIconTask {
   @RunsInEDT
-  static void setIcon(final @Nonnull JInternalFrame internalFrame, final @Nonnull JInternalFrameAction action) {
+  static void setIcon(final @NotNull JInternalFrame internalFrame, final @NotNull JInternalFrameAction action) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() throws PropertyVetoException {

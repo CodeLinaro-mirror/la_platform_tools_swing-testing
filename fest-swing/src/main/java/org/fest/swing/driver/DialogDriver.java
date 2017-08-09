@@ -19,7 +19,7 @@ import static org.fest.swing.driver.DialogModalQuery.isModal;
 
 import java.awt.Dialog;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.core.Robot;
@@ -44,7 +44,7 @@ public class DialogDriver extends WindowDriver {
    * 
    * @param robot the robot to use to simulate user input.
    */
-  public DialogDriver(@Nonnull Robot robot) {
+  public DialogDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -55,7 +55,7 @@ public class DialogDriver extends WindowDriver {
    * @throws AssertionError if the given {@code Dialog} is not modal.
    */
   @RunsInEDT
-  public void requireModal(@Nonnull Dialog dialog) {
+  public void requireModal(@NotNull Dialog dialog) {
     assertThat(isModal(dialog)).as(propertyName(dialog, "modal")).isTrue();
   }
 }

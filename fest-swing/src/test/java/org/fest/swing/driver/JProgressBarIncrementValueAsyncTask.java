@@ -23,7 +23,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.core.Robot;
@@ -37,8 +37,8 @@ import org.fest.swing.core.Robot;
 class JProgressBarIncrementValueAsyncTask {
   private static Logger logger = Logger.getAnonymousLogger();
 
-  static @Nonnull
-  TaskBuilder with(@Nonnull JProgressBar progressBar) {
+  static @NotNull
+  TaskBuilder with(@NotNull JProgressBar progressBar) {
     return new TaskBuilder(progressBar);
   }
 
@@ -53,7 +53,7 @@ class JProgressBarIncrementValueAsyncTask {
   private final int increment;
   private final long periodInMs;
 
-  private JProgressBarIncrementValueAsyncTask(@Nonnull Robot robot, @Nonnull JProgressBar progressBar, int increment,
+  private JProgressBarIncrementValueAsyncTask(@NotNull Robot robot, @NotNull JProgressBar progressBar, int increment,
       long periodInMs) {
     this.robot = robot;
     this.progressBar = progressBar;
@@ -62,7 +62,7 @@ class JProgressBarIncrementValueAsyncTask {
     task = createInnerTask();
   }
 
-  private @Nonnull
+  private @NotNull
   Runnable createInnerTask() {
     return new Runnable() {
       @Override
@@ -101,24 +101,24 @@ class JProgressBarIncrementValueAsyncTask {
     private int increment = 10;
     private long periodInMs = 1000;
 
-    TaskBuilder(@Nonnull JProgressBar progressBar) {
+    TaskBuilder(@NotNull JProgressBar progressBar) {
       this.progressBar = progressBar;
     }
 
-    @Nonnull
+    @NotNull
     TaskBuilder increment(int value) {
       increment = value;
       return this;
     }
 
-    @Nonnull
+    @NotNull
     TaskBuilder every(long duration, TimeUnit timeUnit) {
       periodInMs = timeUnit.toMillis(duration);
       return this;
     }
 
-    @Nonnull
-    JProgressBarIncrementValueAsyncTask createTask(@Nonnull Robot robot) {
+    @NotNull
+    JProgressBarIncrementValueAsyncTask createTask(@NotNull Robot robot) {
       return new JProgressBarIncrementValueAsyncTask(robot, progressBar, increment, periodInMs);
     }
   }

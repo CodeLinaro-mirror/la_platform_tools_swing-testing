@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.awt.Frame;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.core.Robot;
 import org.fest.swing.driver.FrameDriver;
@@ -41,7 +41,7 @@ public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, Fra
    * @throws NullPointerException if the given robot is {@code null}.
    * @throws NullPointerException if the given frame is {@code null}.
    */
-  public FrameFixture(@Nonnull Robot robot, @Nonnull Frame target) {
+  public FrameFixture(@NotNull Robot robot, @NotNull Frame target) {
     super(FrameFixture.class, robot, target);
   }
 
@@ -54,12 +54,12 @@ public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, Fra
    * @throws ComponentLookupException if a {@code Frame} having a matching name could not be found.
    * @throws ComponentLookupException if more than one {@code Frame} having a matching name is found.
    */
-  public FrameFixture(@Nonnull Robot robot, @Nullable String name) {
+  public FrameFixture(@NotNull Robot robot, @Nullable String name) {
     super(FrameFixture.class, robot, name, Frame.class);
   }
 
   @Override
-  protected @Nonnull FrameDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull FrameDriver createDriver(@NotNull Robot robot) {
     return new FrameDriver(robot);
   }
 
@@ -69,7 +69,7 @@ public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, Fra
    * @return this fixture.
    */
   @Override
-  public @Nonnull FrameFixture iconify() {
+  public @NotNull FrameFixture iconify() {
     driver().iconify(target());
     return this;
   }
@@ -80,7 +80,7 @@ public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, Fra
    * @return this fixture.
    */
   @Override
-  public @Nonnull FrameFixture deiconify() {
+  public @NotNull FrameFixture deiconify() {
     driver().deiconify(target());
     return this;
   }
@@ -92,7 +92,7 @@ public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, Fra
    * @throws ActionFailedException if the operating system does not support maximizing frames.
    */
   @Override
-  public @Nonnull FrameFixture maximize() {
+  public @NotNull FrameFixture maximize() {
     driver().maximize(target());
     return this;
   }
@@ -103,7 +103,7 @@ public class FrameFixture extends AbstractWindowFixture<FrameFixture, Frame, Fra
    * @return this fixture.
    */
   @Override
-  public @Nonnull FrameFixture normalize() {
+  public @NotNull FrameFixture normalize() {
     driver().normalize(target());
     return this;
   }

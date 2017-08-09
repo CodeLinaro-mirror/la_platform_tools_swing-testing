@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.io.File;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JFileChooser;
 
 import org.fest.swing.core.Robot;
@@ -40,7 +40,7 @@ public class JFileChooserFixture extends
    * @throws ComponentLookupException if a matching {@code JFileChooser} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JFileChooser} is found.
    */
-  public JFileChooserFixture(@Nonnull Robot robot) {
+  public JFileChooserFixture(@NotNull Robot robot) {
     super(JFileChooserFixture.class, robot, JFileChooser.class);
   }
 
@@ -52,7 +52,7 @@ public class JFileChooserFixture extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JFileChooserFixture(@Nonnull Robot robot, @Nonnull JFileChooser target) {
+  public JFileChooserFixture(@NotNull Robot robot, @NotNull JFileChooser target) {
     super(JFileChooserFixture.class, robot, target);
   }
 
@@ -65,12 +65,12 @@ public class JFileChooserFixture extends
    * @throws ComponentLookupException if a matching {@code JFileChooser} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JFileChooser} is found.
    */
-  public JFileChooserFixture(@Nonnull Robot robot, @Nullable String fileChooserName) {
+  public JFileChooserFixture(@NotNull Robot robot, @Nullable String fileChooserName) {
     super(JFileChooserFixture.class, robot, fileChooserName, JFileChooser.class);
   }
 
   @Override
-  protected @Nonnull JFileChooserDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JFileChooserDriver createDriver(@NotNull Robot robot) {
     return new JFileChooserDriver(robot);
   }
 
@@ -91,7 +91,7 @@ public class JFileChooserFixture extends
    * @return the found "Approve" button.
    * @throws ComponentLookupException if the "Approve" button cannot be found.
    */
-  public @Nonnull JButtonFixture approveButton() {
+  public @NotNull JButtonFixture approveButton() {
     return new JButtonFixture(robot(), driver().approveButton(target()));
   }
 
@@ -112,7 +112,7 @@ public class JFileChooserFixture extends
    * @return the found "Cancel" button.
    * @throws ComponentLookupException if the "Cancel" button cannot be found.
    */
-  public @Nonnull JButtonFixture cancelButton() {
+  public @NotNull JButtonFixture cancelButton() {
     return new JButtonFixture(robot(), driver().cancelButton(target()));
   }
 
@@ -123,7 +123,7 @@ public class JFileChooserFixture extends
    * @return the created fixture.
    * @throws ComponentLookupException if a matching textToMatch field could not be found.
    */
-  public @Nonnull JTextComponentFixture fileNameTextBox() {
+  public @NotNull JTextComponentFixture fileNameTextBox() {
     return new JTextComponentFixture(robot(), driver().fileNameTextBox(target()));
   }
 
@@ -140,7 +140,7 @@ public class JFileChooserFixture extends
    * @throws IllegalArgumentException if this fixture's {@code JFileChooser} cannot select directories and the file to
    *           select is a directory.
    */
-  public @Nonnull JFileChooserFixture selectFile(@Nonnull File file) {
+  public @NotNull JFileChooserFixture selectFile(@NotNull File file) {
     driver().selectFile(target(), file);
     return this;
   }
@@ -161,7 +161,7 @@ public class JFileChooserFixture extends
    * @throws IllegalArgumentException if this fixture's {@code JFileChooser} cannot select directories and any of the
    *           files to select is a directory.
    */
-  public @Nonnull JFileChooserFixture selectFiles(@Nonnull File... files) {
+  public @NotNull JFileChooserFixture selectFiles(@NotNull File... files) {
     driver().selectFiles(target(), files);
     return this;
   }
@@ -174,7 +174,7 @@ public class JFileChooserFixture extends
    * @throws IllegalStateException if this fixture's {@code JFileChooser} is not showing on the screen.
    * @return this fixture.
    */
-  public @Nonnull JFileChooserFixture setCurrentDirectory(@Nonnull File dir) {
+  public @NotNull JFileChooserFixture setCurrentDirectory(@NotNull File dir) {
     driver().setCurrentDirectory(target(), dir);
     return this;
   }

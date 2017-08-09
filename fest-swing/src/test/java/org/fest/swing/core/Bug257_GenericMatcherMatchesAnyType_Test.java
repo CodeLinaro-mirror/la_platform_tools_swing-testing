@@ -20,7 +20,7 @@ import static org.fest.swing.test.builder.JTextFields.textField;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JDialog;
 
 import org.fest.swing.test.core.EDTSafeTestCase;
@@ -47,7 +47,7 @@ public class Bug257_GenericMatcherMatchesAnyType_Test extends EDTSafeTestCase {
     }
 
     @Override
-    protected boolean isMatching(final @Nonnull T component) {
+    protected boolean isMatching(final @NotNull T component) {
       return true;
     }
   }

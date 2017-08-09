@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Supports functional testing of {@code Component}s that display text.
@@ -40,7 +40,7 @@ public interface TextDisplayFixture<S> {
    * @return this fixture.
    * @throws AssertionError if the text of the target component is not equal to or does not match the given one.
    */
-  @Nonnull S requireText(@Nullable String expected);
+  @NotNull S requireText(@Nullable String expected);
 
   /**
    * Asserts that the text of this fixture's {@code Component} matches the given regular expression pattern.
@@ -51,5 +51,5 @@ public interface TextDisplayFixture<S> {
    * @throws AssertionError if the text of the target component does not match the given regular expression pattern.
    * @since 1.2
    */
-  @Nonnull S requireText(@Nonnull Pattern pattern);
+  @NotNull S requireText(@NotNull Pattern pattern);
 }

@@ -18,7 +18,7 @@ import static org.mockito.Mockito.mock;
 
 import java.applet.Applet;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Implementations of {@link Applet}s to be used for testing.
@@ -26,7 +26,7 @@ import javax.annotation.Nonnull;
  * @author Alex Ruiz
  */
 public final class TestApplets {
-  public static @Nonnull Applet singletonAppletMock() {
+  public static @NotNull Applet singletonAppletMock() {
     return LazyLoadedSingleton.INSTANCE;
   }
 
@@ -34,7 +34,7 @@ public final class TestApplets {
     static final Applet INSTANCE = newAppletMock();
   }
 
-  public static @Nonnull Applet newAppletMock() {
+  public static @NotNull Applet newAppletMock() {
     return mock(Applet.class);
   }
 

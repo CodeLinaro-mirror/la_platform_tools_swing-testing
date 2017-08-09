@@ -3,7 +3,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
 
@@ -19,7 +19,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTreeExpandedPathQuery {
   @RunsInEDT
-  static boolean isExpanded(final @Nonnull JTree tree, final @Nonnull TreePath path) {
+  static boolean isExpanded(final @NotNull JTree tree, final @NotNull TreePath path) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {

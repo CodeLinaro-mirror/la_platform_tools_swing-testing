@@ -20,7 +20,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JScrollBar;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -85,7 +85,7 @@ public class AbstractContainerFixture_scrollBar_Test extends RobotBasedTestCase 
     robot.showWindow(window);
     JScrollBarFixture scrollBar = fixture.scrollBar(new GenericTypeMatcher<JScrollBar>(JScrollBar.class) {
       @Override
-      protected boolean isMatching(@Nonnull JScrollBar s) {
+      protected boolean isMatching(@NotNull JScrollBar s) {
         return s.getOrientation() == VERTICAL && s.getValue() == 8;
       }
     });
@@ -102,7 +102,7 @@ public class AbstractContainerFixture_scrollBar_Test extends RobotBasedTestCase 
   private static class MyWindow extends TestWindow {
     final JScrollBar scrollBar = new JScrollBar(VERTICAL, 8, 1, 6, 10);
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -112,7 +112,7 @@ public class AbstractContainerFixture_scrollBar_Test extends RobotBasedTestCase 
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       scrollBar.setName("scrollMeScrollBar");
       addComponents(scrollBar);

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.launcher;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * <p>
@@ -38,7 +38,7 @@ public class AppletParameter {
   public final String name;
   public final String value;
 
-  AppletParameter(@Nonnull String name, @Nonnull String value) {
+  AppletParameter(@NotNull String name, @NotNull String value) {
     this.name = name;
     this.value = value;
   }
@@ -49,7 +49,7 @@ public class AppletParameter {
    * @param name the name of the {@code Applet} parameter.
    * @return a builder of {@code AppletParameter}s.
    */
-  public static @Nonnull AppletParameterBuilder name(String name) {
+  public static @NotNull AppletParameterBuilder name(String name) {
     return new AppletParameterBuilder(name);
   }
 
@@ -61,7 +61,7 @@ public class AppletParameter {
   public static class AppletParameterBuilder {
     private final String name;
 
-    AppletParameterBuilder(@Nonnull String name) {
+    AppletParameterBuilder(@NotNull String name) {
       this.name = name;
     }
 
@@ -71,7 +71,7 @@ public class AppletParameter {
      * @param value the value for the {@code AppletParameter}.
      * @return the created {@code AppletParameter}.
      */
-    public AppletParameter value(@Nonnull String value) {
+    public AppletParameter value(@NotNull String value) {
       return new AppletParameter(name, value);
     }
   }

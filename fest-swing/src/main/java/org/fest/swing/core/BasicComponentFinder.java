@@ -28,8 +28,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JLabel;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -61,7 +61,7 @@ public final class BasicComponentFinder implements ComponentFinder {
    *
    * @return the created finder.
    */
-  public static @Nonnull ComponentFinder finderWithNewAwtHierarchy() {
+  public static @NotNull ComponentFinder finderWithNewAwtHierarchy() {
     return new BasicComponentFinder(ignoreExistingComponents());
   }
 
@@ -71,7 +71,7 @@ public final class BasicComponentFinder implements ComponentFinder {
    *
    * @return the created finder.
    */
-  public static @Nonnull ComponentFinder finderWithCurrentAwtHierarchy() {
+  public static @NotNull ComponentFinder finderWithCurrentAwtHierarchy() {
     return new BasicComponentFinder(new ExistingHierarchy());
   }
 
@@ -80,7 +80,7 @@ public final class BasicComponentFinder implements ComponentFinder {
    *
    * @param hierarchy the component hierarchy to use.
    */
-  protected BasicComponentFinder(@Nonnull ComponentHierarchy hierarchy) {
+  protected BasicComponentFinder(@NotNull ComponentHierarchy hierarchy) {
     this(hierarchy, null);
   }
 
@@ -90,7 +90,7 @@ public final class BasicComponentFinder implements ComponentFinder {
    * @param hierarchy the component hierarchy to use.
    * @param settings the configuration settings to use. It can be {@code null}.
    */
-  protected BasicComponentFinder(@Nonnull ComponentHierarchy hierarchy, @Nullable Settings settings) {
+  protected BasicComponentFinder(@NotNull ComponentHierarchy hierarchy, @Nullable Settings settings) {
     this.hierarchy = hierarchy;
     this.settings = settings;
     printer = new BasicComponentPrinter(hierarchy);
@@ -99,48 +99,48 @@ public final class BasicComponentFinder implements ComponentFinder {
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull ComponentPrinter printer() {
+  public @NotNull ComponentPrinter printer() {
     return printer;
   }
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull <T extends Component> T findByType(@Nonnull Class<T> type) {
+  public @NotNull <T extends Component> T findByType(@NotNull Class<T> type) {
     return findByType(type, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByType(@Nonnull Class<T> type, boolean showing) {
+  public @NotNull <T extends Component> T findByType(@NotNull Class<T> type, boolean showing) {
     return type.cast(find(new TypeMatcher(type, showing)));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByType(@Nonnull Container root, @Nonnull Class<T> type) {
+  public @NotNull <T extends Component> T findByType(@NotNull Container root, @NotNull Class<T> type) {
     return findByType(root, type, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByType(@Nonnull Container root, @Nonnull Class<T> type, boolean showing) {
+  public @NotNull <T extends Component> T findByType(@NotNull Container root, @NotNull Class<T> type, boolean showing) {
     return type.cast(find(root, new TypeMatcher(type, showing)));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByName(@Nullable String name, @Nonnull Class<T> type) {
+  public @NotNull <T extends Component> T findByName(@Nullable String name, @NotNull Class<T> type) {
     return findByName(name, type, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByName(@Nullable String name, @Nonnull Class<T> type, boolean showing) {
+  public @NotNull <T extends Component> T findByName(@Nullable String name, @NotNull Class<T> type, boolean showing) {
     Component found = find(new NameMatcher(name, type, showing));
     return type.cast(found);
   }
@@ -148,28 +148,28 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByName(@Nullable String name) {
+  public @NotNull Component findByName(@Nullable String name) {
     return findByName(name, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByName(@Nullable String name, boolean showing) {
+  public @NotNull Component findByName(@Nullable String name, boolean showing) {
     return find(new NameMatcher(name, showing));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByLabel(@Nullable String label, @Nonnull Class<T> type) {
+  public @NotNull <T extends Component> T findByLabel(@Nullable String label, @NotNull Class<T> type) {
     return findByLabel(label, type, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByLabel(@Nullable String label, @Nonnull Class<T> type, boolean showing) {
+  public @NotNull <T extends Component> T findByLabel(@Nullable String label, @NotNull Class<T> type, boolean showing) {
     Component found = find(new LabelMatcher(label, type, showing));
     return labelFor(found, type);
   }
@@ -177,14 +177,14 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByLabel(@Nullable String label) {
+  public @NotNull Component findByLabel(@Nullable String label) {
     return findByLabel(label, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByLabel(@Nullable String label, boolean showing) {
+  public @NotNull Component findByLabel(@Nullable String label, boolean showing) {
     Component found = find(new LabelMatcher(label, showing));
     return labelFor(found, Component.class);
   }
@@ -192,7 +192,7 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T find(@Nonnull GenericTypeMatcher<T> m) {
+  public @NotNull <T extends Component> T find(@NotNull GenericTypeMatcher<T> m) {
     Component found = find((ComponentMatcher) m);
     return m.supportedType().cast(found);
   }
@@ -200,23 +200,23 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component find(@Nonnull ComponentMatcher m) {
+  public @NotNull Component find(@NotNull ComponentMatcher m) {
     return find(hierarchy, m);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByName(
-      @Nonnull Container root, @Nullable String name, @Nonnull Class<T> type) {
+  public @NotNull <T extends Component> T findByName(
+      @NotNull Container root, @Nullable String name, @NotNull Class<T> type) {
     return findByName(root, name, type, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByName(
-      @Nonnull Container root, @Nullable String name, @Nonnull Class<T> type, boolean showing) {
+  public @NotNull <T extends Component> T findByName(
+      @NotNull Container root, @Nullable String name, @NotNull Class<T> type, boolean showing) {
     Component found = find(root, new NameMatcher(name, type, showing));
     return type.cast(found);
   }
@@ -224,30 +224,30 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByName(@Nonnull Container root, @Nullable String name) {
+  public @NotNull Component findByName(@NotNull Container root, @Nullable String name) {
     return findByName(root, name, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByName(@Nonnull Container root, @Nullable String name, boolean showing) {
+  public @NotNull Component findByName(@NotNull Container root, @Nullable String name, boolean showing) {
     return find(root, new NameMatcher(name, showing));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByLabel(
-      @Nonnull Container root, @Nullable String label, @Nonnull Class<T> type) {
+  public @NotNull <T extends Component> T findByLabel(
+      @NotNull Container root, @Nullable String label, @NotNull Class<T> type) {
     return findByLabel(root, label, type, requireShowing());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T findByLabel(
-      @Nonnull Container root, @Nullable String label, @Nonnull Class<T> type, boolean showing) {
+  public @NotNull <T extends Component> T findByLabel(
+      @NotNull Container root, @Nullable String label, @NotNull Class<T> type, boolean showing) {
     Component found = find(root, new LabelMatcher(label, type, showing));
     return labelFor(found, type);
   }
@@ -255,7 +255,7 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByLabel(@Nonnull Container root, @Nullable String label) {
+  public @NotNull Component findByLabel(@NotNull Container root, @Nullable String label) {
     return findByLabel(root, label, requireShowing());
   }
 
@@ -266,12 +266,12 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component findByLabel(@Nonnull Container root, @Nullable String label, boolean showing) {
+  public @NotNull Component findByLabel(@NotNull Container root, @Nullable String label, boolean showing) {
     Component found = find(root, new LabelMatcher(label, showing));
     return labelFor(found, Component.class);
   }
 
-  private @Nonnull <T> T labelFor(@Nonnull Component label, @Nonnull Class<T> type) {
+  private @NotNull <T> T labelFor(@NotNull Component label, @NotNull Class<T> type) {
     assertThat(label).isInstanceOf(JLabel.class);
     Component target = ((JLabel) label).getLabelFor();
     assertThat(target).isInstanceOf(type);
@@ -281,7 +281,7 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component> T find(@Nonnull Container root, @Nonnull GenericTypeMatcher<T> m) {
+  public @NotNull <T extends Component> T find(@NotNull Container root, @NotNull GenericTypeMatcher<T> m) {
     Component found = find(root, (ComponentMatcher) m);
     return m.supportedType().cast(found);
   }
@@ -289,12 +289,12 @@ public final class BasicComponentFinder implements ComponentFinder {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull Component find(@Nullable Container root, @Nonnull ComponentMatcher m) {
+  public @NotNull Component find(@Nullable Container root, @NotNull ComponentMatcher m) {
     return find(hierarchy(root), m);
   }
 
   @RunsInEDT
-  private @Nonnull Component find(@Nonnull ComponentHierarchy h, @Nonnull ComponentMatcher m) {
+  private @NotNull Component find(@NotNull ComponentHierarchy h, @NotNull ComponentMatcher m) {
     Collection<Component> found = finderDelegate.find(h, m);
     if (found.isEmpty()) {
       throw componentNotFound(h, m);
@@ -306,8 +306,8 @@ public final class BasicComponentFinder implements ComponentFinder {
   }
 
   @RunsInEDT
-  private @Nonnull ComponentLookupException componentNotFound(
-      @Nonnull ComponentHierarchy h, @Nonnull ComponentMatcher m) {
+  private @NotNull ComponentLookupException componentNotFound(
+      @NotNull ComponentHierarchy h, @NotNull ComponentMatcher m) {
     String message = concat("Unable to find component using matcher ", m, ".");
     if (includeHierarchyIfComponentNotFound()) {
       message = concat(message, lineSeparator(), lineSeparator(), "Component hierarchy:", lineSeparator(),
@@ -324,7 +324,7 @@ public final class BasicComponentFinder implements ComponentFinder {
   }
 
   @RunsInEDT
-  private @Nonnull String formattedHierarchy(@Nullable Container root) {
+  private @NotNull String formattedHierarchy(@Nullable Container root) {
     ByteArrayOutputStream out = new ByteArrayOutputStream();
     PrintStream printStream = new PrintStream(out, true);
     printer.printComponents(printStream, root);
@@ -333,8 +333,8 @@ public final class BasicComponentFinder implements ComponentFinder {
   }
 
   @RunsInEDT
-  private static @Nonnull ComponentLookupException multipleComponentsFound(
-      @Nonnull Collection<Component> found, @Nonnull ComponentMatcher m) {
+  private static @NotNull ComponentLookupException multipleComponentsFound(
+      @NotNull Collection<Component> found, @NotNull ComponentMatcher m) {
     StringBuilder message = new StringBuilder();
     String format = "Found more than one component using matcher %s. %n%nFound:";
     message.append(String.format(format, m.toString()));
@@ -346,8 +346,8 @@ public final class BasicComponentFinder implements ComponentFinder {
   }
 
   @RunsInEDT
-  private static void appendComponents(final @Nonnull StringBuilder message,
-      final @Nonnull Collection<Component> found) {
+  private static void appendComponents(final @NotNull StringBuilder message,
+      final @NotNull Collection<Component> found) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -372,26 +372,26 @@ public final class BasicComponentFinder implements ComponentFinder {
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull Collection<Component> findAll(@Nonnull ComponentMatcher m) {
+  public @NotNull Collection<Component> findAll(@NotNull ComponentMatcher m) {
     return finderDelegate.find(hierarchy, m);
   }
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull Collection<Component> findAll(@Nonnull Container root, @Nonnull ComponentMatcher m) {
+  public @NotNull Collection<Component> findAll(@NotNull Container root, @NotNull ComponentMatcher m) {
     return finderDelegate.find(hierarchy(root), m);
   }
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull <T extends Component> Collection<T> findAll(@Nonnull GenericTypeMatcher<T> m) {
+  public @NotNull <T extends Component> Collection<T> findAll(@NotNull GenericTypeMatcher<T> m) {
     return finderDelegate.find(hierarchy, m);
   }
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull <T extends Component> Collection<T> findAll(
-      @Nonnull Container root, @Nonnull GenericTypeMatcher<T> m) {
+  public @NotNull <T extends Component> Collection<T> findAll(
+      @NotNull Container root, @NotNull GenericTypeMatcher<T> m) {
     ComponentHierarchy h = hierarchy(root);
     return finderDelegate.find(h, m);
   }
@@ -411,7 +411,7 @@ public final class BasicComponentFinder implements ComponentFinder {
     return settings.componentLookupScope().requireShowing();
   }
 
-  private @Nonnull ComponentHierarchy hierarchy(@Nullable Container root) {
+  private @NotNull ComponentHierarchy hierarchy(@Nullable Container root) {
     if (root == null) {
       return hierarchy;
     }

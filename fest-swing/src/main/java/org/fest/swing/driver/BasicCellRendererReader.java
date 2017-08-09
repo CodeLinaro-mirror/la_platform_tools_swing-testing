@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import java.awt.Component;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JLabel;
 
 import org.fest.swing.annotation.RunsInCurrentThread;

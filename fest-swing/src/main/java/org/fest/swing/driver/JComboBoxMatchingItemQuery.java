@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -33,8 +33,8 @@ import org.fest.util.Preconditions;
  */
 final class JComboBoxMatchingItemQuery {
   @RunsInEDT
-  static int matchingItemIndex(final @Nonnull JComboBox comboBox, final @Nonnull TextMatcher matcher,
-      final @Nonnull JComboBoxCellReader cellReader) {
+  static int matchingItemIndex(final @NotNull JComboBox comboBox, final @NotNull TextMatcher matcher,
+      final @NotNull JComboBoxCellReader cellReader) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected @Nullable Integer executeInEDT() {

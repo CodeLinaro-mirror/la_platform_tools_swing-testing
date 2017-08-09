@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.driver.JTableCellPreconditions.checkCellIndicesInBounds;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -39,7 +39,7 @@ import org.fest.swing.data.TableCell;
  */
 final class JTableCellEditableQuery {
   @RunsInCurrentThread
-  static boolean isCellEditable(@Nonnull JTable table, @Nonnull TableCell cell) {
+  static boolean isCellEditable(@NotNull JTable table, @NotNull TableCell cell) {
     checkCellIndicesInBounds(table, cell);
     return table.isCellEditable(cell.row, cell.column);
   }

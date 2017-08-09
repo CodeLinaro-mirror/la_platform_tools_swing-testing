@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTabbedPane;
 
 import org.fest.swing.core.Robot;
@@ -42,7 +42,7 @@ public class JTabbedPaneFixture extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JTabbedPaneFixture(@Nonnull Robot robot, @Nonnull JTabbedPane target) {
+  public JTabbedPaneFixture(@NotNull Robot robot, @NotNull JTabbedPane target) {
     super(JTabbedPaneFixture.class, robot, target);
   }
 
@@ -55,12 +55,12 @@ public class JTabbedPaneFixture extends
    * @throws ComponentLookupException if a matching {@code JTabbedPane} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JTabbedPane} is found.
    */
-  public JTabbedPaneFixture(@Nonnull Robot robot, @Nonnull String tabbedPaneName) {
+  public JTabbedPaneFixture(@NotNull Robot robot, @NotNull String tabbedPaneName) {
     super(JTabbedPaneFixture.class, robot, tabbedPaneName, JTabbedPane.class);
   }
 
   @Override
-  protected @Nonnull JTabbedPaneDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JTabbedPaneDriver createDriver(@NotNull Robot robot) {
     return new JTabbedPaneDriver(robot);
   }
 
@@ -82,7 +82,7 @@ public class JTabbedPaneFixture extends
    * @throws IllegalStateException if this fixture's {@code JTabbedPane} is not showing on the screen.
    * @throws IndexOutOfBoundsException if the given index is not within the {@code JTabbedPane} bounds.
    */
-  public @Nonnull JTabbedPaneFixture selectTab(int index) {
+  public @NotNull JTabbedPaneFixture selectTab(int index) {
     driver().selectTab(target(), index);
     return this;
   }
@@ -96,7 +96,7 @@ public class JTabbedPaneFixture extends
    * @throws IllegalStateException if this fixture's {@code JTabbedPane} is not showing on the screen.
    * @throws LocationUnavailableException if a tab matching the given title could not be found.
    */
-  public @Nonnull JTabbedPaneFixture selectTab(@Nullable String title) {
+  public @NotNull JTabbedPaneFixture selectTab(@Nullable String title) {
     driver().selectTab(target(), title);
     return this;
   }
@@ -112,7 +112,7 @@ public class JTabbedPaneFixture extends
    * @throws LocationUnavailableException if a tab matching the given regular expression pattern could not be found.
    * @since 1.2
    */
-  public @Nonnull JTabbedPaneFixture selectTab(@Nonnull Pattern pattern) {
+  public @NotNull JTabbedPaneFixture selectTab(@NotNull Pattern pattern) {
     driver().selectTab(target(), pattern);
     return this;
   }
@@ -126,7 +126,7 @@ public class JTabbedPaneFixture extends
    * @throws IndexOutOfBoundsException if the given index is not within the {@code JTabbedPane} bounds.
    * @throws AssertionError if the title of the tab at the given index does not match the given one.
    */
-  public @Nonnull JTabbedPaneFixture requireTitle(@Nullable String title, @Nonnull Index index) {
+  public @NotNull JTabbedPaneFixture requireTitle(@Nullable String title, @NotNull Index index) {
     driver().requireTabTitle(target(), title, index);
     return this;
   }
@@ -141,7 +141,7 @@ public class JTabbedPaneFixture extends
    * @throws AssertionError if the title of the tab at the given index does not match the given regular expression
    *           pattern.
    */
-  public @Nonnull JTabbedPaneFixture requireTitle(@Nonnull Pattern pattern, @Nonnull Index index) {
+  public @NotNull JTabbedPaneFixture requireTitle(@NotNull Pattern pattern, @NotNull Index index) {
     driver().requireTabTitle(target(), pattern, index);
     return this;
   }
@@ -154,7 +154,7 @@ public class JTabbedPaneFixture extends
    * @return this fixture.
    * @throws AssertionError if the title of any of the tabs is not equal to the expected titles.
    */
-  public @Nonnull JTabbedPaneFixture requireTabTitles(@Nonnull String... titles) {
+  public @NotNull JTabbedPaneFixture requireTabTitles(@NotNull String... titles) {
     driver().requireTabTitles(target(), titles);
     return this;
   }

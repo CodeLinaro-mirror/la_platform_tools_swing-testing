@@ -18,7 +18,7 @@ import static org.fest.assertions.Assertions.assertThat;
 
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JButton;
 
 import org.junit.Test;
@@ -37,7 +37,7 @@ public class BasicComponentFinder_findAllUsingGenericTypeMatcherInRoot_Test exte
     windowTwo = MyWindow.createNew(getClass());
     Collection<JButton> found = finder.findAll(windowTwo, new GenericTypeMatcher<JButton>(JButton.class) {
       @Override
-      public boolean isMatching(@Nonnull JButton c) {
+      public boolean isMatching(@NotNull JButton c) {
         return true;
       }
     });

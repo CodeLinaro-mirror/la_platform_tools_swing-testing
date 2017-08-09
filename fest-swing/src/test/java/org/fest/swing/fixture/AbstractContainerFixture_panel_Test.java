@@ -20,7 +20,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JPanel;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -85,7 +85,7 @@ public class AbstractContainerFixture_panel_Test extends RobotBasedTestCase {
     robot.showWindow(window);
     JPanelFixture panel = fixture.panel(new GenericTypeMatcher<JPanel>(JPanel.class) {
       @Override
-      protected boolean isMatching(@Nonnull JPanel p) {
+      protected boolean isMatching(@NotNull JPanel p) {
         return RED.equals(p.getBackground());
       }
     });
@@ -102,7 +102,7 @@ public class AbstractContainerFixture_panel_Test extends RobotBasedTestCase {
   private static class MyWindow extends TestWindow {
     final JPanel panel = new JPanel();
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -112,7 +112,7 @@ public class AbstractContainerFixture_panel_Test extends RobotBasedTestCase {
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       panel.setName("myPanel");
       panel.setBackground(RED);

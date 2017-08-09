@@ -29,8 +29,8 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComponent;
 import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
@@ -58,7 +58,7 @@ public class AWT {
    * @return {@code true} if the point is inside the screen boundaries; {@code false} otherwise.
    * @since 1.2
    */
-  public static boolean isPointInScreenBoundaries(@Nonnull JComponent c, @Nonnull Point p) {
+  public static boolean isPointInScreenBoundaries(@NotNull JComponent c, @NotNull Point p) {
     Point where = translate(c, p.x, p.y);
     Rectangle screen = new Rectangle(TOOLKIT_PROVIDER.defaultToolkit().getScreenSize());
     return screen.contains(where);
@@ -71,7 +71,7 @@ public class AWT {
    * @return {@code true} if the point is inside the screen boundaries; {@code false} otherwise.
    * @since 1.2
    */
-  public static boolean isPointInScreenBoundaries(@Nonnull Point p) {
+  public static boolean isPointInScreenBoundaries(@NotNull Point p) {
     Rectangle screen = new Rectangle(TOOLKIT_PROVIDER.defaultToolkit().getScreenSize());
     return screen.contains(p);
   }
@@ -93,7 +93,7 @@ public class AWT {
    * @since 1.1
    */
   @RunsInCurrentThread
-  public static @Nullable Point translate(@Nonnull Component c, int x, int y) {
+  public static @Nullable Point translate(@NotNull Component c, int x, int y) {
     Point p = locationOnScreenOf(c);
     if (p == null) {
       return null;
@@ -109,7 +109,7 @@ public class AWT {
    * @return a point at the center of the visible area of the given {@code Component}.
    */
   @RunsInEDT
-  public static @Nonnull Point visibleCenterOf(@Nonnull final Component c) {
+  public static @NotNull Point visibleCenterOf(@NotNull final Component c) {
     Point center = execute(new GuiQuery<Point>() {
       @Override
       protected Point executeInEDT() {
@@ -136,7 +136,7 @@ public class AWT {
    * @return a point at the center of the given {@code Component}.
    */
   @RunsInCurrentThread
-  public static @Nonnull Point centerOf(@Nonnull Component c) {
+  public static @NotNull Point centerOf(@NotNull Component c) {
     Dimension size = c.getSize();
     return new Point(size.width / 2, size.height / 2);
   }
@@ -155,7 +155,7 @@ public class AWT {
    * @return a point at the center of the visible rectangle of the given {@code JComponent}.
    */
   @RunsInCurrentThread
-  public static @Nonnull Point centerOfVisibleRect(@Nonnull JComponent c) {
+  public static @NotNull Point centerOfVisibleRect(@NotNull JComponent c) {
     Rectangle r = c.getVisibleRect();
     return centerOf(checkNotNull(r));
   }
@@ -174,7 +174,7 @@ public class AWT {
    * @return a point at the center of the given {@code Rectangle}.
    */
   @RunsInCurrentThread
-  public static @Nonnull Point centerOf(@Nonnull Rectangle r) {
+  public static @NotNull Point centerOf(@NotNull Rectangle r) {
     return new Point((r.x + (r.width / 2)), (r.y + (r.height / 2)));
   }
 
@@ -192,7 +192,7 @@ public class AWT {
    * @return the insets of the given {@code Container}, or an empty one if no insets can be found.
    */
   @RunsInCurrentThread
-  public static @Nonnull Insets insetsFrom(@Nonnull Container c) {
+  public static @NotNull Insets insetsFrom(@NotNull Container c) {
     try {
       Insets insets = c.getInsets();
       if (insets != null) {
@@ -244,7 +244,7 @@ public class AWT {
    * @since 1.2
    */
   @RunsInCurrentThread
-  public static boolean isHeavyWeightPopup(@Nonnull Component c) {
+  public static boolean isHeavyWeightPopup(@NotNull Component c) {
     if (!(c instanceof Window) || c instanceof Dialog || c instanceof Frame) {
       return false;
     }
@@ -257,7 +257,7 @@ public class AWT {
   }
 
   @RunsInCurrentThread
-  private static @Nullable String obtainNameSafely(@Nonnull Component c) {
+  private static @Nullable String obtainNameSafely(@NotNull Component c) {
     // Work around some components throwing exceptions if getName is called prematurely
     try {
       return c.getName();
@@ -282,7 +282,7 @@ public class AWT {
    *         pop-up of any sort.
    */
   @RunsInCurrentThread
-  public static @Nullable Component invokerOf(final @Nonnull Component c) {
+  public static @Nullable Component invokerOf(final @NotNull Component c) {
     if (c instanceof JPopupMenu) {
       return ((JPopupMenu) c).getInvoker();
     }
@@ -307,7 +307,7 @@ public class AWT {
    *         {@code null}, if the {@code Component} is not showing on the screen.
    */
   @RunsInCurrentThread
-  public static @Nullable Point locationOnScreenOf(@Nonnull Component c) {
+  public static @Nullable Point locationOnScreenOf(@NotNull Component c) {
     if (!isAWTTreeLockHeld()) {
       return new Point(c.getLocationOnScreen());
     }
@@ -380,7 +380,7 @@ public class AWT {
   private static class ThreadStateChecker extends Thread {
     private final Object lock;
 
-    public ThreadStateChecker(@Nonnull Object lock) {
+    public ThreadStateChecker(@NotNull Object lock) {
       super("Thread state checker");
       setDaemon(true);
       this.lock = lock;

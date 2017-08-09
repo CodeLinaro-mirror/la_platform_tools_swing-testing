@@ -23,9 +23,9 @@ import java.awt.AWTEvent;
 import java.awt.event.AWTEventListener;
 import java.util.List;
 
-import javax.annotation.Nonnull;
-import javax.annotation.concurrent.GuardedBy;
-import javax.annotation.concurrent.ThreadSafe;
+import net.jcip.annotations.GuardedBy;
+import net.jcip.annotations.ThreadSafe;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * <p>
@@ -104,5 +104,5 @@ public abstract class EventDispatchThreadedEventListener implements AWTEventList
    * 
    * @param event the event to process.
    */
-  protected abstract void processEvent(@Nonnull AWTEvent event);
+  protected abstract void processEvent(@NotNull AWTEvent event);
 }

@@ -29,8 +29,8 @@ import java.beans.PropertyDescriptor;
 import java.util.List;
 import java.util.Map;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.util.Arrays;
@@ -55,8 +55,8 @@ public final class IntrospectionComponentFormatter extends ComponentFormatterTem
    * @param propertyNames the property names to show as the {@code String} representation of a given {@code Component}.
    * @throws NullPointerException if {@code targetType} is {@code null}.
    */
-  public IntrospectionComponentFormatter(@Nonnull Class<? extends Component> targetType,
-      @Nonnull String... propertyNames) {
+  public IntrospectionComponentFormatter(@NotNull Class<? extends Component> targetType,
+      @NotNull String... propertyNames) {
     this.targetType = checkNotNull(targetType);
     this.propertyNames = newArrayList(propertyNames);
     populate();
@@ -74,7 +74,7 @@ public final class IntrospectionComponentFormatter extends ComponentFormatterTem
     }
   }
 
-  private void register(@Nonnull PropertyDescriptor d) {
+  private void register(@NotNull PropertyDescriptor d) {
     String name = d.getName();
     if (!propertyNames.contains(name)) {
       return;
@@ -94,7 +94,7 @@ public final class IntrospectionComponentFormatter extends ComponentFormatterTem
    */
   @RunsInCurrentThread
   @Override
-  protected @Nonnull String doFormat(@Nonnull Component c) {
+  protected @NotNull String doFormat(@NotNull Component c) {
     StringBuilder b = new StringBuilder();
     b.append(c.getClass().getName()).append("[");
     int max = propertyNames.size() - 1;
@@ -108,7 +108,7 @@ public final class IntrospectionComponentFormatter extends ComponentFormatterTem
     return b.toString();
   }
 
-  private void appendProperty(@Nonnull StringBuilder b, @Nonnull String name, @Nonnull Component c) {
+  private void appendProperty(@NotNull StringBuilder b, @NotNull String name, @NotNull Component c) {
     b.append(name).append("=");
     try {
       b.append(propertyValue(c, name));
@@ -117,7 +117,7 @@ public final class IntrospectionComponentFormatter extends ComponentFormatterTem
     }
   }
 
-  private @Nullable Object propertyValue(@Nonnull Component c, @Nonnull String property) throws Exception {
+  private @Nullable Object propertyValue(@NotNull Component c, @NotNull String property) throws Exception {
     if ("showing".equals(property)) {
       return c.isShowing();
     }
@@ -137,7 +137,7 @@ public final class IntrospectionComponentFormatter extends ComponentFormatterTem
    * @return the type of AWT or Swing {@code Component} this formatter supports.
    */
   @Override
-  public @Nonnull Class<? extends Component> targetType() {
+  public @NotNull Class<? extends Component> targetType() {
     return targetType;
   }
 

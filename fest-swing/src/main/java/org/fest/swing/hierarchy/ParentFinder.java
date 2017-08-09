@@ -20,8 +20,8 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JInternalFrame;
 import javax.swing.JPopupMenu;
 import javax.swing.MenuElement;
@@ -49,7 +49,7 @@ class ParentFinder {
    * @return the parent for the given {@code Component}.
    */
   @RunsInCurrentThread
-  @Nullable Container parentOf(@Nonnull Component c) {
+  @Nullable Container parentOf(@NotNull Component c) {
     Container p = c.getParent();
     if (p == null && c instanceof JInternalFrame) {
       p = parentOf((JInternalFrame) c);
@@ -58,7 +58,7 @@ class ParentFinder {
   }
 
   @RunsInCurrentThread
-  private @Nullable Container parentOf(@Nonnull JInternalFrame internalFrame) {
+  private @Nullable Container parentOf(@NotNull JInternalFrame internalFrame) {
     // From Abbot: workaround for bug in JInternalFrame: COMPONENT_HIDDEN is sent before the desktop icon is set, so
     // JInternalFrame.getDesktopPane will throw a NPE if called while dispatching that event. Reported against 1.4.x.
     return desktopPaneOf(internalFrame);
@@ -96,7 +96,7 @@ class ParentFinder {
    * @return the invoker of the given {@code Component} if found. Otherwise, {@code null}.
    */
   @RunsInCurrentThread
-  @Nullable Component invokerFor(@Nonnull Component c) {
+  @Nullable Component invokerFor(@NotNull Component c) {
     if (c instanceof JPopupMenu) {
       return ((JPopupMenu) c).getInvoker();
     }

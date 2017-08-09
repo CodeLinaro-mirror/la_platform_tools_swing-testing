@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.AbstractButton;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,7 +32,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class AbstractButtonSelectedQuery {
   @RunsInEDT
-  static boolean isSelected(final @Nonnull AbstractButton button) {
+  static boolean isSelected(final @NotNull AbstractButton button) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {

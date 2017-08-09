@@ -27,8 +27,8 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
@@ -61,7 +61,7 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    *
    * @param robot the robot the robot to use to simulate user input.
    */
-  public JComponentDriver(@Nonnull Robot robot) {
+  public JComponentDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -79,7 +79,7 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    * @param r the visible {@code Rectangle}.
    */
   @RunsInCurrentThread
-  protected final void scrollToVisible(@Nonnull T c, @Nonnull Rectangle r) {
+  protected final void scrollToVisible(@NotNull T c, @NotNull Rectangle r) {
     // From Abbot:
     // Ideally, we'd use scrollBar commands to effect the scrolling, but that gets really complicated for no real gain
     // in function. Fortunately, Swing's Scrollable makes for a simple solution.
@@ -104,7 +104,7 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    *         {@code Rectangle}.
    */
   @RunsInCurrentThread
-  protected static boolean isVisible(@Nonnull JComponent c, @Nonnull Rectangle r) {
+  protected static boolean isVisible(@NotNull JComponent c, @NotNull Rectangle r) {
     return c.getVisibleRect().contains(r);
   }
 
@@ -124,7 +124,7 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    *         {@code Rectangle}.
    */
   @RunsInCurrentThread
-  protected final boolean isVisible(@Nonnull T c, @Nonnull Point p) {
+  protected final boolean isVisible(@NotNull T c, @NotNull Point p) {
     return c.getVisibleRect().contains(p);
   }
 
@@ -138,7 +138,7 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    * @throws ActionFailedException if it is not possible to type any of the found {@code KeyStroke}s.
    */
   @RunsInEDT
-  protected final void invokeAction(@Nonnull JComponent c, @Nonnull String name) {
+  protected final void invokeAction(@NotNull JComponent c, @NotNull String name) {
     robot.focusAndWaitForFocusGain(c);
     for (KeyStroke keyStroke : keyStrokesForAction(c, name)) {
       try {
@@ -152,12 +152,12 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
   }
 
   @RunsInCurrentThread
-  private static KeyStroke[] keyStrokesForAction(@Nonnull JComponent component, @Nonnull String actionName) {
+  private static KeyStroke[] keyStrokesForAction(@NotNull JComponent component, @NotNull String actionName) {
     Object key = findActionKey(actionName, checkNotNull(component.getActionMap()));
     return findKeyStrokesForAction(actionName, key, checkNotNull(component.getInputMap()));
   }
 
-  private void type(@Nonnull KeyStroke keyStroke) {
+  private void type(@NotNull KeyStroke keyStroke) {
     if (keyStroke.getKeyCode() == VK_UNDEFINED) {
       robot.type(keyStroke.getKeyChar());
       return;
@@ -174,7 +174,7 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireToolTip(@Nonnull JComponent c, @Nullable String expected) {
+  public void requireToolTip(@NotNull JComponent c, @Nullable String expected) {
     verifyThat(toolTipOf(c)).as(propertyName(c, TOOL_TIP_TEXT_PROPERTY)).isEqualOrMatches(expected);
   }
 
@@ -188,7 +188,7 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireToolTip(@Nonnull T c, @Nonnull Pattern pattern) {
+  public void requireToolTip(@NotNull T c, @NotNull Pattern pattern) {
     verifyThat(toolTipOf(c)).as(propertyName(c, TOOL_TIP_TEXT_PROPERTY)).matches(pattern);
   }
 
@@ -202,11 +202,11 @@ public class JComponentDriver<T extends JComponent> extends ContainerDriver<T> {
    * @since 1.2
    */
   @RunsInEDT
-  public @Nullable Object clientProperty(@Nonnull T c, @Nonnull Object key) {
+  public @Nullable Object clientProperty(@NotNull T c, @NotNull Object key) {
     return clientPropertyIn(c, checkNotNull(key));
   }
 
-  private static @Nullable Object clientPropertyIn(final @Nonnull JComponent c, final @Nonnull Object key) {
+  private static @Nullable Object clientPropertyIn(final @NotNull JComponent c, final @NotNull Object key) {
     return execute(new GuiQuery<Object>() {
       @Override
       protected @Nullable Object executeInEDT() {

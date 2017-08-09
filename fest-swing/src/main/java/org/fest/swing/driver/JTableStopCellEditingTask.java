@@ -19,7 +19,7 @@ import static org.fest.swing.driver.JTableCellPreconditions.validateCellIsEditab
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
 
@@ -35,7 +35,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTableStopCellEditingTask {
   @RunsInEDT
-  static void stopEditing(final @Nonnull TableCellEditor cellEditor) {
+  static void stopEditing(final @NotNull TableCellEditor cellEditor) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -45,7 +45,7 @@ final class JTableStopCellEditingTask {
   }
 
   @RunsInEDT
-  static void stopEditing(final @Nonnull JTable table, final int row, final int column) {
+  static void stopEditing(final @NotNull JTable table, final int row, final int column) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -55,7 +55,7 @@ final class JTableStopCellEditingTask {
   }
 
   @RunsInEDT
-  static void checkStateAndStopEditing(final @Nonnull JTable table, final int row, final int column) {
+  static void checkStateAndStopEditing(final @NotNull JTable table, final int row, final int column) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -67,13 +67,13 @@ final class JTableStopCellEditingTask {
   }
 
   @RunsInCurrentThread
-  private static void doStopCellEditing(@Nonnull JTable table, int row, int column) {
+  private static void doStopCellEditing(@NotNull JTable table, int row, int column) {
     TableCellEditor editor = checkNotNull(table.getCellEditor(row, column));
     doStopCellEditing(editor);
   }
 
   @RunsInCurrentThread
-  private static void doStopCellEditing(@Nonnull TableCellEditor cellEditor) {
+  private static void doStopCellEditing(@NotNull TableCellEditor cellEditor) {
     checkNotNull(cellEditor);
     cellEditor.stopCellEditing();
   }

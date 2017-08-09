@@ -16,8 +16,8 @@ package org.fest.swing.test.query;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiQuery;
 public final class JComboBoxSelectedItemQuery {
   @RunsInEDT
   public static @Nullable
-  Object selectedItemOf(final @Nonnull JComboBox comboBox) {
+  Object selectedItemOf(final @NotNull JComboBox comboBox) {
     return execute(new GuiQuery<Object>() {
       @Override
       protected Object executeInEDT() {

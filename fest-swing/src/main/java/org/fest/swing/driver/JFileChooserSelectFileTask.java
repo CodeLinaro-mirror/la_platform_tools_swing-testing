@@ -24,7 +24,7 @@ import static org.fest.util.ToString.toStringOf;
 
 import java.io.File;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFileChooser;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -38,7 +38,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JFileChooserSelectFileTask {
   @RunsInEDT
-  static void setSelectedFile(final @Nonnull JFileChooser fileChooser, final @Nonnull File file) {
+  static void setSelectedFile(final @NotNull JFileChooser fileChooser, final @NotNull File file) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -50,7 +50,7 @@ final class JFileChooserSelectFileTask {
   }
 
   @RunsInEDT
-  static void setSelectedFiles(final @Nonnull JFileChooser fileChooser, final @Nonnull File[] files) {
+  static void setSelectedFiles(final @NotNull JFileChooser fileChooser, final @NotNull File[] files) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

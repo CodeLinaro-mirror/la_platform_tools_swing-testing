@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComponent;
 
 import org.fest.swing.core.Robot;
@@ -47,7 +47,7 @@ public abstract class AbstractJPopupMenuInvokerFixture<S, T extends JComponent, 
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  public AbstractJPopupMenuInvokerFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull Class<? extends T> type) {
+  public AbstractJPopupMenuInvokerFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull Class<? extends T> type) {
     super(selfType, robot, type);
   }
 
@@ -63,8 +63,8 @@ public abstract class AbstractJPopupMenuInvokerFixture<S, T extends JComponent, 
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  public AbstractJPopupMenuInvokerFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nullable String name,
-      @Nonnull Class<? extends T> type) {
+  public AbstractJPopupMenuInvokerFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @Nullable String name,
+      @NotNull Class<? extends T> type) {
     super(selfType, robot, name, type);
   }
 
@@ -77,7 +77,7 @@ public abstract class AbstractJPopupMenuInvokerFixture<S, T extends JComponent, 
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public AbstractJPopupMenuInvokerFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull T target) {
+  public AbstractJPopupMenuInvokerFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull T target) {
     super(selfType, robot, target);
   }
 
@@ -90,7 +90,7 @@ public abstract class AbstractJPopupMenuInvokerFixture<S, T extends JComponent, 
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public @Nonnull JPopupMenuFixture showPopupMenu() {
+  public @NotNull JPopupMenuFixture showPopupMenu() {
     return new JPopupMenuFixture(robot(), driver().invokePopupMenu(target()));
   }
 
@@ -104,7 +104,7 @@ public abstract class AbstractJPopupMenuInvokerFixture<S, T extends JComponent, 
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(@Nonnull Point p) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(@NotNull Point p) {
     return new JPopupMenuFixture(robot(), driver().invokePopupMenu(target(), p));
   }
 }

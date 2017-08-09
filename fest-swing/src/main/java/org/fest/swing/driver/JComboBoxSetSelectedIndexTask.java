@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,7 +32,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JComboBoxSetSelectedIndexTask {
   @RunsInEDT
-  static void setSelectedIndex(final @Nonnull JComboBox comboBox, final int index) {
+  static void setSelectedIndex(final @NotNull JComboBox comboBox, final int index) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

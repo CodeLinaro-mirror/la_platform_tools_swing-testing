@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import java.awt.Component;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Implementation of {@link CellRendererReader} that returns a pre-set value as the value read from a cell renderer

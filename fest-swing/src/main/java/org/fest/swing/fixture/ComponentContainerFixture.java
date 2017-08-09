@@ -17,8 +17,8 @@ package org.fest.swing.fixture;
 import java.awt.Component;
 import java.awt.Dialog;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -61,7 +61,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JButton} is found.
    */
   @RunsInEDT
-  @Nonnull JButtonFixture button();
+  @NotNull JButtonFixture button();
 
   /**
    * Finds a {@link JButton} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -72,7 +72,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JButton} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JButtonFixture button(@Nonnull GenericTypeMatcher<? extends JButton> matcher);
+  @NotNull JButtonFixture button(@NotNull GenericTypeMatcher<? extends JButton> matcher);
 
   /**
    * Finds a {@link JButton} in this fixture's {@code Container}, which name matches the specified one.
@@ -83,7 +83,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JButton} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JButtonFixture button(@Nullable String name);
+  @NotNull JButtonFixture button(@Nullable String name);
 
   /**
    * Returns a {@code JCheckBox} found in this fixture's {@code Container}.
@@ -93,7 +93,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JCheckBox} is found.
    */
   @RunsInEDT
-  @Nonnull JCheckBoxFixture checkBox();
+  @NotNull JCheckBoxFixture checkBox();
 
   /**
    * Finds a {@code JCheckBox} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -105,7 +105,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JCheckBoxFixture checkBox(@Nonnull GenericTypeMatcher<? extends JCheckBox> matcher);
+  @NotNull JCheckBoxFixture checkBox(@NotNull GenericTypeMatcher<? extends JCheckBox> matcher);
 
   /**
    * Finds a {@code JCheckBox} in this fixture's {@code Container}, which name matches the specified one.
@@ -115,7 +115,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if a {@code JCheckBox} having a matching name could not be found.
    */
   @RunsInEDT
-  @Nonnull JCheckBoxFixture checkBox(@Nullable String name);
+  @NotNull JCheckBoxFixture checkBox(@Nullable String name);
 
   /**
    * Returns a {@code JComboBox} found in this fixture's {@code Container}.
@@ -125,7 +125,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JComboBox} is found.
    */
   @RunsInEDT
-  @Nonnull JComboBoxFixture comboBox();
+  @NotNull JComboBoxFixture comboBox();
 
   /**
    * Finds a {@code JComboBox} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -137,7 +137,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JComboBoxFixture comboBox(@Nonnull GenericTypeMatcher<? extends JComboBox> matcher);
+  @NotNull JComboBoxFixture comboBox(@NotNull GenericTypeMatcher<? extends JComboBox> matcher);
 
   /**
    * Finds a {@code JComboBox} in this fixture's {@code Container}, which name matches the specified one.
@@ -148,7 +148,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JComboBox} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JComboBoxFixture comboBox(@Nullable String name);
+  @NotNull JComboBoxFixture comboBox(@Nullable String name);
 
   /**
    * Returns the only {@code Dialog} currently available (if any.) This method uses the value defined in
@@ -159,7 +159,7 @@ public interface ComponentContainerFixture {
    * @see #dialog(Timeout)
    */
   @RunsInEDT
-  @Nonnull DialogFixture dialog();
+  @NotNull DialogFixture dialog();
 
   /**
    * Returns the only {@code Dialog} currently available (if any.)
@@ -170,7 +170,7 @@ public interface ComponentContainerFixture {
    * @since 1.2
    */
   @RunsInEDT
-  @Nonnull DialogFixture dialog(@Nonnull Timeout timeout);
+  @NotNull DialogFixture dialog(@NotNull Timeout timeout);
 
   /**
    * Finds a {@code Dialog} that matches the specified search criteria. This method uses the value defined in
@@ -182,7 +182,7 @@ public interface ComponentContainerFixture {
    * @see #dialog(GenericTypeMatcher, Timeout)
    */
   @RunsInEDT
-  @Nonnull DialogFixture dialog(@Nonnull GenericTypeMatcher<? extends Dialog> matcher);
+  @NotNull DialogFixture dialog(@NotNull GenericTypeMatcher<? extends Dialog> matcher);
 
   /**
    * Finds a {@code Dialog} that matches the specified search criteria.
@@ -194,7 +194,7 @@ public interface ComponentContainerFixture {
    * @since 1.2
    */
   @RunsInEDT
-  @Nonnull DialogFixture dialog(@Nonnull GenericTypeMatcher<? extends Dialog> matcher, @Nonnull Timeout timeout);
+  @NotNull DialogFixture dialog(@NotNull GenericTypeMatcher<? extends Dialog> matcher, @NotNull Timeout timeout);
 
   /**
    * Finds a {@code Dialog} with a name matching the specified one. This method uses the value defined in
@@ -206,7 +206,7 @@ public interface ComponentContainerFixture {
    * @see #dialog(String, Timeout)
    */
   @RunsInEDT
-  @Nonnull DialogFixture dialog(@Nullable String name);
+  @NotNull DialogFixture dialog(@Nullable String name);
 
   /**
    * Finds a {@code Dialog} with a name matching the specified one.
@@ -218,7 +218,7 @@ public interface ComponentContainerFixture {
    * @since 1.2
    */
   @RunsInEDT
-  @Nonnull DialogFixture dialog(@Nullable String name, @Nonnull Timeout timeout);
+  @NotNull DialogFixture dialog(@Nullable String name, @NotNull Timeout timeout);
 
   /**
    * Returns the only {@code JFileChooser} currently available (if any.) This method uses the value defined in
@@ -229,7 +229,7 @@ public interface ComponentContainerFixture {
    * @see #fileChooser(Timeout)
    */
   @RunsInEDT
-  @Nonnull JFileChooserFixture fileChooser();
+  @NotNull JFileChooserFixture fileChooser();
 
   /**
    * Returns the only {@code JFileChooser} currently available (if any.)
@@ -239,7 +239,7 @@ public interface ComponentContainerFixture {
    * @throws WaitTimedOutError if a {@code JFileChooser} could not be found.
    */
   @RunsInEDT
-  @Nonnull JFileChooserFixture fileChooser(@Nonnull Timeout timeout);
+  @NotNull JFileChooserFixture fileChooser(@NotNull Timeout timeout);
 
   /**
    * Finds a {@code JFileChooser} that matches the specified search criteria. This method uses the value defined in
@@ -251,7 +251,7 @@ public interface ComponentContainerFixture {
    * @see #fileChooser(GenericTypeMatcher, Timeout)
    */
   @RunsInEDT
-  @Nonnull JFileChooserFixture fileChooser(@Nonnull GenericTypeMatcher<? extends JFileChooser> matcher);
+  @NotNull JFileChooserFixture fileChooser(@NotNull GenericTypeMatcher<? extends JFileChooser> matcher);
 
   /**
    * Finds a {@code JFileChooser} that matches the specified search criteria.
@@ -262,8 +262,8 @@ public interface ComponentContainerFixture {
    * @throws WaitTimedOutError if a {@code JFileChooser} could not be found.
    */
   @RunsInEDT
-  @Nonnull JFileChooserFixture fileChooser(@Nonnull GenericTypeMatcher<? extends JFileChooser> matcher,
-      @Nonnull Timeout timeout);
+  @NotNull JFileChooserFixture fileChooser(@NotNull GenericTypeMatcher<? extends JFileChooser> matcher,
+      @NotNull Timeout timeout);
 
   /**
    * Finds a {@code JFileChooser} with a name matching the specified one. This method uses the value defined in
@@ -275,7 +275,7 @@ public interface ComponentContainerFixture {
    * @see #fileChooser(String, Timeout)
    */
   @RunsInEDT
-  @Nonnull JFileChooserFixture fileChooser(@Nullable String name);
+  @NotNull JFileChooserFixture fileChooser(@Nullable String name);
 
   /**
    * Finds a {@code JFileChooser} with a name matching the specified one.
@@ -286,7 +286,7 @@ public interface ComponentContainerFixture {
    * @throws WaitTimedOutError if a {@code JFileChooser} could not be found.
    */
   @RunsInEDT
-  @Nonnull JFileChooserFixture fileChooser(@Nullable String name, @Nonnull Timeout timeout);
+  @NotNull JFileChooserFixture fileChooser(@Nullable String name, @NotNull Timeout timeout);
 
   /**
    * Returns a {@code JLabel} found in this fixture's {@code Container}.
@@ -296,7 +296,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JLabel} is found.
    */
   @RunsInEDT
-  @Nonnull JLabelFixture label();
+  @NotNull JLabelFixture label();
 
   /**
    * Finds a {@code JLabel} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -307,7 +307,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JLabel} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JLabelFixture label(@Nonnull GenericTypeMatcher<? extends JLabel> matcher);
+  @NotNull JLabelFixture label(@NotNull GenericTypeMatcher<? extends JLabel> matcher);
 
   /**
    * Finds a {@code JLabel} in this fixture's {@code Container}, which name matches the specified one.
@@ -318,7 +318,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JLabel} having a matching name could is found.
    */
   @RunsInEDT
-  @Nonnull JLabelFixture label(@Nullable String name);
+  @NotNull JLabelFixture label(@Nullable String name);
 
   /**
    * Returns a {@code JList} found in this fixture's {@code Container}.
@@ -328,7 +328,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JList} is found.
    */
   @RunsInEDT
-  @Nonnull JListFixture list();
+  @NotNull JListFixture list();
 
   /**
    * Finds a {@code JList} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -339,7 +339,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JList} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JListFixture list(@Nonnull GenericTypeMatcher<? extends JList> matcher);
+  @NotNull JListFixture list(@NotNull GenericTypeMatcher<? extends JList> matcher);
 
   /**
    * Finds a {@code JList} in this fixture's {@code Container}, which name matches the specified one.
@@ -350,7 +350,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JList} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JListFixture list(@Nullable String name);
+  @NotNull JListFixture list(@Nullable String name);
 
   /**
    * Finds a {@code JMenuItem} in this fixture's {@code Container}, which path matches the given one.
@@ -370,7 +370,7 @@ public interface ComponentContainerFixture {
    * @throws AssertionError if the {@code Component} found under the given path is not a {@code JMenuItem}.
    */
   @RunsInEDT
-  @Nonnull JMenuItemFixture menuItemWithPath(@Nonnull String... path);
+  @NotNull JMenuItemFixture menuItemWithPath(@NotNull String... path);
 
   /**
    * Finds a {@code JMenuItem}, contained in this fixture's {@code Container}, which name matches the specified one.
@@ -381,7 +381,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JMenuItem} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JMenuItemFixture menuItem(@Nullable String name);
+  @NotNull JMenuItemFixture menuItem(@Nullable String name);
 
   /**
    * Finds a {@code JMenuItem}, contained in this fixture's {@code Container}, that matches the specified search
@@ -394,7 +394,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JMenuItemFixture menuItem(@Nonnull GenericTypeMatcher<? extends JMenuItem> matcher);
+  @NotNull JMenuItemFixture menuItem(@NotNull GenericTypeMatcher<? extends JMenuItem> matcher);
 
   /**
    * Returns the only {@code JOptionPane} currently available (if any.) This method uses the value defined in
@@ -405,7 +405,7 @@ public interface ComponentContainerFixture {
    * @see #optionPane(Timeout)
    */
   @RunsInEDT
-  @Nonnull JOptionPaneFixture optionPane();
+  @NotNull JOptionPaneFixture optionPane();
 
   /**
    * Returns the only {@code JOptionPane} currently available (if any.)
@@ -415,7 +415,7 @@ public interface ComponentContainerFixture {
    * @throws WaitTimedOutError if a {@code JOptionPane} could not be found.
    */
   @RunsInEDT
-  @Nonnull JOptionPaneFixture optionPane(@Nonnull Timeout timeout);
+  @NotNull JOptionPaneFixture optionPane(@NotNull Timeout timeout);
 
   /**
    * Returns a {@code JPanel} found in this fixture's {@code Container}.
@@ -425,7 +425,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JPanel} is found.
    */
   @RunsInEDT
-  @Nonnull JPanelFixture panel();
+  @NotNull JPanelFixture panel();
 
   /**
    * Finds a {@code JPanel} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -436,7 +436,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JPanel} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JPanelFixture panel(@Nonnull GenericTypeMatcher<? extends JPanel> matcher);
+  @NotNull JPanelFixture panel(@NotNull GenericTypeMatcher<? extends JPanel> matcher);
 
   /**
    * Finds a {@code JPanel} in this fixture's {@code Container}, which name matches the specified one.
@@ -446,7 +446,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if a {@code JPanel} having a matching name could not be found.
    */
   @RunsInEDT
-  @Nonnull JPanelFixture panel(@Nullable String name);
+  @NotNull JPanelFixture panel(@Nullable String name);
 
   /**
    * Returns a {@code JProgressBar} found in this fixture's {@code Container}.
@@ -456,7 +456,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JProgressBar} is found.
    */
   @RunsInEDT
-  @Nonnull JProgressBarFixture progressBar();
+  @NotNull JProgressBarFixture progressBar();
 
   /**
    * Finds a {@code JProgressBar} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -469,7 +469,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JProgressBarFixture progressBar(@Nonnull GenericTypeMatcher<? extends JProgressBar> matcher);
+  @NotNull JProgressBarFixture progressBar(@NotNull GenericTypeMatcher<? extends JProgressBar> matcher);
 
   /**
    * Finds a {@code JProgressBar} in this fixture's {@code Container}, which name matches the specified one.
@@ -479,7 +479,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if a {@code JProgressBar} having a matching name could not be found.
    */
   @RunsInEDT
-  @Nonnull JProgressBarFixture progressBar(@Nullable String name);
+  @NotNull JProgressBarFixture progressBar(@Nullable String name);
 
   /**
    * Returns a {@code JRadioButton} found in this fixture's {@code Container}.
@@ -489,7 +489,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JRadioButton} is found.
    */
   @RunsInEDT
-  @Nonnull JRadioButtonFixture radioButton();
+  @NotNull JRadioButtonFixture radioButton();
 
   /**
    * Finds a {@code JRadioButton} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -502,7 +502,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JRadioButtonFixture radioButton(@Nonnull GenericTypeMatcher<? extends JRadioButton> matcher);
+  @NotNull JRadioButtonFixture radioButton(@NotNull GenericTypeMatcher<? extends JRadioButton> matcher);
 
   /**
    * Finds a {@code JRadioButton} in this fixture's {@code Container}, which name matches the specified one.
@@ -513,7 +513,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JRadioButton} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JRadioButtonFixture radioButton(@Nullable String name);
+  @NotNull JRadioButtonFixture radioButton(@Nullable String name);
 
   /**
    * Returns a {@code JScrollBar} found in this fixture's {@code Container}.
@@ -523,7 +523,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JScrollBar} is found.
    */
   @RunsInEDT
-  @Nonnull JScrollBarFixture scrollBar();
+  @NotNull JScrollBarFixture scrollBar();
 
   /**
    * Finds a {@code JScrollBar} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -535,7 +535,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JScrollBarFixture scrollBar(@Nonnull GenericTypeMatcher<? extends JScrollBar> matcher);
+  @NotNull JScrollBarFixture scrollBar(@NotNull GenericTypeMatcher<? extends JScrollBar> matcher);
 
   /**
    * Finds a {@code JScrollBar} in this fixture's {@code Container}, which name matches the specified one.
@@ -546,7 +546,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JScrollBar} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JScrollBarFixture scrollBar(@Nullable String name);
+  @NotNull JScrollBarFixture scrollBar(@Nullable String name);
 
   /**
    * Returns a {@code JScrollPane} found in this fixture's {@code Container}.
@@ -556,7 +556,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JScrollPane} is found.
    */
   @RunsInEDT
-  @Nonnull JScrollPaneFixture scrollPane();
+  @NotNull JScrollPaneFixture scrollPane();
 
   /**
    * Finds a {@code JScrollPane} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -569,7 +569,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JScrollPaneFixture scrollPane(@Nonnull GenericTypeMatcher<? extends JScrollPane> matcher);
+  @NotNull JScrollPaneFixture scrollPane(@NotNull GenericTypeMatcher<? extends JScrollPane> matcher);
 
   /**
    * Finds a {@code JScrollPane} in this fixture's {@code Container}, which name matches the specified one.
@@ -580,7 +580,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JScrollPane} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JScrollPaneFixture scrollPane(@Nullable String name);
+  @NotNull JScrollPaneFixture scrollPane(@Nullable String name);
 
   /**
    * Returns a {@code JSlider} found in this fixture's {@code Container}.
@@ -590,7 +590,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSlider} is found.
    */
   @RunsInEDT
-  @Nonnull JSliderFixture slider();
+  @NotNull JSliderFixture slider();
 
   /**
    * Finds a {@code JSlider} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -601,7 +601,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSlider} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JSliderFixture slider(@Nonnull GenericTypeMatcher<? extends JSlider> matcher);
+  @NotNull JSliderFixture slider(@NotNull GenericTypeMatcher<? extends JSlider> matcher);
 
   /**
    * Finds a {@code JSlider} in this fixture's {@code Container}, which name matches the specified one.
@@ -612,7 +612,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSlider} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JSliderFixture slider(@Nullable String name);
+  @NotNull JSliderFixture slider(@Nullable String name);
 
   /**
    * Returns a {@code JSpinner} found in this fixture's {@code Container}.
@@ -622,7 +622,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSpinner} is found.
    */
   @RunsInEDT
-  @Nonnull JSpinnerFixture spinner();
+  @NotNull JSpinnerFixture spinner();
 
   /**
    * Finds a {@code JSpinner} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -633,7 +633,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSpinner} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JSpinnerFixture spinner(@Nonnull GenericTypeMatcher<? extends JSpinner> matcher);
+  @NotNull JSpinnerFixture spinner(@NotNull GenericTypeMatcher<? extends JSpinner> matcher);
 
   /**
    * Finds a {@code JSpinner} in this fixture's {@code Container}, which name matches the specified one.
@@ -644,7 +644,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSpinner} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JSpinnerFixture spinner(@Nullable String name);
+  @NotNull JSpinnerFixture spinner(@Nullable String name);
 
   /**
    * Returns the {@code JSplitPane} found in this fixture's {@code Container}.
@@ -654,7 +654,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSplitPane} is found.
    */
   @RunsInEDT
-  @Nonnull JSplitPaneFixture splitPane();
+  @NotNull JSplitPaneFixture splitPane();
 
   /**
    * Finds a {@code JSplitPane} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -666,7 +666,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JSplitPaneFixture splitPane(@Nonnull GenericTypeMatcher<? extends JSplitPane> matcher);
+  @NotNull JSplitPaneFixture splitPane(@NotNull GenericTypeMatcher<? extends JSplitPane> matcher);
 
   /**
    * Finds a {@code JSplitPane} in this fixture's {@code Container}, which name matches the specified one.
@@ -677,7 +677,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JSplitPane} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JSplitPaneFixture splitPane(@Nullable String name);
+  @NotNull JSplitPaneFixture splitPane(@Nullable String name);
 
   /**
    * Returns a {@code JTabbedPane} found in this fixture's {@code Container}.
@@ -687,7 +687,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTabbedPane} is found.
    */
   @RunsInEDT
-  @Nonnull JTabbedPaneFixture tabbedPane();
+  @NotNull JTabbedPaneFixture tabbedPane();
 
   /**
    * Finds a {@code JTabbedPane} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -700,7 +700,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JTabbedPaneFixture tabbedPane(@Nonnull GenericTypeMatcher<? extends JTabbedPane> matcher);
+  @NotNull JTabbedPaneFixture tabbedPane(@NotNull GenericTypeMatcher<? extends JTabbedPane> matcher);
 
   /**
    * Finds a {@code JTabbedPane} in this fixture's {@code Container}, which name matches the specified one.
@@ -711,7 +711,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTabbedPane} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JTabbedPaneFixture tabbedPane(@Nullable String name);
+  @NotNull JTabbedPaneFixture tabbedPane(@Nullable String name);
 
   /**
    * Returns a {@code JTable} found in this fixture's {@code Container}.
@@ -721,7 +721,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTable} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JTableFixture table();
+  @NotNull JTableFixture table();
 
   /**
    * Finds a {@code JTable} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -732,7 +732,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTable} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JTableFixture table(@Nonnull GenericTypeMatcher<? extends JTable> matcher);
+  @NotNull JTableFixture table(@NotNull GenericTypeMatcher<? extends JTable> matcher);
 
   /**
    * Finds a {@code JTable} in this fixture's {@code Container}, which name matches the specified one.
@@ -743,7 +743,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTable} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JTableFixture table(@Nullable String name);
+  @NotNull JTableFixture table(@Nullable String name);
 
   /**
    * Returns a {@code JTextComponent} found in this fixture's {@code Container}.
@@ -753,7 +753,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTextComponent} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JTextComponentFixture textBox();
+  @NotNull JTextComponentFixture textBox();
 
   /**
    * Finds a {@code JTextComponent} in this fixture's {@code Container} managed by this fixture, that matches the
@@ -767,7 +767,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JTextComponentFixture textBox(@Nonnull GenericTypeMatcher<? extends JTextComponent> matcher);
+  @NotNull JTextComponentFixture textBox(@NotNull GenericTypeMatcher<? extends JTextComponent> matcher);
 
   /**
    * Finds a {@code JTextComponent} in this fixture's {@code Container} managed by this fixture, which name matches the
@@ -788,7 +788,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JToggleButton} is found.
    */
   @RunsInEDT
-  @Nonnull JToggleButtonFixture toggleButton();
+  @NotNull JToggleButtonFixture toggleButton();
 
   /**
    * Finds a {@code JToggleButton} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -801,7 +801,7 @@ public interface ComponentContainerFixture {
    *           found.
    */
   @RunsInEDT
-  @Nonnull JToggleButtonFixture toggleButton(@Nonnull GenericTypeMatcher<? extends JToggleButton> matcher);
+  @NotNull JToggleButtonFixture toggleButton(@NotNull GenericTypeMatcher<? extends JToggleButton> matcher);
 
   /**
    * Finds a {@code JToggleButton} in this fixture's {@code Container}, which name matches the specified one.
@@ -812,7 +812,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JToggleButton} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JToggleButtonFixture toggleButton(@Nullable String name);
+  @NotNull JToggleButtonFixture toggleButton(@Nullable String name);
 
   /**
    * Returns a {@code JToolBar} found in this fixture's {@code Container}.
@@ -822,7 +822,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JToolBar} having a matching name could is found.
    */
   @RunsInEDT
-  @Nonnull JToolBarFixture toolBar();
+  @NotNull JToolBarFixture toolBar();
 
   /**
    * Finds a {@code JToolBar} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -833,7 +833,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JToolBar} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JToolBarFixture toolBar(@Nonnull GenericTypeMatcher<? extends JToolBar> matcher);
+  @NotNull JToolBarFixture toolBar(@NotNull GenericTypeMatcher<? extends JToolBar> matcher);
 
   /**
    * Finds a {@code JToolBar} in this fixture's {@code Container}, which name matches the specified one.
@@ -844,7 +844,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JToolBar} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JToolBarFixture toolBar(@Nullable String name);
+  @NotNull JToolBarFixture toolBar(@Nullable String name);
 
   /**
    * Returns a {@code JTree} found in this fixture's {@code Container}.
@@ -854,7 +854,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTree} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JTreeFixture tree();
+  @NotNull JTreeFixture tree();
 
   /**
    * Finds a {@code JTree} in this fixture's {@code Container}, that matches the specified search criteria.
@@ -865,7 +865,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTree} that matches the given search criteria is found.
    */
   @RunsInEDT
-  @Nonnull JTreeFixture tree(@Nonnull GenericTypeMatcher<? extends JTree> matcher);
+  @NotNull JTreeFixture tree(@NotNull GenericTypeMatcher<? extends JTree> matcher);
 
   /**
    * Finds a {@code JTree} in this fixture's {@code Container}, which name matches the specified one.
@@ -876,7 +876,7 @@ public interface ComponentContainerFixture {
    * @throws ComponentLookupException if more than one {@code JTree} having a matching name is found.
    */
   @RunsInEDT
-  @Nonnull JTreeFixture tree(@Nullable String name);
+  @NotNull JTreeFixture tree(@Nullable String name);
 
   /**
    * Returns a {@link AbstractComponentFixture} managing a component inside this fixture's {@code Container}. This is an
@@ -886,11 +886,11 @@ public interface ComponentContainerFixture {
    * @return a {@code ComponentFixture} managing a component inside this fixture's {@code Container}.
    */
   @RunsInEDT
-  @Nonnull <C extends Component, F extends AbstractComponentFixture<?, C, ?>> F with(
-      @Nonnull ComponentFixtureExtension<C, F> extension);
+  @NotNull <C extends Component, F extends AbstractComponentFixture<?, C, ?>> F with(
+      @NotNull ComponentFixtureExtension<C, F> extension);
 
   /**
    * @return the timeout to use when looking for a dialog. It's value is 100 ms.
    */
-  @Nonnull Timeout defaultDialogLookupTimeout();
+  @NotNull Timeout defaultDialogLookupTimeout();
 }

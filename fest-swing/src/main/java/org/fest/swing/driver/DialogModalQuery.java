@@ -19,8 +19,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Dialog;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -34,7 +34,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class DialogModalQuery {
   @RunsInEDT
-  static boolean isModal(final @Nonnull Dialog dialog) {
+  static boolean isModal(final @NotNull Dialog dialog) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected @Nullable Boolean executeInEDT() {

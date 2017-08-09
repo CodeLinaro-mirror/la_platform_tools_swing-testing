@@ -63,9 +63,8 @@ import java.awt.event.WindowEvent;
 import java.util.Collection;
 import java.util.List;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.concurrent.GuardedBy;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
@@ -130,12 +129,12 @@ public class BasicRobot implements Robot {
    * 
    * @return the created {@code Robot}.
    */
-  public static @Nonnull Robot robotWithNewAwtHierarchy() {
+  public static @NotNull Robot robotWithNewAwtHierarchy() {
     Object screenLockOwner = acquireScreenLock();
     return new BasicRobot(screenLockOwner, ignoreExistingComponents());
   }
 
-  public static @Nonnull Robot robotWithNewAwtHierarchyWithoutScreenLock() {
+  public static @NotNull Robot robotWithNewAwtHierarchyWithoutScreenLock() {
     return new BasicRobot(null, ignoreExistingComponents());
   }
 
@@ -144,24 +143,24 @@ public class BasicRobot implements Robot {
    * 
    * @return the created {@code Robot}.
    */
-  public static @Nonnull Robot robotWithCurrentAwtHierarchy() {
+  public static @NotNull Robot robotWithCurrentAwtHierarchy() {
     Object screenLockOwner = acquireScreenLock();
     return new BasicRobot(screenLockOwner, new ExistingHierarchy());
   }
 
   // TODO document
-  public static @Nonnull Robot robotWithCurrentAwtHierarchyWithoutScreenLock() {
+  public static @NotNull Robot robotWithCurrentAwtHierarchyWithoutScreenLock() {
     return new BasicRobot(null, new ExistingHierarchy());
   }
 
-  private static @Nonnull Object acquireScreenLock() {
+  private static @NotNull Object acquireScreenLock() {
     Object screenLockOwner = new Object();
     ScreenLock.instance().acquire(screenLockOwner);
     return screenLockOwner;
   }
 
   @VisibleForTesting
-  BasicRobot(@Nullable Object screenLockOwner, @Nonnull ComponentHierarchy hierarchy) {
+  BasicRobot(@Nullable Object screenLockOwner, @NotNull ComponentHierarchy hierarchy) {
     this.screenLockOwner = screenLockOwner;
     this.hierarchy = hierarchy;
     settings = new Settings();
@@ -174,34 +173,34 @@ public class BasicRobot implements Robot {
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull ComponentPrinter printer() {
+  public @NotNull ComponentPrinter printer() {
     return finder().printer();
   }
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull ComponentFinder finder() {
+  public @NotNull ComponentFinder finder() {
     return finder;
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void showWindow(@Nonnull Window w) {
+  public void showWindow(@NotNull Window w) {
     showWindow(w, null, true);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void showWindow(@Nonnull Window w, @Nonnull Dimension size) {
+  public void showWindow(@NotNull Window w, @NotNull Dimension size) {
     showWindow(w, size, true);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void showWindow(@Nonnull final Window w, @Nullable final Dimension size, final boolean pack) {
+  public void showWindow(@NotNull final Window w, @Nullable final Dimension size, final boolean pack) {
     EventQueue.invokeLater(new Runnable() {
       @Override
       public void run() {
@@ -218,13 +217,13 @@ public class BasicRobot implements Robot {
   }
 
   @RunsInCurrentThread
-  private void packAndEnsureSafePosition(@Nonnull Window w) {
+  private void packAndEnsureSafePosition(@NotNull Window w) {
     w.pack();
     w.setLocation(100, 100);
   }
 
   @RunsInEDT
-  private void waitForWindow(@Nonnull Window w) {
+  private void waitForWindow(@NotNull Window w) {
     long start = currentTimeMillis();
     while (!windowMonitor.isWindowReady(w) || !isShowing(w)) {
       long elapsed = currentTimeMillis() - start;
@@ -238,7 +237,7 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void close(@Nonnull Window w) {
+  public void close(@NotNull Window w) {
     WindowEvent event = new WindowEvent(w, WINDOW_CLOSING);
     // If the window contains an applet, send the event on the applet's queue instead to ensure a shutdown from the
     // applet's context (assists AppletViewer cleanup).
@@ -255,7 +254,7 @@ public class BasicRobot implements Robot {
    * @return the {@code Applet} descendant of the given AWT {@code Container}, or {@code null} if none is found.
    */
   @RunsInEDT
-  private @Nullable Applet findAppletDescendent(@Nonnull Container c) {
+  private @Nullable Applet findAppletDescendent(@NotNull Container c) {
     List<Component> found = newArrayList(finder.findAll(c, new TypeMatcher(Applet.class)));
     if (found.size() == 1) {
       return (Applet) found.get(0);
@@ -266,19 +265,19 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void focusAndWaitForFocusGain(@Nonnull Component c) {
+  public void focusAndWaitForFocusGain(@NotNull Component c) {
     focus(c, true);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void focus(@Nonnull Component c) {
+  public void focus(@NotNull Component c) {
     focus(c, false);
   }
 
   @RunsInEDT
-  private void focus(@Nonnull Component target, boolean wait) {
+  private void focus(@NotNull Component target, boolean wait) {
     Component currentOwner = inEdtFocusOwner();
     if (currentOwner == target) {
       return;
@@ -336,7 +335,7 @@ public class BasicRobot implements Robot {
    * @param w the window to activate.
    */
   @RunsInEDT
-  private void activate(@Nonnull Window w) {
+  private void activate(@NotNull Window w) {
     activateWindow(w);
     moveMouse(w); // For pointer-focus systems
   }
@@ -376,7 +375,7 @@ public class BasicRobot implements Robot {
   }
 
   @RunsInEDT
-  private static void disposeWindows(final @Nonnull ComponentHierarchy hierarchy) {
+  private static void disposeWindows(final @NotNull ComponentHierarchy hierarchy) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -390,7 +389,7 @@ public class BasicRobot implements Robot {
   }
 
   @RunsInCurrentThread
-  private static void dispose(final @Nonnull ComponentHierarchy hierarchy, @Nonnull Window w) {
+  private static void dispose(final @NotNull ComponentHierarchy hierarchy, @NotNull Window w) {
     hierarchy.dispose(w);
     w.setVisible(false);
     w.dispose();
@@ -399,35 +398,35 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void click(@Nonnull Component c) {
+  public void click(@NotNull Component c) {
     click(c, LEFT_BUTTON);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void rightClick(@Nonnull Component c) {
+  public void rightClick(@NotNull Component c) {
     click(c, RIGHT_BUTTON);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void click(@Nonnull Component c, @Nonnull MouseButton button) {
+  public void click(@NotNull Component c, @NotNull MouseButton button) {
     click(c, button, 1);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void doubleClick(@Nonnull Component c) {
+  public void doubleClick(@NotNull Component c) {
     click(c, LEFT_BUTTON, 2);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void click(@Nonnull Component c, @Nonnull MouseButton button, int times) {
+  public void click(@NotNull Component c, @NotNull MouseButton button, int times) {
     Point where = visibleCenterOf(c);
     if (c instanceof JComponent) {
       where = scrollIfNecessary((JComponent) c);
@@ -435,7 +434,7 @@ public class BasicRobot implements Robot {
     click(c, where, button, times);
   }
 
-  private @Nonnull Point scrollIfNecessary(@Nonnull JComponent c) {
+  private @NotNull Point scrollIfNecessary(@NotNull JComponent c) {
     scrollToVisible(this, c);
     return visibleCenterOf(c);
   }
@@ -443,25 +442,25 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void click(@Nonnull Component c, @Nonnull Point where) {
+  public void click(@NotNull Component c, @NotNull Point where) {
     click(c, where, LEFT_BUTTON, 1);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void click(@Nonnull Point where, @Nonnull MouseButton button, int times) {
+  public void click(@NotNull Point where, @NotNull MouseButton button, int times) {
     doClick(null, where, button, times);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void click(@Nonnull Component c, @Nonnull Point where, @Nonnull MouseButton button, int times) {
+  public void click(@NotNull Component c, @NotNull Point where, @NotNull MouseButton button, int times) {
     doClick(c, where, button, times);
   }
 
-  private void doClick(@Nullable Component c, @Nonnull Point where, @Nonnull MouseButton button, int times) {
+  private void doClick(@Nullable Component c, @NotNull Point where, @NotNull MouseButton button, int times) {
     int mask = button.mask;
     int modifierMask = mask & ~BUTTON_MASK;
     mask &= BUTTON_MASK;
@@ -516,21 +515,21 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void moveMouse(@Nonnull Component c) {
+  public void moveMouse(@NotNull Component c) {
     moveMouse(c, visibleCenterOf(c));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void moveMouse(@Nonnull Component c, @Nonnull Point p) {
+  public void moveMouse(@NotNull Component c, @NotNull Point p) {
     moveMouse(c, p.x, p.y);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void moveMouse(@Nonnull Component c, int x, int y) {
+  public void moveMouse(@NotNull Component c, int x, int y) {
     if (!waitForComponentToBeReady(c, settings.timeoutToBeVisible())) {
       throw actionFailure(concat("Could not obtain position of component ", format(c)));
     }
@@ -540,7 +539,7 @@ public class BasicRobot implements Robot {
 
   /** {@inheritDoc} */
   @Override
-  public void moveMouse(@Nonnull Point p) {
+  public void moveMouse(@NotNull Point p) {
     moveMouse(p.x, p.y);
   }
 
@@ -552,19 +551,19 @@ public class BasicRobot implements Robot {
 
   /** {@inheritDoc} */
   @Override
-  public void pressMouse(@Nonnull MouseButton button) {
+  public void pressMouse(@NotNull MouseButton button) {
     eventGenerator.pressMouse(button.mask);
   }
 
   /** {@inheritDoc} */
   @Override
-  public void pressMouse(@Nonnull Component c, @Nonnull Point where) {
+  public void pressMouse(@NotNull Component c, @NotNull Point where) {
     pressMouse(c, where, LEFT_BUTTON);
   }
 
   /** {@inheritDoc} */
   @Override
-  public void pressMouse(@Nonnull Component c, @Nonnull Point where, @Nonnull MouseButton button) {
+  public void pressMouse(@NotNull Component c, @NotNull Point where, @NotNull MouseButton button) {
     jitter(c, where);
     moveMouse(c, where.x, where.y);
     eventGenerator.pressMouse(c, where, button.mask);
@@ -572,14 +571,14 @@ public class BasicRobot implements Robot {
 
   /** {@inheritDoc} */
   @Override
-  public void pressMouse(@Nonnull Point where, @Nonnull MouseButton button) {
+  public void pressMouse(@NotNull Point where, @NotNull MouseButton button) {
     eventGenerator.pressMouse(where, button.mask);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void releaseMouse(@Nonnull MouseButton button) {
+  public void releaseMouse(@NotNull MouseButton button) {
     mouseRelease(button.mask);
   }
 
@@ -596,7 +595,7 @@ public class BasicRobot implements Robot {
 
   /** {@inheritDoc} */
   @Override
-  public void rotateMouseWheel(@Nonnull Component c, int amount) {
+  public void rotateMouseWheel(@NotNull Component c, int amount) {
     moveMouse(c);
     rotateMouseWheel(amount);
   }
@@ -611,14 +610,14 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void jitter(@Nonnull Component c) {
+  public void jitter(@NotNull Component c) {
     jitter(c, visibleCenterOf(c));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void jitter(@Nonnull Component c, @Nonnull Point where) {
+  public void jitter(@NotNull Component c, @NotNull Point where) {
     int x = where.x;
     int y = where.y;
     moveMouse(c, (x > 0 ? x - 1 : x + 1), y);
@@ -626,7 +625,7 @@ public class BasicRobot implements Robot {
 
   // Wait the given number of milliseconds for the component to be showing and ready.
   @RunsInEDT
-  private boolean waitForComponentToBeReady(@Nonnull Component c, long timeout) {
+  private boolean waitForComponentToBeReady(@NotNull Component c, long timeout) {
     if (isReadyForInput(c)) {
       return true;
     }
@@ -649,7 +648,7 @@ public class BasicRobot implements Robot {
   }
 
   @RunsInEDT
-  private static @Nonnull Pair<Component, Point> invokerAndCenterOfInvoker(final @Nonnull JPopupMenu popupMenu) {
+  private static @NotNull Pair<Component, Point> invokerAndCenterOfInvoker(final @NotNull JPopupMenu popupMenu) {
     Pair<Component, Point> result = execute(new GuiQuery<Pair<Component, Point>>() {
       @Override
       protected Pair<Component, Point> executeInEDT() {
@@ -663,7 +662,7 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void enterText(@Nonnull String text) {
+  public void enterText(@NotNull String text) {
     checkNotNull(text);
     for (char character : text.toCharArray()) {
       type(character);
@@ -674,7 +673,7 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void enterText(@Nonnull String text, @Nonnull Component c) {
+  public void enterText(@NotNull String text, @NotNull Component c) {
     checkNotNull(text);
     for (char character : text.toCharArray()) {
       type(character, c);
@@ -704,7 +703,7 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void type(char character, @Nonnull Component c) {
+  public void type(char character, @NotNull Component c) {
     checkNotNull(c);
 
     // Allow any pending robot events to complete; otherwise we might stuff the typed event before previous
@@ -731,7 +730,7 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void pressAndReleaseKey(int keyCode, @Nonnull int... modifiers) {
+  public void pressAndReleaseKey(int keyCode, @NotNull int... modifiers) {
     keyPressAndRelease(keyCode, unify(modifiers));
     waitForIdle();
   }
@@ -739,7 +738,7 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void pressAndReleaseKeys(@Nonnull int... keyCodes) {
+  public void pressAndReleaseKeys(@NotNull int... keyCodes) {
     for (int keyCode : keyCodes) {
       keyPressAndRelease(keyCode, 0);
       waitForIdle();
@@ -809,7 +808,7 @@ public class BasicRobot implements Robot {
     }
   }
 
-  private void waitForIdle(@Nonnull EventQueue eventQueue) {
+  private void waitForIdle(@NotNull EventQueue eventQueue) {
     if (EventQueue.isDispatchThread()) {
       throw new IllegalThreadStateException("Cannot call method from the event dispatcher thread");
     }
@@ -840,7 +839,7 @@ public class BasicRobot implements Robot {
 
   // Indicates whether we timed out waiting for the invocation to run
   @RunsInEDT
-  private boolean postInvocationEvent(@Nonnull EventQueue eventQueue, long timeout) {
+  private boolean postInvocationEvent(@NotNull EventQueue eventQueue, long timeout) {
     Object lock = new RobotIdleLock();
     synchronized (lock) {
       eventQueue.postEvent(new InvocationEvent(toolkit, EMPTY_RUNNABLE, lock, true));
@@ -870,14 +869,14 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JPopupMenu showPopupMenu(@Nonnull Component invoker) {
+  public @NotNull JPopupMenu showPopupMenu(@NotNull Component invoker) {
     return showPopupMenu(invoker, visibleCenterOf(invoker));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JPopupMenu showPopupMenu(@Nonnull Component invoker, @Nonnull Point location) {
+  public @NotNull JPopupMenu showPopupMenu(@NotNull Component invoker, @NotNull Point location) {
     if (isFocusable(invoker)) {
       focusAndWaitForFocusGain(invoker);
     }
@@ -921,7 +920,7 @@ public class BasicRobot implements Robot {
    */
   @Override
   @RunsInCurrentThread
-  public boolean isReadyForInput(@Nonnull Component c) {
+  public boolean isReadyForInput(@NotNull Component c) {
     Window w = windowAncestorOf(c);
     if (w == null) {
       throw actionFailure(concat("Component ", format(c), " does not have a Window ancestor"));
@@ -965,13 +964,13 @@ public class BasicRobot implements Robot {
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull Settings settings() {
+  public @NotNull Settings settings() {
     return settings;
   }
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull ComponentHierarchy hierarchy() {
+  public @NotNull ComponentHierarchy hierarchy() {
     return hierarchy;
   }
 

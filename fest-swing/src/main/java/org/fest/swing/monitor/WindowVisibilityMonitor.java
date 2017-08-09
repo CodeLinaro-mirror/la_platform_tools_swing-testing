@@ -20,7 +20,7 @@ import java.awt.event.ComponentListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 
@@ -33,7 +33,7 @@ import org.fest.swing.annotation.RunsInEDT;
 class WindowVisibilityMonitor extends WindowAdapter implements ComponentListener {
   private final Windows windows;
 
-  WindowVisibilityMonitor(@Nonnull Windows windows) {
+  WindowVisibilityMonitor(@NotNull Windows windows) {
     this.windows = windows;
   }
 

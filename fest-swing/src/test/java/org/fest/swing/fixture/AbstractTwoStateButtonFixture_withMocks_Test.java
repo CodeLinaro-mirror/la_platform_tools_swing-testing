@@ -18,7 +18,7 @@ import static org.fest.assertions.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.AbstractButton;
 
 import org.fest.swing.core.Robot;
@@ -71,7 +71,7 @@ public class AbstractTwoStateButtonFixture_withMocks_Test {
     }
 
     @Override
-    protected @Nonnull AbstractButtonDriver createDriver(@Nonnull Robot robot) {
+    protected @NotNull AbstractButtonDriver createDriver(@NotNull Robot robot) {
       return mock(AbstractButtonDriver.class);
     }
   }

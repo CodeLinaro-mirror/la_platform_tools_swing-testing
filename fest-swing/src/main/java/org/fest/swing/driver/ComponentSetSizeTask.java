@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -30,7 +30,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class ComponentSetSizeTask {
   @RunsInEDT
-  static void setComponentSize(final @Nonnull Component c, final int width, final int height) {
+  static void setComponentSize(final @NotNull Component c, final int width, final int height) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

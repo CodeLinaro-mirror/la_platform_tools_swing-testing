@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.annotation.RunsInEDT;

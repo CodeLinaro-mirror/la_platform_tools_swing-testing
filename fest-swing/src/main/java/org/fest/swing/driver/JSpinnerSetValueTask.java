@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.driver.ComponentPreconditions.checkEnabledAndShowing;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JSpinner;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,7 +32,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JSpinnerSetValueTask {
   @RunsInEDT
-  static void setValue(final @Nonnull JSpinner spinner, final @Nonnull Object value) {
+  static void setValue(final @NotNull JSpinner spinner, final @NotNull Object value) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

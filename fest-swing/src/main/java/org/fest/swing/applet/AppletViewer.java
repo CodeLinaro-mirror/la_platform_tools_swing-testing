@@ -30,7 +30,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.util.Map;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 
@@ -83,7 +83,7 @@ public class AppletViewer extends JFrame implements StatusDisplay {
    * @since 1.2
    */
   @RunsInEDT
-  public static @Nonnull AppletViewer newViewer(@Nonnull Applet applet) {
+  public static @NotNull AppletViewer newViewer(@NotNull Applet applet) {
     AppletViewer viewer = createInEDT(applet);
     viewer.appletStub(new BasicAppletStub(viewer, new BasicAppletContext(viewer)));
     return viewer;
@@ -107,7 +107,7 @@ public class AppletViewer extends JFrame implements StatusDisplay {
    * @since 1.2
    */
   @RunsInEDT
-  public static @Nonnull AppletViewer newViewer(@Nonnull Applet applet, @Nonnull Map<String, String> parameters) {
+  public static @NotNull AppletViewer newViewer(@NotNull Applet applet, @NotNull Map<String, String> parameters) {
     AppletViewer viewer = createInEDT(applet);
     viewer.appletStub(new BasicAppletStub(viewer, new BasicAppletContext(viewer), parameters));
     return viewer;
@@ -127,7 +127,7 @@ public class AppletViewer extends JFrame implements StatusDisplay {
    * @since 1.2
    */
   @RunsInEDT
-  public static AppletViewer newViewer(@Nonnull Applet applet, @Nonnull AppletStub stub) {
+  public static AppletViewer newViewer(@NotNull Applet applet, @NotNull AppletStub stub) {
     checkNotNull(applet);
     AppletViewer viewer = createInEDT(applet);
     viewer.appletStub(stub);
@@ -135,7 +135,7 @@ public class AppletViewer extends JFrame implements StatusDisplay {
   }
 
   @RunsInEDT
-  private static AppletViewer createInEDT(@Nonnull final Applet applet) {
+  private static AppletViewer createInEDT(@NotNull final Applet applet) {
     return execute(new GuiQuery<AppletViewer>() {
       @Override
       protected AppletViewer executeInEDT() {
@@ -144,7 +144,7 @@ public class AppletViewer extends JFrame implements StatusDisplay {
     });
   }
 
-  private AppletViewer(@Nonnull Applet applet) {
+  private AppletViewer(@NotNull Applet applet) {
     this.applet = checkNotNull(applet);
     setUpFrame();
     addContent();
@@ -163,7 +163,7 @@ public class AppletViewer extends JFrame implements StatusDisplay {
     add(statusLabel, BorderLayout.SOUTH);
   }
 
-  private void appletStub(@Nonnull AppletStub newAppletStub) {
+  private void appletStub(@NotNull AppletStub newAppletStub) {
     checkNotNull(newAppletStub);
     stub = newAppletStub;
     applet.setStub(stub);
@@ -217,7 +217,7 @@ public class AppletViewer extends JFrame implements StatusDisplay {
    */
   @RunsInEDT
   @Override
-  public void showStatus(@Nonnull final String status) {
+  public void showStatus(@NotNull final String status) {
     if (isEventDispatchThread()) {
       setStatus(status);
       return;
@@ -231,21 +231,21 @@ public class AppletViewer extends JFrame implements StatusDisplay {
   }
 
   @RunsInCurrentThread
-  private void setStatus(@Nonnull String status) {
+  private void setStatus(@NotNull String status) {
     statusLabel.setText(status);
   }
 
   /**
    * @return the {@code Applet} displayed in this viewer.
    */
-  public @Nonnull Applet getApplet() {
+  public @NotNull Applet getApplet() {
     return applet;
   }
 
   /**
    * @return the {@code AppletStub} used in this viewer.
    */
-  public @Nonnull AppletStub getAppletStub() {
+  public @NotNull AppletStub getAppletStub() {
     return stub;
   }
 }

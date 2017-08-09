@@ -19,7 +19,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Arrays.array;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComboBox;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -84,7 +84,7 @@ public class AbstractContainerFixture_comboBox_Test extends RobotBasedTestCase {
     robot.showWindow(window);
     JComboBoxFixture comboBox = fixture.comboBox(new GenericTypeMatcher<JComboBox>(JComboBox.class) {
       @Override
-      protected boolean isMatching(@Nonnull JComboBox c) {
+      protected boolean isMatching(@NotNull JComboBox c) {
         return c.getItemCount() == 3;
       }
     });

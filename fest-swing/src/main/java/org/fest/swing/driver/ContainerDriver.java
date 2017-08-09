@@ -30,8 +30,8 @@ import java.awt.IllegalComponentStateException;
 import java.awt.Insets;
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JInternalFrame;
 
 import org.fest.reflect.exception.ReflectionError;
@@ -64,7 +64,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
    *
    * @param robot the robot to use to simulate user input.
    */
-  public ContainerDriver(@Nonnull Robot robot) {
+  public ContainerDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -78,7 +78,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
    * @throws IllegalStateException if the {@code Container} is not showing on the screen.
    */
   @RunsInEDT
-  protected final void doResizeWidth(@Nonnull T c, int width) {
+  protected final void doResizeWidth(@NotNull T c, int width) {
     Pair<Dimension, Insets> resizeInfo = resizeInfo(c);
     Dimension size = resizeInfo.first;
     resizeBy(c, resizeInfo, width - size.width, 0);
@@ -94,7 +94,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
    * @throws IllegalStateException if the {@code Container} is not showing on the screen.
    */
   @RunsInEDT
-  protected final void doResizeHeight(@Nonnull T c, int height) {
+  protected final void doResizeHeight(@NotNull T c, int height) {
     Pair<Dimension, Insets> resizeInfo = resizeInfo(c);
     Dimension size = resizeInfo.first;
     resizeBy(c, resizeInfo, 0, height - size.height);
@@ -111,14 +111,14 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
    * @throws IllegalStateException if the {@code Container} is not showing on the screen.
    */
   @RunsInEDT
-  protected final void resize(@Nonnull T c, int width, int height) {
+  protected final void resize(@NotNull T c, int width, int height) {
     Pair<Dimension, Insets> resizeInfo = resizeInfo(c);
     Dimension size = resizeInfo.first;
     resizeBy(c, resizeInfo, width - size.width, height - size.height);
   }
 
   @RunsInEDT
-  private @Nonnull Pair<Dimension, Insets> resizeInfo(final @Nonnull T c) {
+  private @NotNull Pair<Dimension, Insets> resizeInfo(final @NotNull T c) {
     Pair<Dimension, Insets> result = execute(new GuiQuery<Pair<Dimension, Insets>>() {
       @Override
       protected @Nullable Pair<Dimension, Insets> executeInEDT() {
@@ -131,7 +131,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
 
   @VisibleForTesting
   @RunsInCurrentThread
-  void checkCanResize(@Nonnull T c) {
+  void checkCanResize(@NotNull T c) {
     if (!isResizable(c)) {
       String msg = String.format("Expecting component %s to be resizable by the user", format(c));
       throw new IllegalStateException(msg);
@@ -144,7 +144,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
   }
 
   @RunsInCurrentThread
-  protected boolean isResizable(@Nonnull T c) {
+  protected boolean isResizable(@NotNull T c) {
     try {
       Boolean resizable = method("isResizable").withReturnType(boolean.class).in(c).invoke();
       return checkNotNull(resizable);
@@ -154,7 +154,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
   }
 
   @RunsInEDT
-  private void resizeBy(@Nonnull T c, @Nonnull Pair<Dimension, Insets> resizeInfo, int x, int y) {
+  private void resizeBy(@NotNull T c, @NotNull Pair<Dimension, Insets> resizeInfo, int x, int y) {
     simulateResizeStarted(c, resizeInfo, x, y);
     Dimension size = resizeInfo.first;
     setComponentSize(c, size.width + x, size.height + y);
@@ -162,21 +162,21 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
   }
 
   @RunsInEDT
-  private void simulateResizeStarted(@Nonnull T c, @Nonnull Pair<Dimension, Insets> resizeInfo, int x, int y) {
+  private void simulateResizeStarted(@NotNull T c, @NotNull Pair<Dimension, Insets> resizeInfo, int x, int y) {
     Point p = resizeLocation(resizeInfo);
     moveMouseIgnoringAnyError(c, p);
     moveMouseIgnoringAnyError(c, p.x + x, p.y + y);
   }
 
-  private static @Nonnull Point resizeLocation(final @Nonnull Pair<Dimension, Insets> resizeInfo) {
+  private static @NotNull Point resizeLocation(final @NotNull Pair<Dimension, Insets> resizeInfo) {
     return resizeLocation(checkNotNull(resizeInfo.first), checkNotNull(resizeInfo.second));
   }
 
-  private static @Nonnull Point resizeLocation(@Nonnull Dimension size, @Nonnull Insets insets) {
+  private static @NotNull Point resizeLocation(@NotNull Dimension size, @NotNull Insets insets) {
     return resizeLocation(size.width, size.height, insets.right, insets.bottom);
   }
 
-  private static @Nonnull Point resizeLocation(int width, int height, int right, int bottom) {
+  private static @NotNull Point resizeLocation(int width, int height, int right, int bottom) {
     return new Point(width - right / 2, height - bottom / 2);
   }
 
@@ -191,14 +191,14 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
    * @throws IllegalStateException if the {@code Container} is not showing on the screen.
    */
   @RunsInEDT
-  public void move(@Nonnull T c, int x, int y) {
+  public void move(@NotNull T c, int x, int y) {
     Triple<Dimension, Insets, Point> moveInfo = moveInfo(c);
     Point locationOnScreen = moveInfo.third;
     moveBy(c, moveInfo, x - locationOnScreen.x, y - locationOnScreen.y);
   }
 
   @RunsInEDT
-  private @Nonnull Triple<Dimension, Insets, Point> moveInfo(final @Nonnull T c) {
+  private @NotNull Triple<Dimension, Insets, Point> moveInfo(final @NotNull T c) {
     Triple<Dimension, Insets, Point> result = execute(new GuiQuery<Triple<Dimension, Insets, Point>>() {
       @Override
       protected @Nullable Triple<Dimension, Insets, Point> executeInEDT() {
@@ -221,7 +221,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
   }
 
   @RunsInCurrentThread
-  private void checkCanMove(@Nonnull T c) {
+  private void checkCanMove(@NotNull T c) {
     checkEnabledAndShowing(c);
     if (!isUserMovable(c)) {
       String msg = String.format("Expecting component %s to be movable by the user", format(c));
@@ -230,7 +230,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
   }
 
   @RunsInEDT
-  private void moveBy(@Nonnull T c, @Nonnull Triple<Dimension, Insets, Point> moveInfo, int x, int y) {
+  private void moveBy(@NotNull T c, @NotNull Triple<Dimension, Insets, Point> moveInfo, int x, int y) {
     simulateMoveStarted(c, moveInfo, x, y);
     Point locationOnScreen = moveInfo.third;
     Point location = new Point(locationOnScreen.x + x, locationOnScreen.y + y);
@@ -239,7 +239,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
   }
 
   @RunsInEDT
-  private void simulateMoveStarted(@Nonnull T c, @Nonnull Triple<Dimension, Insets, Point> moveInfo, int x,
+  private void simulateMoveStarted(@NotNull T c, @NotNull Triple<Dimension, Insets, Point> moveInfo, int x,
       int y) {
     Point p = moveLocation(checkNotNull(moveInfo.first), checkNotNull(moveInfo.second));
     moveMouseIgnoringAnyError(c, p);
@@ -248,7 +248,7 @@ public abstract class ContainerDriver<T extends Container> extends ComponentDriv
 
   // Returns where the mouse usually grabs to move a container (or window.) Center of the top of the frame is usually a
   // good choice.
-  private @Nonnull Point moveLocation(@Nonnull Dimension size, @Nonnull Insets insets) {
+  private @NotNull Point moveLocation(@NotNull Dimension size, @NotNull Insets insets) {
     return new Point(size.width / 2, insets.top / 2);
   }
 }

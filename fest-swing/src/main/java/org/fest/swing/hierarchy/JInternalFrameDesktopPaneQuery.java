@@ -14,8 +14,8 @@
  */
 package org.fest.swing.hierarchy;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JDesktopPane;
 import javax.swing.JInternalFrame;
 import javax.swing.JInternalFrame.JDesktopIcon;
@@ -37,7 +37,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
  */
 final class JInternalFrameDesktopPaneQuery {
   @RunsInCurrentThread
-  static @Nullable JDesktopPane desktopPaneOf(@Nonnull JInternalFrame internalFrame) {
+  static @Nullable JDesktopPane desktopPaneOf(@NotNull JInternalFrame internalFrame) {
     JDesktopIcon icon = internalFrame.getDesktopIcon();
     if (icon != null) {
       return icon.getDesktopPane();

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.driver;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.UIManager;
 
 /**

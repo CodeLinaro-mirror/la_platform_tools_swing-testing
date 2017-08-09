@@ -28,7 +28,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Map;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.assertions.AssertExtension;
 import org.fest.swing.core.MouseButton;
@@ -40,13 +40,13 @@ import org.fest.swing.core.MouseButton;
  * @author Yvonne Wang
  */
 public class ClickRecorder implements AssertExtension {
-  public static @Nonnull ClickRecorder attachTo(@Nonnull Component target) {
+  public static @NotNull ClickRecorder attachTo(@NotNull Component target) {
     ClickRecorder recorder = new ClickRecorder();
     attach(new ClickListener(recorder), target);
     return recorder;
   }
 
-  private static void attach(@Nonnull ClickListener listener, @Nonnull Component target) {
+  private static void attach(@NotNull ClickListener listener, @NotNull Component target) {
     target.addMouseListener(listener);
     if (!(target instanceof Container)) {
       return;
@@ -71,7 +71,7 @@ public class ClickRecorder implements AssertExtension {
   private static class ClickListener extends MouseAdapter {
     private final ClickRecorder owner;
 
-    ClickListener(@Nonnull ClickRecorder owner) {
+    ClickListener(@NotNull ClickRecorder owner) {
       this.owner = owner;
     }
 
@@ -85,50 +85,50 @@ public class ClickRecorder implements AssertExtension {
       record(checkNotNull(e));
     }
 
-    private void record(@Nonnull MouseEvent e) {
+    private void record(@NotNull MouseEvent e) {
       owner.clickedButton = MOUSE_BUTTON_MAP.get(e.getButton());
       owner.clickCount = e.getClickCount();
       owner.pointClicked = e.getPoint();
     }
   }
 
-  public @Nonnull ClickRecorder wasNotClicked() {
+  public @NotNull ClickRecorder wasNotClicked() {
     assertThat(clickedButton).isNull();
     return this;
   }
 
-  public @Nonnull ClickRecorder timesClicked(int times) {
+  public @NotNull ClickRecorder timesClicked(int times) {
     assertThat(clickCount).isEqualTo(times);
     return this;
   }
 
-  public @Nonnull ClickRecorder wasClicked() {
+  public @NotNull ClickRecorder wasClicked() {
     return clicked(LEFT_BUTTON).timesClicked(1);
   }
 
-  public @Nonnull ClickRecorder wasDoubleClicked() {
+  public @NotNull ClickRecorder wasDoubleClicked() {
     return clicked(LEFT_BUTTON).timesClicked(2);
   }
 
-  public @Nonnull ClickRecorder wasRightClicked() {
+  public @NotNull ClickRecorder wasRightClicked() {
     return clicked(RIGHT_BUTTON).timesClicked(1);
   }
 
-  public @Nonnull ClickRecorder clicked(@Nonnull MouseButton button) {
+  public @NotNull ClickRecorder clicked(@NotNull MouseButton button) {
     return wasClickedWith(button);
   }
 
-  public @Nonnull ClickRecorder wasClickedWith(@Nonnull MouseButton button) {
+  public @NotNull ClickRecorder wasClickedWith(@NotNull MouseButton button) {
     assertThat(clickedButton).isEqualTo(button);
     return this;
   }
 
-  public @Nonnull ClickRecorder clickedAt(@Nonnull Point p) {
+  public @NotNull ClickRecorder clickedAt(@NotNull Point p) {
     assertThat(pointClicked).isEqualTo(p);
     return this;
   }
 
-  public @Nonnull Point pointClicked() {
+  public @NotNull Point pointClicked() {
     return pointClicked;
   }
 }

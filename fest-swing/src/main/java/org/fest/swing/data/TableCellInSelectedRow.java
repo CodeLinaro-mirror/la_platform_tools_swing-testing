@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.exception.ActionFailedException.actionFailure;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -57,7 +57,7 @@ public class TableCellInSelectedRow implements TableCellFinder {
    *
    * @return the created builder.
    */
-  public static @Nonnull TableCellBuilder selectedRow() {
+  public static @NotNull TableCellBuilder selectedRow() {
     return new TableCellBuilder();
   }
 
@@ -73,7 +73,7 @@ public class TableCellInSelectedRow implements TableCellFinder {
      * @param column the column index of the cell to find.
      * @return the created finder.
      */
-    public @Nonnull TableCellInSelectedRow column(int column) {
+    public @NotNull TableCellInSelectedRow column(int column) {
       return new TableCellInSelectedRow(column);
     }
   }
@@ -93,7 +93,7 @@ public class TableCellInSelectedRow implements TableCellFinder {
    * @throws ActionFailedException if a matching cell could not be found.
    */
   @Override
-  public @Nonnull TableCell findCell(@Nonnull JTable table, @Nonnull JTableCellReader cellReader) {
+  public @NotNull TableCell findCell(@NotNull JTable table, @NotNull JTableCellReader cellReader) {
     int selectedRow = selectedRowOf(table);
     if (selectedRow == -1) {
       throw actionFailure("The given JTable does not have any selection");

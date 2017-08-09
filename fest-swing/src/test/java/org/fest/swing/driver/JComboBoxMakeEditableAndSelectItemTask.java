@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -30,7 +30,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JComboBoxMakeEditableAndSelectItemTask {
   @RunsInEDT
-  static void makeEditableAndSelectItem(final @Nonnull JComboBox comboBox, final @Nullable Object itemToSelect) {
+  static void makeEditableAndSelectItem(final @NotNull JComboBox comboBox, final @Nullable Object itemToSelect) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -41,7 +41,7 @@ final class JComboBoxMakeEditableAndSelectItemTask {
   }
 
   @RunsInEDT
-  static void makeEditableAndSelectIndex(final @Nonnull JComboBox comboBox, final int index) {
+  static void makeEditableAndSelectIndex(final @NotNull JComboBox comboBox, final int index) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

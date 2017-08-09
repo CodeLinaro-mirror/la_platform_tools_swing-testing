@@ -19,7 +19,7 @@ import static org.fest.swing.test.builder.JTextFields.textField;
 
 import java.awt.Container;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTextField;
 
 import org.fest.swing.core.Robot;
@@ -60,7 +60,7 @@ public class ExtensionTest extends RobotBasedTestCase {
     }
 
     @Override
-    public JTextFieldFixture createFixture(@Nonnull Robot robot, @Nonnull Container root) {
+    public JTextFieldFixture createFixture(@NotNull Robot robot, @NotNull Container root) {
       return new JTextFieldFixture(robot, textField().createNew());
     }
   }
@@ -71,7 +71,7 @@ public class ExtensionTest extends RobotBasedTestCase {
     }
 
     @Override
-    protected @Nonnull JComponentDriver createDriver(@Nonnull Robot robot) {
+    protected @NotNull JComponentDriver createDriver(@NotNull Robot robot) {
       return new JComponentDriver(robot);
     }
   }

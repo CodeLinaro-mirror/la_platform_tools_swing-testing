@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 
@@ -45,7 +45,7 @@ public class JScrollPaneDriver extends JComponentDriver {
    *
    * @param robot the robot the robot to use to simulate user input.
    */
-  public JScrollPaneDriver(@Nonnull Robot robot) {
+  public JScrollPaneDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -56,12 +56,12 @@ public class JScrollPaneDriver extends JComponentDriver {
    * @return the horizontal scroll bar in the given {@code JScrollBar}.
    */
   @RunsInEDT
-  public @Nonnull JScrollBar horizontalScrollBarIn(@Nonnull JScrollPane scrollPane) {
+  public @NotNull JScrollBar horizontalScrollBarIn(@NotNull JScrollPane scrollPane) {
     return horizontalScrollBar(scrollPane);
   }
 
   @RunsInEDT
-  private static @Nonnull JScrollBar horizontalScrollBar(final @Nonnull JScrollPane scrollPane) {
+  private static @NotNull JScrollBar horizontalScrollBar(final @NotNull JScrollPane scrollPane) {
     JScrollBar result = execute(new GuiQuery<JScrollBar>() {
       @Override
       protected JScrollBar executeInEDT() {
@@ -78,12 +78,12 @@ public class JScrollPaneDriver extends JComponentDriver {
    * @return the vertical scroll bar in the given {@code JScrollBar}.
    */
   @RunsInEDT
-  public @Nonnull JScrollBar verticalScrollBarIn(@Nonnull JScrollPane scrollPane) {
+  public @NotNull JScrollBar verticalScrollBarIn(@NotNull JScrollPane scrollPane) {
     return verticalScrollBar(scrollPane);
   }
 
   @RunsInEDT
-  private static @Nonnull JScrollBar verticalScrollBar(final @Nonnull JScrollPane scrollPane) {
+  private static @NotNull JScrollBar verticalScrollBar(final @NotNull JScrollPane scrollPane) {
     JScrollBar result = execute(new GuiQuery<JScrollBar>() {
       @Override
       protected JScrollBar executeInEDT() {

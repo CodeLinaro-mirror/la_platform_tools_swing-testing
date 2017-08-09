@@ -16,8 +16,8 @@ package org.fest.swing.core.matcher;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.text.JTextComponent;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -53,7 +53,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    * @param name the id to match.
    * @return the created matcher.
    */
-  public static @Nonnull JTextComponentMatcher withName(@Nullable String name) {
+  public static @NotNull JTextComponentMatcher withName(@Nullable String name) {
     return new JTextComponentMatcher(name, anyValue());
   }
 
@@ -80,7 +80,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    * @param text the text to match. It can be a regular expression.
    * @return the created matcher.
    */
-  public static @Nonnull JTextComponentMatcher withText(@Nonnull String text) {
+  public static @NotNull JTextComponentMatcher withText(@NotNull String text) {
     return new JTextComponentMatcher(anyValue(), text);
   }
 
@@ -107,7 +107,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    * @param textPattern the text to match. It can be a regular expression.
    * @return the created matcher.
    */
-  public static @Nonnull JTextComponentMatcher withText(@Nonnull Pattern textPattern) {
+  public static @NotNull JTextComponentMatcher withText(@NotNull Pattern textPattern) {
     return new JTextComponentMatcher(anyValue(), textPattern);
   }
 
@@ -116,7 +116,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    * 
    * @return the created matcher.
    */
-  public static @Nonnull JTextComponentMatcher any() {
+  public static @NotNull JTextComponentMatcher any() {
     return new JTextComponentMatcher(anyValue(), anyValue());
   }
 
@@ -132,7 +132,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    * @param newText the new text to match. It can be a regular expression.
    * @return this matcher.
    */
-  public @Nonnull JTextComponentMatcher andText(@Nonnull String newText) {
+  public @NotNull JTextComponentMatcher andText(@NotNull String newText) {
     text = newText;
     return this;
   }
@@ -145,7 +145,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    * @return this matcher.
    * @since 1.2
    */
-  public @Nonnull JTextComponentMatcher andText(@Nonnull Pattern textPattern) {
+  public @NotNull JTextComponentMatcher andText(@NotNull Pattern textPattern) {
     text = textPattern;
     return this;
   }
@@ -155,7 +155,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    * 
    * @return this matcher.
    */
-  public @Nonnull JTextComponentMatcher andShowing() {
+  public @NotNull JTextComponentMatcher andShowing() {
     requireShowing(true);
     return this;
   }
@@ -176,7 +176,7 @@ public final class JTextComponentMatcher extends NamedComponentMatcherTemplate<J
    */
   @RunsInCurrentThread
   @Override
-  protected boolean isMatching(@Nonnull JTextComponent textComponent) {
+  protected boolean isMatching(@NotNull JTextComponent textComponent) {
     return isNameMatching(textComponent.getName()) && arePropertyValuesMatching(text, textComponent.getText());
   }
 

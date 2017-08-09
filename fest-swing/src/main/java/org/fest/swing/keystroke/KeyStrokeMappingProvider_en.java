@@ -70,7 +70,7 @@ import static org.fest.util.Lists.newArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Mapping between characters and {@code KeyStroke}s for locale {@code Locale.ENGLISH}.
@@ -82,7 +82,7 @@ public class KeyStrokeMappingProvider_en implements KeyStrokeMappingProvider {
    * @return the mapping between characters and {@code KeyStroke}s for locale {@code Locale.ENGLISH}.
    */
   @Override
-  public @Nonnull Collection<KeyStrokeMapping> keyStrokeMappings() {
+  public @NotNull Collection<KeyStrokeMapping> keyStrokeMappings() {
     return SingletonHolder.instance;
   }
 
@@ -91,7 +91,7 @@ public class KeyStrokeMappingProvider_en implements KeyStrokeMappingProvider {
     static List<KeyStrokeMapping> instance = createMappings();
   }
 
-  private static @Nonnull List<KeyStrokeMapping> createMappings() {
+  private static @NotNull List<KeyStrokeMapping> createMappings() {
     List<KeyStrokeMapping> mappings = newArrayList(defaultMappings());
     mappings.add(mapping('0', VK_0, NO_MASK));
     mappings.add(mapping(')', VK_0, SHIFT_MASK));

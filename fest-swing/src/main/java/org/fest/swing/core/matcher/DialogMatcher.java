@@ -17,8 +17,8 @@ package org.fest.swing.core.matcher;
 import java.awt.Dialog;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -80,7 +80,7 @@ public final class DialogMatcher extends NamedComponentMatcherTemplate<Dialog> {
    * @param title the title to match. It can be a regular expression.
    * @return the created matcher.
    */
-  public static @Nonnull DialogMatcher withTitle(@Nullable String title) {
+  public static @NotNull DialogMatcher withTitle(@Nullable String title) {
     return new DialogMatcher(anyValue(), title);
   }
 
@@ -108,7 +108,7 @@ public final class DialogMatcher extends NamedComponentMatcherTemplate<Dialog> {
    * @return the created matcher.
    * @since 1.2
    */
-  public static @Nonnull DialogMatcher withTitle(@Nonnull Pattern pattern) {
+  public static @NotNull DialogMatcher withTitle(@NotNull Pattern pattern) {
     return new DialogMatcher(anyValue(), pattern);
   }
 
@@ -117,7 +117,7 @@ public final class DialogMatcher extends NamedComponentMatcherTemplate<Dialog> {
    *
    * @return the created matcher.
    */
-  public static @Nonnull DialogMatcher any() {
+  public static @NotNull DialogMatcher any() {
     return new DialogMatcher(anyValue(), anyValue());
   }
 
@@ -133,7 +133,7 @@ public final class DialogMatcher extends NamedComponentMatcherTemplate<Dialog> {
    * @param newTitle the new title to match. It can be a regular expression.
    * @return this matcher.
    */
-  public @Nonnull DialogMatcher andTitle(@Nullable String newTitle) {
+  public @NotNull DialogMatcher andTitle(@Nullable String newTitle) {
     title = newTitle;
     return this;
   }
@@ -146,7 +146,7 @@ public final class DialogMatcher extends NamedComponentMatcherTemplate<Dialog> {
    * @return this matcher.
    * @since 1.2
    */
-  public DialogMatcher andTitle(@Nonnull Pattern titlePattern) {
+  public DialogMatcher andTitle(@NotNull Pattern titlePattern) {
     title = titlePattern;
     return this;
   }
@@ -156,7 +156,7 @@ public final class DialogMatcher extends NamedComponentMatcherTemplate<Dialog> {
    *
    * @return this matcher.
    */
-  public @Nonnull DialogMatcher andShowing() {
+  public @NotNull DialogMatcher andShowing() {
     requireShowing(true);
     return this;
   }
@@ -176,7 +176,7 @@ public final class DialogMatcher extends NamedComponentMatcherTemplate<Dialog> {
    */
   @RunsInCurrentThread
   @Override
-  protected boolean isMatching(@Nonnull Dialog dialog) {
+  protected boolean isMatching(@NotNull Dialog dialog) {
     return isNameMatching(dialog.getName()) && arePropertyValuesMatching(title, dialog.getTitle());
   }
 

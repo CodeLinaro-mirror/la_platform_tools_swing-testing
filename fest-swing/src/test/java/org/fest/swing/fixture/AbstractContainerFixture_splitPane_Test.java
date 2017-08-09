@@ -22,7 +22,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Dimension;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JList;
 import javax.swing.JSplitPane;
 
@@ -88,7 +88,7 @@ public class AbstractContainerFixture_splitPane_Test extends RobotBasedTestCase 
     robot.showWindow(window);
     JSplitPaneFixture splitPane = fixture.splitPane(new GenericTypeMatcher<JSplitPane>(JSplitPane.class) {
       @Override
-      protected boolean isMatching(@Nonnull JSplitPane s) {
+      protected boolean isMatching(@NotNull JSplitPane s) {
         return s.getLeftComponent() instanceof JList;
       }
     });
@@ -105,7 +105,7 @@ public class AbstractContainerFixture_splitPane_Test extends RobotBasedTestCase 
   private static class MyWindow extends TestWindow {
     final JSplitPane splitPane = new JSplitPane(VERTICAL_SPLIT);
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -115,7 +115,7 @@ public class AbstractContainerFixture_splitPane_Test extends RobotBasedTestCase 
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       splitPane.setName("slideMeSplitPane");
       splitPane.setLeftComponent(list("One", "Two"));
@@ -123,7 +123,7 @@ public class AbstractContainerFixture_splitPane_Test extends RobotBasedTestCase 
       addComponents(splitPane);
     }
 
-    private static JList list(@Nonnull Object... elements) {
+    private static JList list(@NotNull Object... elements) {
       JList list = new JList(elements);
       list.setPreferredSize(new Dimension(100, 50));
       return list;

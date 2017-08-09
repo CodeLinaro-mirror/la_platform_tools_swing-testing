@@ -25,7 +25,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFrame;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -50,7 +50,7 @@ public class TestWindow extends JFrame {
    * @return the created window.
    */
   @RunsInEDT
-  public static @Nonnull TestWindow createAndShowNewWindow(final @Nonnull Class<?> testClass) {
+  public static @NotNull TestWindow createAndShowNewWindow(final @NotNull Class<?> testClass) {
     TestWindow result = execute(new GuiQuery<TestWindow>() {
       @Override
       protected TestWindow executeInEDT() {
@@ -72,7 +72,7 @@ public class TestWindow extends JFrame {
    * @return the created window.
    */
   @RunsInEDT
-  public static @Nonnull TestWindow createNewWindow(final @Nonnull Class<?> testClass) {
+  public static @NotNull TestWindow createNewWindow(final @NotNull Class<?> testClass) {
     TestWindow result = execute(new GuiQuery<TestWindow>() {
       @Override
       protected TestWindow executeInEDT() {
@@ -82,8 +82,8 @@ public class TestWindow extends JFrame {
     return checkNotNull(result);
   }
 
-  private static @Nonnull
-  TestWindow createInCurrentThread(@Nonnull Class<?> testClass) {
+  private static @NotNull
+  TestWindow createInCurrentThread(@NotNull Class<?> testClass) {
     return new TestWindow(testClass);
   }
 
@@ -101,7 +101,7 @@ public class TestWindow extends JFrame {
    *          will be used as the title of the created window.
    */
   @RunsInCurrentThread
-  protected TestWindow(@Nonnull Class<?> testClass) {
+  protected TestWindow(@NotNull Class<?> testClass) {
     setTitle(testClass.getSimpleName());
     setLayout(new FlowLayout());
     chooseLookAndFeel();
@@ -120,7 +120,7 @@ public class TestWindow extends JFrame {
    * @param components the components to add.
    */
   @RunsInCurrentThread
-  public void addComponents(@Nonnull Component... components) {
+  public void addComponents(@NotNull Component... components) {
     for (Component c : components) {
       add(c);
     }
@@ -154,7 +154,7 @@ public class TestWindow extends JFrame {
    * @return the displayed window.
    */
   @RunsInCurrentThread
-  protected static @Nonnull <T extends TestWindow> T display(@Nonnull T w) {
+  protected static @NotNull <T extends TestWindow> T display(@NotNull T w) {
     w.setLocation(DEFAULT_WINDOW_LOCATION);
     packAndShow(w);
     return w;
@@ -167,7 +167,7 @@ public class TestWindow extends JFrame {
    * @param preferredSize the preferred size to set to this window before displaying it on the screen.
    */
   @RunsInEDT
-  public void display(final @Nonnull Dimension preferredSize) {
+  public void display(final @NotNull Dimension preferredSize) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -190,7 +190,7 @@ public class TestWindow extends JFrame {
    * @param preferredSize the preferred size to set to the given window before displaying it on the screen.
    */
   @RunsInCurrentThread
-  protected static void display(@Nonnull TestWindow window, @Nonnull Dimension preferredSize) {
+  protected static void display(@NotNull TestWindow window, @NotNull Dimension preferredSize) {
     window.setLocation(DEFAULT_WINDOW_LOCATION);
     packAndShow(window, preferredSize);
   }
@@ -234,7 +234,7 @@ public class TestWindow extends JFrame {
    * @param window the window to destroy.
    */
   @RunsInCurrentThread
-  protected static void destroy(@Nonnull TestWindow window) {
+  protected static void destroy(@NotNull TestWindow window) {
     hideAndDispose(window);
   }
 }

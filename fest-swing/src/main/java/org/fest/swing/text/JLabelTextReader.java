@@ -14,7 +14,7 @@
  */
 package org.fest.swing.text;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JLabel;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -31,7 +31,7 @@ public class JLabelTextReader extends TextReader<JLabel> {
    * @return {@code JLabel.class}.
    */
   @Override
-  public @Nonnull Class<JLabel> supportedComponent() {
+  public @NotNull Class<JLabel> supportedComponent() {
     return JLabel.class;
   }
 
@@ -44,7 +44,7 @@ public class JLabelTextReader extends TextReader<JLabel> {
    */
   @RunsInCurrentThread
   @Override
-  protected boolean checkContainsText(@Nonnull JLabel label, @Nonnull String text) {
+  protected boolean checkContainsText(@NotNull JLabel label, @NotNull String text) {
     String labelText = label.getText();
     if (labelText == null) {
       return false;

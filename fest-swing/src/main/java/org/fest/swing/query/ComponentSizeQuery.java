@@ -20,8 +20,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Component;
 import java.awt.Dimension;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -44,7 +44,7 @@ public final class ComponentSizeQuery {
    * @see Component#getSize()
    */
   @RunsInEDT
-  public static @Nonnull Dimension sizeOf(final @Nonnull Component component) {
+  public static @NotNull Dimension sizeOf(final @NotNull Component component) {
     Dimension result = execute(new GuiQuery<Dimension>() {
       @Override
       protected @Nullable Dimension executeInEDT() {

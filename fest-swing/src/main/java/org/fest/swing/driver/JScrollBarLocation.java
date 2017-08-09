@@ -22,7 +22,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Point;
 import java.util.Map;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JScrollBar;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -60,13 +60,13 @@ public final class JScrollBarLocation {
    * @return the location where to move the mouse pointer to scroll to the given position.
    */
   @RunsInCurrentThread
-  public @Nonnull Point thumbLocation(@Nonnull JScrollBar scrollBar, int position) {
+  public @NotNull Point thumbLocation(@NotNull JScrollBar scrollBar, int position) {
     double fraction = (double) position / maximumMinusMinimum(scrollBar);
     return locationStrategyFor(scrollBar).thumbLocation(scrollBar, fraction);
   }
 
   @RunsInCurrentThread
-  private int maximumMinusMinimum(@Nonnull JScrollBar scrollBar) {
+  private int maximumMinusMinimum(@NotNull JScrollBar scrollBar) {
     return scrollBar.getMaximum() - scrollBar.getMinimum();
   }
 
@@ -84,7 +84,7 @@ public final class JScrollBarLocation {
    * @return the location where to move the mouse pointer to scroll one block up (or right.)
    */
   @RunsInCurrentThread
-  public @Nonnull Point blockLocationToScrollUp(@Nonnull JScrollBar scrollBar) {
+  public @NotNull Point blockLocationToScrollUp(@NotNull JScrollBar scrollBar) {
     Point p = unitLocationToScrollUp(scrollBar);
     int offset = BLOCK_OFFSET;
     return blockLocation(scrollBar, p, offset);
@@ -104,14 +104,14 @@ public final class JScrollBarLocation {
    * @return the location where to move the mouse pointer to scroll one block down (or left.)
    */
   @RunsInCurrentThread
-  public @Nonnull Point blockLocationToScrollDown(@Nonnull JScrollBar scrollBar) {
+  public @NotNull Point blockLocationToScrollDown(@NotNull JScrollBar scrollBar) {
     Point p = unitLocationToScrollDown(scrollBar);
     int offset = -BLOCK_OFFSET;
     return blockLocation(scrollBar, p, offset);
   }
 
   @RunsInCurrentThread
-  private @Nonnull Point blockLocation(@Nonnull JScrollBar scrollBar, @Nonnull Point unitLocation, int offset) {
+  private @NotNull Point blockLocation(@NotNull JScrollBar scrollBar, @NotNull Point unitLocation, int offset) {
     return locationStrategyFor(scrollBar).blockLocation(scrollBar, unitLocation, offset);
   }
 
@@ -129,7 +129,7 @@ public final class JScrollBarLocation {
    * @return the location where to move the mouse pointer to scroll one unit up (or right.)
    */
   @RunsInCurrentThread
-  public @Nonnull Point unitLocationToScrollUp(@Nonnull JScrollBar scrollBar) {
+  public @NotNull Point unitLocationToScrollUp(@NotNull JScrollBar scrollBar) {
     int arrow = locationStrategyFor(scrollBar).arrow(scrollBar);
     return new Point(arrow / 2, arrow / 2);
   }
@@ -148,12 +148,12 @@ public final class JScrollBarLocation {
    * @return the location where to move the mouse pointer to scroll one unit down (or left.)
    */
   @RunsInCurrentThread
-  public @Nonnull Point unitLocationToScrollDown(@Nonnull JScrollBar scrollBar) {
+  public @NotNull Point unitLocationToScrollDown(@NotNull JScrollBar scrollBar) {
     return locationStrategyFor(scrollBar).unitLocationToScrollDown(scrollBar);
   }
 
   @RunsInCurrentThread
-  private @Nonnull JScrollBarLocationStrategy locationStrategyFor(JScrollBar scrollBar) {
+  private @NotNull JScrollBarLocationStrategy locationStrategyFor(JScrollBar scrollBar) {
     JScrollBarLocationStrategy strategy = LOCATIONS.get(scrollBar.getOrientation());
     return checkNotNull(strategy);
   }

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.core;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Utility methods related to threads.
@@ -22,7 +22,7 @@ import javax.annotation.Nonnull;
  * @author Alex Ruiz
  */
 class ThreadsSource {
-  @Nonnull Thread[] allThreads() {
+  @NotNull Thread[] allThreads() {
     Thread[] all = new Thread[Thread.activeCount()];
     Thread.enumerate(all);
     return all;

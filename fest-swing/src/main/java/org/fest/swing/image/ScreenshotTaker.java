@@ -34,8 +34,8 @@ import java.awt.Toolkit;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.text.Caret;
 import javax.swing.text.JTextComponent;
 
@@ -67,7 +67,7 @@ public class ScreenshotTaker {
   }
 
   @VisibleForTesting
-  ScreenshotTaker(@Nonnull ImageFileWriter writer, @Nonnull RobotFactory robotFactory) {
+  ScreenshotTaker(@NotNull ImageFileWriter writer, @NotNull RobotFactory robotFactory) {
     this.writer = writer;
     try {
       robot = robotFactory.newRobotInPrimaryScreen();
@@ -124,7 +124,7 @@ public class ScreenshotTaker {
    * @throws IllegalArgumentException if the given file path belongs to a non-empty directory.
    * @throws IORuntimeException if an I/O error prevents the image from being saved as a file.
    */
-  public void saveComponentAsPng(@Nonnull Component c, @Nonnull String imageFilePath) {
+  public void saveComponentAsPng(@NotNull Component c, @NotNull String imageFilePath) {
     saveImage(takeScreenshotOf(c), imageFilePath);
   }
 
@@ -135,14 +135,14 @@ public class ScreenshotTaker {
    * @return a screenshot of the given {@code Component}.
    * @throws SecurityException if {@code readDisplayPixels} permission is not granted.
    */
-  public @Nonnull BufferedImage takeScreenshotOf(@Nonnull Component c) {
+  public @NotNull BufferedImage takeScreenshotOf(@NotNull Component c) {
     Point locationOnScreen = locationOnScreen(c);
     Dimension size = sizeOf(c);
     Rectangle r = new Rectangle(locationOnScreen.x, locationOnScreen.y, size.width, size.height);
     return takeScreenshot(r);
   }
 
-  private @Nonnull BufferedImage takeScreenshot(Rectangle r) {
+  private @NotNull BufferedImage takeScreenshot(Rectangle r) {
     JTextComponent textComponent = findFocusOwnerAndHideItsCaret();
     robot.waitForIdle();
     try {
@@ -173,7 +173,7 @@ public class ScreenshotTaker {
   }
 
   // TODO(Alex): Verify that this method really needs to be executed in the EDT.
-  private static @Nonnull BufferedImage takeScreenshot(final @Nonnull Robot robot, final @Nonnull Rectangle r) {
+  private static @NotNull BufferedImage takeScreenshot(final @NotNull Robot robot, final @NotNull Rectangle r) {
     BufferedImage result = execute(new GuiQuery<BufferedImage>() {
       @Override
       protected @Nullable BufferedImage executeInEDT() {
@@ -192,7 +192,7 @@ public class ScreenshotTaker {
   }
 
   @RunsInEDT
-  private static void showCaretOf(final @Nonnull JTextComponent textComponent) {
+  private static void showCaretOf(final @NotNull JTextComponent textComponent) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -215,7 +215,7 @@ public class ScreenshotTaker {
    * @throws IllegalArgumentException if the given file path belongs to a non-empty directory.
    * @throws IORuntimeException if an I/O error prevents the image from being saved as a file.
    */
-  public void saveImage(@Nonnull BufferedImage image, @Nonnull String filePath) {
+  public void saveImage(@NotNull BufferedImage image, @NotNull String filePath) {
     Preconditions.checkNotNullOrEmpty(filePath);
     if (!filePath.endsWith(PNG)) {
       String format = String.format("The file in path '%s' should have extension 'png'", filePath);

@@ -19,7 +19,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
@@ -85,7 +85,7 @@ public class AbstractContainerFixture_spinner_Test extends RobotBasedTestCase {
     robot.showWindow(window);
     JSpinnerFixture spinner = fixture.spinner(new GenericTypeMatcher<JSpinner>(JSpinner.class) {
       @Override
-      protected boolean isMatching(@Nonnull JSpinner s) {
+      protected boolean isMatching(@NotNull JSpinner s) {
         return s.getValue().equals(8);
       }
     });
@@ -102,7 +102,7 @@ public class AbstractContainerFixture_spinner_Test extends RobotBasedTestCase {
   private static class MyWindow extends TestWindow {
     final JSpinner spinner = new JSpinner(new SpinnerNumberModel(8, 6, 10, 1));
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -112,7 +112,7 @@ public class AbstractContainerFixture_spinner_Test extends RobotBasedTestCase {
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       spinner.setName("spinMeSpinner");
       addComponents(spinner);

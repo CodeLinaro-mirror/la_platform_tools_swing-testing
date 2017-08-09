@@ -24,7 +24,7 @@ import java.awt.Window;
 import java.util.Collection;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.swing.monitor.WindowMonitor;
@@ -47,14 +47,14 @@ public class ExistingHierarchy implements ComponentHierarchy {
   }
 
   @VisibleForTesting
-  ExistingHierarchy(@Nonnull ParentFinder parentFinder, @Nonnull ChildrenFinder childrenFinder) {
+  ExistingHierarchy(@NotNull ParentFinder parentFinder, @NotNull ChildrenFinder childrenFinder) {
     this.parentFinder = parentFinder;
     this.childrenFinder = childrenFinder;
   }
 
   /** {@inheritDoc} */
   @Override
-  public @Nonnull
+  public @NotNull
   Collection<Container> roots() {
     List<Container> roots = newArrayList();
     for (Window w : windowMonitor.rootWindows()) {
@@ -78,7 +78,7 @@ public class ExistingHierarchy implements ComponentHierarchy {
    */
   @RunsInCurrentThread
   @Override
-  public Container parentOf(@Nonnull Component c) {
+  public Container parentOf(@NotNull Component c) {
     return parentFinder.parentOf(c);
   }
 
@@ -90,7 +90,7 @@ public class ExistingHierarchy implements ComponentHierarchy {
    * @return {@code true}.
    */
   @Override
-  public boolean contains(@Nonnull Component c) {
+  public boolean contains(@NotNull Component c) {
     return true;
   }
 
@@ -109,7 +109,7 @@ public class ExistingHierarchy implements ComponentHierarchy {
    */
   @RunsInCurrentThread
   @Override
-  public @Nonnull Collection<Component> childrenOf(@Nonnull Component c) {
+  public @NotNull Collection<Component> childrenOf(@NotNull Component c) {
     return childrenFinder.childrenOf(c);
   }
 
@@ -127,7 +127,7 @@ public class ExistingHierarchy implements ComponentHierarchy {
    */
   @Override
   @RunsInCurrentThread
-  public void dispose(@Nonnull Window w) {
+  public void dispose(@NotNull Window w) {
     if (isAppletViewer(w)) {
       return;
     }
@@ -142,11 +142,11 @@ public class ExistingHierarchy implements ComponentHierarchy {
     w.dispose();
   }
 
-  @Nonnull ParentFinder parentFinder() {
+  @NotNull ParentFinder parentFinder() {
     return parentFinder;
   }
 
-  @Nonnull ChildrenFinder childrenFinder() {
+  @NotNull ChildrenFinder childrenFinder() {
     return childrenFinder;
   }
 }

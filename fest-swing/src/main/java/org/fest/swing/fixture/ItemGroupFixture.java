@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Supports functional testing of {@code Component}s that contains or display a group of items.
@@ -32,7 +32,7 @@ public interface ItemGroupFixture<S> {
   /**
    * @return the {@code String} representation of the elements in this fixture's {@code Component}.
    */
-  @Nonnull String[] contents();
+  @NotNull String[] contents();
 
   /**
    * Clears the selection in this fixture's {@code Component}.
@@ -40,7 +40,7 @@ public interface ItemGroupFixture<S> {
    * @return this fixture.
    * @since 1.2
    */
-  @Nonnull S clearSelection();
+  @NotNull S clearSelection();
 
   /**
    * Simulates a user selecting an item in this fixture's {@code Component}.
@@ -48,7 +48,7 @@ public interface ItemGroupFixture<S> {
    * @param index the index of the item to select.
    * @return this fixture.
    */
-  @Nonnull S selectItem(int index);
+  @NotNull S selectItem(int index);
 
   /**
    * Simulates a user selecting an item in this fixture's {@code Component}.
@@ -56,7 +56,7 @@ public interface ItemGroupFixture<S> {
    * @param value the value of the item to select. It can be a regular expression.
    * @return this fixture.
    */
-  @Nonnull S selectItem(@Nullable String value);
+  @NotNull S selectItem(@Nullable String value);
 
   /**
    * Simulates a user selecting an item in this fixture's {@code Component}. The text of the item to select must match
@@ -67,7 +67,7 @@ public interface ItemGroupFixture<S> {
    * @throws NullPointerException if the given regular expression pattern is {@code null}.
    * @since 1.2
    */
-  @Nonnull S selectItem(@Nonnull Pattern pattern);
+  @NotNull S selectItem(@NotNull Pattern pattern);
 
   /**
    * Returns the value of an item in the {@code Component} managed by this fixture. If the value is not meaningful, this
@@ -85,7 +85,7 @@ public interface ItemGroupFixture<S> {
    * @return this fixture.
    * @throws AssertionError if the selected item does not match the given value.
    */
-  @Nonnull S requireSelection(@Nullable String value);
+  @NotNull S requireSelection(@Nullable String value);
 
   /**
    * Verifies that the value of the selected item in this fixture's {@code Component} matches the given regular
@@ -97,7 +97,7 @@ public interface ItemGroupFixture<S> {
    * @throws AssertionError if the selected item does not match the given regular expression pattern.
    * @since 1.2
    */
-  @Nonnull S requireSelection(@Nonnull Pattern pattern);
+  @NotNull S requireSelection(@NotNull Pattern pattern);
 
   /**
    * Verifies that the index of the selected item in this fixture's {@code Component} is equal to the given value.
@@ -107,7 +107,7 @@ public interface ItemGroupFixture<S> {
    * @throws AssertionError if the selection index is not equal to the given value.
    * @since 1.2
    */
-  @Nonnull S requireSelection(int index);
+  @NotNull S requireSelection(int index);
 
   /**
    * Verifies that this fixture's {@code Component} does not have a selection.
@@ -115,7 +115,7 @@ public interface ItemGroupFixture<S> {
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code Component} has a selection.
    */
-  @Nonnull S requireNoSelection();
+  @NotNull S requireNoSelection();
 
   /**
    * Verifies that this fixture's {@code Component} has the expected number of items
@@ -125,5 +125,5 @@ public interface ItemGroupFixture<S> {
    * @throws AssertionError if the number of items in this fixture's {@code Component} is not equal to the expected one.
    * @since 1.2
    */
-  @Nonnull S requireItemCount(int expected);
+  @NotNull S requireItemCount(int expected);
 }

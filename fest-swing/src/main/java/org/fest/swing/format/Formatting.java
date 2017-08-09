@@ -25,8 +25,8 @@ import java.awt.Frame;
 import java.util.concurrent.ConcurrentMap;
 import java.util.logging.Logger;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -101,16 +101,16 @@ public class Formatting {
     register(new JTreeFormatter());
   }
 
-  private static @Nonnull ComponentFormatter instrospect(@Nonnull Class<? extends Component> targetType,
-      @Nonnull String... propertyNames) {
+  private static @NotNull ComponentFormatter instrospect(@NotNull Class<? extends Component> targetType,
+      @NotNull String... propertyNames) {
     return new IntrospectionComponentFormatter(targetType, propertyNames);
   }
 
-  private static @Nonnull ComponentFormatter empty(@Nonnull Class<? extends Component> targetType) {
+  private static @NotNull ComponentFormatter empty(@NotNull Class<? extends Component> targetType) {
     return new IntrospectionComponentFormatter(targetType);
   }
 
-  private static @Nonnull ComponentFormatter nameOnly(@Nonnull Class<? extends Component> targetType) {
+  private static @NotNull ComponentFormatter nameOnly(@NotNull Class<? extends Component> targetType) {
     return new IntrospectionComponentFormatter(targetType, NAME);
   }
 
@@ -120,7 +120,7 @@ public class Formatting {
    *
    * @param formatter the formatter to register.
    */
-  public static void register(@Nonnull ComponentFormatter formatter) {
+  public static void register(@NotNull ComponentFormatter formatter) {
     Class<?> key = formatter.targetType();
     ComponentFormatter previous = FORMATTERS.put(key, formatter);
     if (previous != null) {
@@ -130,7 +130,7 @@ public class Formatting {
   }
 
   @VisibleForTesting
-  static ComponentFormatter formatter(@Nonnull Class<?> type) {
+  static ComponentFormatter formatter(@NotNull Class<?> type) {
     return FORMATTERS.get(type);
   }
 
@@ -142,7 +142,7 @@ public class Formatting {
    * @return a {@code String} representation of the given {@code Component}.
    */
   @RunsInEDT
-  public static @Nonnull String inEdtFormat(final @Nonnull Component c) {
+  public static @NotNull String inEdtFormat(final @NotNull Component c) {
     String result = execute(new GuiQuery<String>() {
       @Override
       protected @Nullable String executeInEDT() {
@@ -166,7 +166,7 @@ public class Formatting {
    * @return a {@code String} representation of the given {@code Component}.
    */
   @RunsInCurrentThread
-  public static @Nonnull String format(@Nullable Component c) {
+  public static @NotNull String format(@Nullable Component c) {
     if (c == null) {
       return NULL_COMPONENT_MESSAGE;
     }
@@ -181,7 +181,7 @@ public class Formatting {
     return String.format("%s[name=%s]", c.getClass().getName(), name);
   }
 
-  private static @Nullable ComponentFormatter formatterFor(@Nonnull Class<?> type) {
+  private static @Nullable ComponentFormatter formatterFor(@NotNull Class<?> type) {
     ComponentFormatter formatter = FORMATTERS.get(type);
     if (formatter != null) {
       return formatter;

@@ -17,7 +17,7 @@ package org.fest.swing.core;
 import java.awt.Container;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.hierarchy.ExistingHierarchy;
 
@@ -27,7 +27,7 @@ import org.fest.swing.hierarchy.ExistingHierarchy;
  * @author Alex Ruiz
  */
 class HierarchyRootsSource {
-  @Nonnull Container[] existingHierarchyRoots() {
+  @NotNull Container[] existingHierarchyRoots() {
     Collection<? extends Container> roots = new ExistingHierarchy().roots();
     return roots.toArray(new Container[roots.size()]);
   }

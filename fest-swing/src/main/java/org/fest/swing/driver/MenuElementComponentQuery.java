@@ -19,8 +19,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.MenuElement;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -35,7 +35,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class MenuElementComponentQuery {
   @RunsInEDT
-  static @Nonnull Component componentIn(final @Nonnull MenuElement menuElement) {
+  static @NotNull Component componentIn(final @NotNull MenuElement menuElement) {
     Component result = execute(new GuiQuery<Component>() {
       @Override
       protected @Nullable Component executeInEDT() {

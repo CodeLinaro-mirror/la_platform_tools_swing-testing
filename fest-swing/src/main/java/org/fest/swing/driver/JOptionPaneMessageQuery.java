@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JOptionPaneMessageQuery {
   @RunsInEDT
-  static @Nullable Object messageOf(final @Nonnull JOptionPane optionPane) {
+  static @Nullable Object messageOf(final @NotNull JOptionPane optionPane) {
     return execute(new GuiQuery<Object>() {
       @Override
       protected Object executeInEDT() {

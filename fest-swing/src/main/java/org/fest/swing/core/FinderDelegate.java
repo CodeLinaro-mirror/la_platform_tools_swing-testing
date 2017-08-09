@@ -22,7 +22,7 @@ import java.awt.Component;
 import java.util.Collection;
 import java.util.Set;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -36,7 +36,7 @@ import org.fest.swing.hierarchy.ComponentHierarchy;
  */
 final class FinderDelegate {
   @RunsInEDT
-  @Nonnull Collection<Component> find(@Nonnull ComponentHierarchy h, @Nonnull ComponentMatcher m) {
+  @NotNull Collection<Component> find(@NotNull ComponentHierarchy h, @NotNull ComponentMatcher m) {
     Set<Component> found = newLinkedHashSet();
     for (Component c : rootsOf(h)) {
       find(h, m, checkNotNull(c), found);
@@ -45,8 +45,8 @@ final class FinderDelegate {
   }
 
   @RunsInEDT
-  private void find(@Nonnull ComponentHierarchy h, @Nonnull ComponentMatcher m, @Nonnull Component root,
-      @Nonnull Set<Component> found) {
+  private void find(@NotNull ComponentHierarchy h, @NotNull ComponentMatcher m, @NotNull Component root,
+      @NotNull Set<Component> found) {
     for (Component c : childrenOfComponent(root, h)) {
       find(h, m, checkNotNull(c), found);
     }
@@ -56,8 +56,8 @@ final class FinderDelegate {
   }
 
   @RunsInEDT
-  private static @Nonnull Collection<Component> childrenOfComponent(
-      final @Nonnull Component c, final @Nonnull ComponentHierarchy h) {
+  private static @NotNull Collection<Component> childrenOfComponent(
+      final @NotNull Component c, final @NotNull ComponentHierarchy h) {
     Collection<Component> children = execute(new GuiQuery<Collection<Component>>() {
       @Override
       protected Collection<Component> executeInEDT() {
@@ -68,7 +68,7 @@ final class FinderDelegate {
   }
 
   @RunsInEDT
-  private static boolean isMatching(@Nonnull final Component c, @Nonnull final ComponentMatcher m) {
+  private static boolean isMatching(@NotNull final Component c, @NotNull final ComponentMatcher m) {
     Boolean matching = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {
@@ -79,7 +79,7 @@ final class FinderDelegate {
   }
 
   @RunsInEDT
-  @Nonnull <T extends Component> Collection<T> find(@Nonnull ComponentHierarchy h, @Nonnull GenericTypeMatcher<T> m) {
+  @NotNull <T extends Component> Collection<T> find(@NotNull ComponentHierarchy h, @NotNull GenericTypeMatcher<T> m) {
     Set<T> found = newLinkedHashSet();
     for (Component c : rootsOf(h)) {
       find(h, m, checkNotNull(c), found);
@@ -88,7 +88,7 @@ final class FinderDelegate {
   }
 
   @RunsInEDT
-  private static @Nonnull Collection<? extends Component> rootsOf(final @Nonnull ComponentHierarchy h) {
+  private static @NotNull Collection<? extends Component> rootsOf(final @NotNull ComponentHierarchy h) {
     Collection<? extends Component> roots = execute(new GuiQuery<Collection<? extends Component>>() {
       @Override
       protected Collection<? extends Component> executeInEDT() {
@@ -99,8 +99,8 @@ final class FinderDelegate {
   }
 
   @RunsInEDT
-  private <T extends Component> void find(@Nonnull ComponentHierarchy h, @Nonnull GenericTypeMatcher<T> m,
-      @Nonnull Component root, Set<T> found) {
+  private <T extends Component> void find(@NotNull ComponentHierarchy h, @NotNull GenericTypeMatcher<T> m,
+      @NotNull Component root, Set<T> found) {
     for (Component c : childrenOfComponent(root, h)) {
       find(h, m, checkNotNull(c), found);
     }
@@ -110,8 +110,8 @@ final class FinderDelegate {
   }
 
   @RunsInEDT
-  private static <T extends Component> boolean isMatching(final @Nonnull Component c,
-      final @Nonnull GenericTypeMatcher<T> m) {
+  private static <T extends Component> boolean isMatching(final @NotNull Component c,
+      final @NotNull GenericTypeMatcher<T> m) {
     Boolean matching = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {

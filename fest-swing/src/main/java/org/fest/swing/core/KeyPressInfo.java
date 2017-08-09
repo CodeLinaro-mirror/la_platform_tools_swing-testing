@@ -16,7 +16,7 @@ package org.fest.swing.core;
 
 import static org.fest.swing.util.Arrays.copyOf;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.util.Platform;
 
@@ -64,12 +64,12 @@ public final class KeyPressInfo {
    * @param keyCode the code of the key to press.
    * @return the created {@code KeyPressInfo}.
    */
-  public static @Nonnull
+  public static @NotNull
   KeyPressInfo keyCode(int keyCode) {
     return new KeyPressInfo(keyCode, NO_MODIFIERS);
   }
 
-  private KeyPressInfo(int keyCode, @Nonnull int[] modifiers) {
+  private KeyPressInfo(int keyCode, @NotNull int[] modifiers) {
     this.keyCode = keyCode;
     this.modifiers = modifiers;
   }
@@ -84,7 +84,7 @@ public final class KeyPressInfo {
   /**
    * @return the modifiers to use when pressing {@link #keyCode() the specified key}.
    */
-  public @Nonnull int[] modifiers() {
+  public @NotNull int[] modifiers() {
     return copyOf(modifiers);
   }
 
@@ -103,7 +103,7 @@ public final class KeyPressInfo {
    * @return this object.
    * @throws NullPointerException if {@code newModifiers} is {@code null}.
    */
-  public @Nonnull KeyPressInfo modifiers(@Nonnull int... newModifiers) {
+  public @NotNull KeyPressInfo modifiers(@NotNull int... newModifiers) {
     modifiers = copyOf(newModifiers);
     return this;
   }

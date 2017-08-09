@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.text.JTextComponent;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiQuery;
 final class JTextComponentSelectedTextQuery {
   @RunsInEDT
   static @Nullable
-  String selectedTextOf(final @Nonnull JTextComponent textBox) {
+  String selectedTextOf(final @NotNull JTextComponent textBox) {
     return execute(new GuiQuery<String>() {
       @Override
       protected @Nullable

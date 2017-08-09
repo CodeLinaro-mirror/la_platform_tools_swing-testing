@@ -20,8 +20,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Color;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.assertions.BasicDescription;
 import org.fest.assertions.Description;
@@ -41,7 +41,7 @@ public class ColorFixture {
    * @param target the color to manage.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public ColorFixture(@Nonnull Color target) {
+  public ColorFixture(@NotNull Color target) {
     this(target, (Description) null);
   }
 
@@ -52,7 +52,7 @@ public class ColorFixture {
    * @param description this fixture's description.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public ColorFixture(@Nonnull Color target, @Nonnull String description) {
+  public ColorFixture(@NotNull Color target, @NotNull String description) {
     this(target, new BasicDescription(description));
   }
 
@@ -63,7 +63,7 @@ public class ColorFixture {
    * @param description this fixture's description.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public ColorFixture(@Nonnull Color target, @Nullable Description description) {
+  public ColorFixture(@NotNull Color target, @Nullable Description description) {
     this.target = checkNotNull(target);
     this.description = description;
   }
@@ -79,7 +79,7 @@ public class ColorFixture {
    * @throws NumberFormatException if the hexadecimal code is empty.
    * @throws AssertionError if this fixture's {@code Color} is not equal to the given one.
    */
-  public @Nonnull ColorFixture requireEqualTo(@Nonnull String hexValue) {
+  public @NotNull ColorFixture requireEqualTo(@NotNull String hexValue) {
     return requireEqualTo(colorFromHexString(hexValue));
   }
 
@@ -90,7 +90,7 @@ public class ColorFixture {
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code Color} is not equal to the given one.
    */
-  public @Nonnull ColorFixture requireEqualTo(@Nullable Color color) {
+  public @NotNull ColorFixture requireEqualTo(@Nullable Color color) {
     assertThat(target).as(description).isEqualTo(color);
     return this;
   }
@@ -106,7 +106,7 @@ public class ColorFixture {
    * @throws NumberFormatException if the hexadecimal code is empty.
    * @throws AssertionError if this fixture's {@code Color} is equal to the given one.
    */
-  public @Nonnull ColorFixture requireNotEqualTo(@Nonnull String hexValue) {
+  public @NotNull ColorFixture requireNotEqualTo(@NotNull String hexValue) {
     return requireNotEqualTo(colorFromHexString(hexValue));
   }
 
@@ -117,7 +117,7 @@ public class ColorFixture {
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code Color} is equal to the given one.
    */
-  public @Nonnull ColorFixture requireNotEqualTo(@Nullable Color color) {
+  public @NotNull ColorFixture requireNotEqualTo(@Nullable Color color) {
     assertThat(target).as(description).isNotEqualTo(color);
     return this;
   }
@@ -125,7 +125,7 @@ public class ColorFixture {
   /**
    * @return this fixture's {@code Color}.
    */
-  public @Nonnull Color target() {
+  public @NotNull Color target() {
     return target;
   }
 

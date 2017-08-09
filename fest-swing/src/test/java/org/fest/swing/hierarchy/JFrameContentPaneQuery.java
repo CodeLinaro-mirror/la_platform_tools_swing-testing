@@ -19,7 +19,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Container;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFrame;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -33,8 +33,8 @@ import org.fest.swing.edt.GuiQuery;
  */
 @RunsInEDT
 final class JFrameContentPaneQuery {
-  static @Nonnull
-  Container contentPaneOf(final @Nonnull JFrame frame) {
+  static @NotNull
+  Container contentPaneOf(final @NotNull JFrame frame) {
     Container result = execute(new GuiQuery<Container>() {
       @Override
       protected Container executeInEDT() {

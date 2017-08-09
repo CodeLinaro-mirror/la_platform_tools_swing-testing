@@ -20,7 +20,7 @@ import static org.fest.util.Strings.quote;
 
 import java.awt.Color;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Utility methods related to colors.
@@ -37,7 +37,7 @@ public final class Colors {
    * @throws IllegalArgumentException if the hexadecimal code is empty.
    * @throws NumberFormatException if the hexadecimal code is empty.
    */
-  public static @Nonnull Color colorFromHexString(@Nonnull String hexString) {
+  public static @NotNull Color colorFromHexString(@NotNull String hexString) {
     checkNotNullOrEmpty(hexString);
     try {
       return new Color(Integer.parseInt(hexString, 16));

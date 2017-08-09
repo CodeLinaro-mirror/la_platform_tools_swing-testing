@@ -14,8 +14,8 @@
  */
 package org.fest.swing.util;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Tuple of size 2.
@@ -40,7 +40,7 @@ public class Pair<F, S> {
    * @param second the 2nd. value in this tuple.
    * @return the created {@code Pair}.
    */
-  public static @Nonnull <F, S> Pair<F, S> of(@Nullable F first, @Nullable S second) {
+  public static @NotNull <F, S> Pair<F, S> of(@Nullable F first, @Nullable S second) {
     return new Pair<F, S>(first, second);
   }
 

@@ -19,7 +19,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.lang.ref.WeakReference;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComponent;
 import javax.swing.RepaintManager;
 
@@ -64,7 +64,7 @@ abstract class CheckThreadViolationRepaintManager extends RepaintManager {
     super.addDirtyRegion(component, x, y, w, h);
   }
 
-  private void checkThreadViolations(@Nonnull JComponent c) {
+  private void checkThreadViolations(@NotNull JComponent c) {
     if (!isEventDispatchThread() && (completeCheck || c.isShowing())) {
       boolean imageUpdate = false;
       boolean repaint = false;
@@ -100,5 +100,5 @@ abstract class CheckThreadViolationRepaintManager extends RepaintManager {
     }
   }
 
-  abstract void violationFound(@Nonnull JComponent c, @Nonnull StackTraceElement[] stackTrace);
+  abstract void violationFound(@NotNull JComponent c, @NotNull StackTraceElement[] stackTrace);
 }

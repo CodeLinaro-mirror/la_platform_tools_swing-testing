@@ -19,8 +19,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JList;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -49,7 +49,7 @@ public class BasicJListCellReader implements JListCellReader {
    * @param rendererReader knows how to read values from the cell renderer component in a {@code JList}.
    * @throws NullPointerException if {@code rendererReader} is {@code null}.
    */
-  public BasicJListCellReader(@Nonnull CellRendererReader rendererReader) {
+  public BasicJListCellReader(@NotNull CellRendererReader rendererReader) {
     this.rendererReader = checkNotNull(rendererReader);
   }
 
@@ -70,7 +70,7 @@ public class BasicJListCellReader implements JListCellReader {
    */
   @Override
   @RunsInCurrentThread
-  public @Nullable String valueAt(@Nonnull JList list, int index) {
+  public @Nullable String valueAt(@NotNull JList list, int index) {
     Object element = list.getModel().getElementAt(index);
     Component c = list.getCellRenderer().getListCellRendererComponent(list, element, index, true, true);
     String value = (c != null) ? rendererReader.valueFrom(c) : null;

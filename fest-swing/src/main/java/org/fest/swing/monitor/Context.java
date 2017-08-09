@@ -26,10 +26,10 @@ import java.awt.Window;
 import java.util.Collection;
 import java.util.Set;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.concurrent.GuardedBy;
-import javax.annotation.concurrent.ThreadSafe;
+import net.jcip.annotations.GuardedBy;
+import net.jcip.annotations.ThreadSafe;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -51,12 +51,12 @@ class Context {
 
   private final Object lock = new Object();
 
-  Context(@Nonnull Toolkit toolkit) {
+  Context(@NotNull Toolkit toolkit) {
     this(toolkit, new WindowEventQueueMapping(), new EventQueueMapping());
   }
 
-  Context(@Nonnull Toolkit toolkit, @Nonnull WindowEventQueueMapping windowEventQueueMapping,
-      @Nonnull EventQueueMapping eventQueueMapping) {
+  Context(@NotNull Toolkit toolkit, @NotNull WindowEventQueueMapping windowEventQueueMapping,
+      @NotNull EventQueueMapping eventQueueMapping) {
     this.windowEventQueueMapping = windowEventQueueMapping;
     this.eventQueueMapping = eventQueueMapping;
     this.windowEventQueueMapping.addQueueFor(toolkit);
@@ -69,7 +69,7 @@ class Context {
    * 
    * @return all available root {@code Window}s.
    */
-  @Nonnull
+  @NotNull
   Collection<Window> rootWindows() {
     Set<Window> rootWindows = newLinkedHashSet();
     synchronized (lock) {
@@ -80,19 +80,19 @@ class Context {
     return rootWindows;
   }
 
-  @Nullable EventQueue storedQueueFor(@Nonnull Component c) {
+  @Nullable EventQueue storedQueueFor(@NotNull Component c) {
     synchronized (lock) {
       return eventQueueMapping.storedQueueFor(c);
     }
   }
 
-  void removeContextFor(@Nonnull Component component) {
+  void removeContextFor(@NotNull Component component) {
     synchronized (lock) {
       windowEventQueueMapping.removeMappingFor(component);
     }
   }
 
-  void addContextFor(@Nonnull Component component) {
+  void addContextFor(@NotNull Component component) {
     synchronized (lock) {
       windowEventQueueMapping.addQueueFor(component);
       eventQueueMapping.addQueueFor(component);
@@ -108,7 +108,7 @@ class Context {
    * @return the event queue corresponding to the given {@code Component}.
    */
   @RunsInEDT
-  @Nullable EventQueue eventQueueFor(@Nonnull Component c) {
+  @Nullable EventQueue eventQueueFor(@NotNull Component c) {
     Component component = topParentOf(c);
     if (component == null) {
       return null;
@@ -119,7 +119,7 @@ class Context {
   }
 
   @RunsInEDT
-  private static @Nullable Component topParentOf(final @Nonnull Component c) {
+  private static @Nullable Component topParentOf(final @NotNull Component c) {
     return execute(new GuiQuery<Component>() {
       @Override
       protected @Nullable Component executeInEDT() {
@@ -136,7 +136,7 @@ class Context {
   /**
    * @return all known event queues.
    */
-  @Nonnull Collection<EventQueue> allEventQueues() {
+  @NotNull Collection<EventQueue> allEventQueues() {
     Set<EventQueue> eventQueues = newLinkedHashSet();
     synchronized (lock) {
       eventQueues.addAll(windowEventQueueMapping.eventQueues());

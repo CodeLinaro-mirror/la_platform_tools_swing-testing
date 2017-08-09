@@ -14,7 +14,7 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JToggleButton;
 
 import org.fest.swing.core.Robot;
@@ -34,7 +34,7 @@ public class JToggleButtonFixture extends AbstractTwoStateButtonFixture<JToggleB
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JToggleButtonFixture(@Nonnull Robot robot, @Nonnull JToggleButton target) {
+  public JToggleButtonFixture(@NotNull Robot robot, @NotNull JToggleButton target) {
     super(JToggleButtonFixture.class, robot, target);
   }
 
@@ -47,7 +47,7 @@ public class JToggleButtonFixture extends AbstractTwoStateButtonFixture<JToggleB
    * @throws ComponentLookupException if a matching {@code JToggleButton} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JToggleButton} is found.
    */
-  public JToggleButtonFixture(@Nonnull Robot robot, @Nonnull String toggleButtonName) {
+  public JToggleButtonFixture(@NotNull Robot robot, @NotNull String toggleButtonName) {
     super(JToggleButtonFixture.class, robot, toggleButtonName, JToggleButton.class);
   }
 }

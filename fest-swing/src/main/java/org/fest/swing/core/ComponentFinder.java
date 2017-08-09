@@ -18,8 +18,8 @@ import java.awt.Component;
 import java.awt.Container;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JLabel;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -36,7 +36,7 @@ public interface ComponentFinder {
   /**
    * @return the {@code ComponentPrinter} in this finder.
    */
-  @Nonnull ComponentPrinter printer();
+  @NotNull ComponentPrinter printer();
 
   /**
    * <p>
@@ -61,7 +61,7 @@ public interface ComponentFinder {
    * @see Settings#componentLookupScope()
    * @see ComponentLookupScope
    */
-  @Nonnull <T extends Component> T findByType(@Nonnull Class<T> type);
+  @NotNull <T extends Component> T findByType(@NotNull Class<T> type);
 
   /**
    * Finds an AWT or Swing {@code Component} by type. For example:
@@ -73,7 +73,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if more than one matching component is found.
    * @see #findByType(Class)
    */
-  @Nonnull <T extends Component> T findByType(@Nonnull Class<T> type, boolean showing);
+  @NotNull <T extends Component> T findByType(@NotNull Class<T> type, boolean showing);
 
   /**
    * <p>
@@ -108,7 +108,7 @@ public interface ComponentFinder {
    * @see Settings#componentLookupScope()
    * @see ComponentLookupScope
    */
-  @Nonnull <T extends Component> T findByType(@Nonnull Container root, @Nonnull Class<T> type);
+  @NotNull <T extends Component> T findByType(@NotNull Container root, @NotNull Class<T> type);
 
   /**
    * Finds an AWT or Swing {@code Component} by type in the hierarchy under the given root.
@@ -121,7 +121,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if more than one matching component is found.
    * @see #findByType(Container, Class)
    */
-  @Nonnull <T extends Component> T findByType(@Nonnull Container root, @Nonnull Class<T> type, boolean showing);
+  @NotNull <T extends Component> T findByType(@NotNull Container root, @NotNull Class<T> type, boolean showing);
 
   /**
    * <p>
@@ -168,7 +168,7 @@ public interface ComponentFinder {
    * @see Settings#componentLookupScope()
    * @see ComponentLookupScope
    */
-  @Nonnull Component findByLabel(@Nullable String label);
+  @NotNull Component findByLabel(@Nullable String label);
 
   /**
    * Finds an AWT or Swing {@code Component} by the text of its associated {@code JLabel} and type. If this finder is
@@ -188,7 +188,7 @@ public interface ComponentFinder {
    * @see Settings#componentLookupScope()
    * @see ComponentLookupScope
    */
-  @Nonnull <T extends Component> T findByLabel(@Nullable String label, @Nonnull Class<T> type);
+  @NotNull <T extends Component> T findByLabel(@Nullable String label, @NotNull Class<T> type);
 
   /**
    * Finds an AWT or Swing {@code Component} by the text of its associated {@code JLabel} and type.
@@ -203,7 +203,7 @@ public interface ComponentFinder {
    * @see JLabel#getLabelFor()
    * @see JLabel#setLabelFor(Component)
    */
-  @Nonnull <T extends Component> T findByLabel(@Nullable String label, @Nonnull Class<T> type, boolean showing);
+  @NotNull <T extends Component> T findByLabel(@Nullable String label, @NotNull Class<T> type, boolean showing);
 
   /**
    * Finds an AWT or Swing {@code Component} by by the text of its associated {@code JLabel}.
@@ -217,7 +217,7 @@ public interface ComponentFinder {
    * @see JLabel#getLabelFor()
    * @see JLabel#setLabelFor(Component)
    */
-  @Nonnull Component findByLabel(@Nullable String label, boolean showing);
+  @NotNull Component findByLabel(@Nullable String label, boolean showing);
 
   /**
    * Finds an AWT or Swing {@code Component} by the text of its associated {@code JLabel}, in the hierarchy under the
@@ -237,7 +237,7 @@ public interface ComponentFinder {
    * @see Settings#componentLookupScope()
    * @see ComponentLookupScope
    */
-  @Nonnull Component findByLabel(@Nonnull Container root, @Nullable String label);
+  @NotNull Component findByLabel(@NotNull Container root, @Nullable String label);
 
   /**
    * Finds an AWT or Swing {@code Component} by the text of its associated {@code JLabel}, in the hierarchy under the
@@ -253,7 +253,7 @@ public interface ComponentFinder {
    * @see JLabel#getLabelFor()
    * @see JLabel#setLabelFor(Component)
    */
-  @Nonnull Component findByLabel(@Nonnull Container root, @Nullable String label, boolean showing);
+  @NotNull Component findByLabel(@NotNull Container root, @Nullable String label, boolean showing);
 
   /**
    * Finds an AWT or Swing {@code Component} by the text of its associated {@code JLabel} and type, in the hierarchy
@@ -274,7 +274,7 @@ public interface ComponentFinder {
    * @see Settings#componentLookupScope()
    * @see ComponentLookupScope
    */
-  @Nonnull <T extends Component> T findByLabel(@Nonnull Container root, @Nullable String label, @Nonnull Class<T> type);
+  @NotNull <T extends Component> T findByLabel(@NotNull Container root, @Nullable String label, @NotNull Class<T> type);
 
   /**
    * Finds an AWT or Swing {@code Component} by the text of its associated {@code JLabel} and type, in the hierarchy
@@ -291,8 +291,8 @@ public interface ComponentFinder {
    * @see JLabel#getLabelFor()
    * @see JLabel#setLabelFor(Component)
    */
-  @Nonnull <T extends Component> T findByLabel(
-      @Nonnull Container root, @Nullable String label, @Nonnull Class<T> type, boolean showing);
+  @NotNull <T extends Component> T findByLabel(
+      @NotNull Container root, @Nullable String label, @NotNull Class<T> type, boolean showing);
 
   /**
    * <p>
@@ -336,7 +336,7 @@ public interface ComponentFinder {
    * @see Settings#componentLookupScope()
    * @see ComponentLookupScope
    */
-  @Nonnull Component findByName(@Nullable String name);
+  @NotNull Component findByName(@Nullable String name);
 
   /**
    * Finds an AWT or Swing {@code Component} by name and type. If this finder is attached to a {@link Robot} , it will
@@ -354,7 +354,7 @@ public interface ComponentFinder {
    * @see ComponentLookupScope
    * @see #findByName(String)
    */
-  @Nonnull <T extends Component> T findByName(@Nullable String name, @Nonnull Class<T> type);
+  @NotNull <T extends Component> T findByName(@Nullable String name, @NotNull Class<T> type);
 
   /**
    * Finds an AWT or Swing {@code Component} by name and type.
@@ -367,7 +367,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if more than one matching component is found.
    * @see #findByName(String)
    */
-  @Nonnull <T extends Component> T findByName(@Nullable String name, @Nonnull Class<T> type, boolean showing);
+  @NotNull <T extends Component> T findByName(@Nullable String name, @NotNull Class<T> type, boolean showing);
 
   /**
    * Finds an AWT or Swing {@code Component} by name.
@@ -379,7 +379,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if more than one matching component is found.
    * @see #findByName(String)
    */
-  @Nonnull Component findByName(@Nullable String name, boolean showing);
+  @NotNull Component findByName(@Nullable String name, boolean showing);
 
   /**
    * Finds an AWT or Swing {@code Component} by name, in the hierarchy under the given root. If this finder is attached
@@ -397,7 +397,7 @@ public interface ComponentFinder {
    * @see ComponentLookupScope
    * @see #findByName(String)
    */
-  @Nonnull Component findByName(@Nonnull Container root, @Nullable String name);
+  @NotNull Component findByName(@NotNull Container root, @Nullable String name);
 
   /**
    * Finds an AWT or Swing {@code Component} by name, in the hierarchy under the given root.
@@ -410,7 +410,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if more than one matching component is found.
    * @see #findByName(String)
    */
-  @Nonnull Component findByName(@Nonnull Container root, @Nullable String name, boolean showing);
+  @NotNull Component findByName(@NotNull Container root, @Nullable String name, boolean showing);
 
   /**
    * Finds an AWT or Swing {@code Component} by name and type, in the hierarchy under the given root. If this finder is
@@ -429,7 +429,7 @@ public interface ComponentFinder {
    * @see ComponentLookupScope
    * @see #findByName(String)
    */
-  @Nonnull <T extends Component> T findByName(@Nonnull Container root, @Nullable String name, @Nonnull Class<T> type);
+  @NotNull <T extends Component> T findByName(@NotNull Container root, @Nullable String name, @NotNull Class<T> type);
 
   /**
    * Finds an AWT or Swing {@code Component} by name and type, in the hierarchy under the given root.
@@ -443,8 +443,8 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if more than one matching component is found.
    * @see #findByName(String)
    */
-  @Nonnull <T extends Component> T findByName(
-      @Nonnull Container root, @Nullable String name, @Nonnull Class<T> type, boolean showing);
+  @NotNull <T extends Component> T findByName(
+      @NotNull Container root, @Nullable String name, @NotNull Class<T> type, boolean showing);
 
   /**
    * Finds an AWT or Swing {@code Component} using the given {@link ComponentMatcher}. The given matcher will be
@@ -456,7 +456,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  @Nonnull Component find(@Nonnull ComponentMatcher m);
+  @NotNull Component find(@NotNull ComponentMatcher m);
 
   /**
    * Finds an AWT or Swing {@code Component} using the given {@link GenericTypeMatcher}. The given matcher will be
@@ -468,7 +468,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  @Nonnull <T extends Component> T find(@Nonnull GenericTypeMatcher<T> m);
+  @NotNull <T extends Component> T find(@NotNull GenericTypeMatcher<T> m);
 
   /**
    * Finds an AWT or Swing {@code Component} using the given {@link GenericTypeMatcher} in the hierarchy under the given
@@ -481,7 +481,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  @Nonnull <T extends Component> T find(@Nonnull Container root, @Nonnull GenericTypeMatcher<T> m);
+  @NotNull <T extends Component> T find(@NotNull Container root, @NotNull GenericTypeMatcher<T> m);
 
   /**
    * Finds an AWT or Swing {@code Component} using the given {@link ComponentMatcher} in the hierarchy under the given
@@ -494,7 +494,7 @@ public interface ComponentFinder {
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  @Nonnull Component find(@Nullable Container root, @Nonnull ComponentMatcher m);
+  @NotNull Component find(@Nullable Container root, @NotNull ComponentMatcher m);
 
   /**
    * Returns all the AWT or Swing {@code Component}s that match the search criteria specified in the given
@@ -504,7 +504,7 @@ public interface ComponentFinder {
    * @return all the {@code Component}s that match the search criteria specified in the given {@code ComponentMatcher};
    *         or an empty collection, if there are no matching components.
    */
-  @Nonnull Collection<Component> findAll(@Nonnull ComponentMatcher m);
+  @NotNull Collection<Component> findAll(@NotNull ComponentMatcher m);
 
   /**
    * Returns all the AWT or Swing {@code Component}s under the given root that match the search criteria specified in
@@ -515,7 +515,7 @@ public interface ComponentFinder {
    * @return all the {@code Component}s under the given root that match the search criteria specified in the given
    *         {@code ComponentMatcher}; or an empty collection, if there are no matching components.
    */
-  @Nonnull Collection<Component> findAll(@Nonnull Container root, @Nonnull ComponentMatcher m);
+  @NotNull Collection<Component> findAll(@NotNull Container root, @NotNull ComponentMatcher m);
 
   /**
    * Returns all the AWT or Swing {@code Component}s that match the search criteria specified in the given
@@ -525,7 +525,7 @@ public interface ComponentFinder {
    * @return all the {@code Component}s that match the search criteria specified in the given {@code GenericTypeMatcher}
    *         ; or an empty collection, if there are no matching components.
    */
-  @Nonnull <T extends Component> Collection<T> findAll(@Nonnull GenericTypeMatcher<T> m);
+  @NotNull <T extends Component> Collection<T> findAll(@NotNull GenericTypeMatcher<T> m);
 
   /**
    * Returns all the AWT or Swing {@code Component}s under the given root that match the search criteria specified in
@@ -536,7 +536,7 @@ public interface ComponentFinder {
    * @return all the {@code Component}s under the given root that match the search criteria specified in the given
    *         {@code GenericTypeMatcher}; or an empty collection, if there are no matching components.
    */
-  @Nonnull <T extends Component> Collection<T> findAll(@Nonnull Container root, @Nonnull GenericTypeMatcher<T> m);
+  @NotNull <T extends Component> Collection<T> findAll(@NotNull Container root, @NotNull GenericTypeMatcher<T> m);
 
   /**
    * Returns whether the message in a {@link ComponentLookupException} should include the current component hierarchy.

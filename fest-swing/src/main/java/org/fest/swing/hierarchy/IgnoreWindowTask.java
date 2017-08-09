@@ -16,7 +16,7 @@ package org.fest.swing.hierarchy;
 
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -30,7 +30,7 @@ class IgnoreWindowTask implements Runnable {
   private final Window w;
   private final WindowFilter filter;
 
-  IgnoreWindowTask(@Nonnull Window w, @Nonnull WindowFilter filter) {
+  IgnoreWindowTask(@NotNull Window w, @NotNull WindowFilter filter) {
     this.w = w;
     this.filter = filter;
   }

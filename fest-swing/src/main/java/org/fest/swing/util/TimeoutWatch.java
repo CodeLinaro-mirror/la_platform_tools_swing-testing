@@ -16,7 +16,7 @@ package org.fest.swing.util;
 
 import static java.lang.System.currentTimeMillis;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Time counter with a timeout.
@@ -33,7 +33,7 @@ public final class TimeoutWatch {
    * @param timeout the given timeout.
    * @return the new timeout watch.
    */
-  public static @Nonnull TimeoutWatch startWatchWithTimeoutOf(long timeout) {
+  public static @NotNull TimeoutWatch startWatchWithTimeoutOf(long timeout) {
     TimeoutWatch watch = new TimeoutWatch(timeout);
     watch.start();
     return watch;

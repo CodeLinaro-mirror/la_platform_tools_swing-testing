@@ -24,8 +24,8 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -39,13 +39,13 @@ class EventQueueMapping {
   final Map<Component, WeakReference<EventQueue>> queueMap = newWeakHashMap();
 
   @RunsInCurrentThread
-  void addQueueFor(@Nonnull Component c) {
+  void addQueueFor(@NotNull Component c) {
     EventQueue queue = c.getToolkit().getSystemEventQueue();
     queueMap.put(c, new WeakReference<EventQueue>(queue));
   }
 
   @RunsInCurrentThread
-  @Nullable EventQueue queueFor(@Nonnull Component c) {
+  @Nullable EventQueue queueFor(@NotNull Component c) {
     EventQueue queue = storedQueueFor(c);
     if (queue == null) {
       return c.getToolkit().getSystemEventQueue();
@@ -53,11 +53,11 @@ class EventQueueMapping {
     return queue;
   }
 
-  @Nullable EventQueue storedQueueFor(@Nonnull Component c) {
+  @Nullable EventQueue storedQueueFor(@NotNull Component c) {
     return queueFrom(queueMap.get(c));
   }
 
-  @Nonnull Collection<EventQueue> eventQueues() {
+  @NotNull Collection<EventQueue> eventQueues() {
     Set<EventQueue> eventQueues = newHashSet();
     for (WeakReference<EventQueue> reference : queueMap.values()) {
       EventQueue queue = queueFrom(reference);

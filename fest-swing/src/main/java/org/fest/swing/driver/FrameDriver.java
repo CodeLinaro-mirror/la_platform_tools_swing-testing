@@ -28,8 +28,8 @@ import java.awt.Frame;
 import java.awt.Point;
 import java.awt.Toolkit;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.annotation.ThreadSafeAction;
@@ -59,7 +59,7 @@ public class FrameDriver extends WindowDriver {
    * 
    * @param robot the robot to use to simulate user input.
    */
-  public FrameDriver(@Nonnull Robot robot) {
+  public FrameDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -71,14 +71,14 @@ public class FrameDriver extends WindowDriver {
    * @throws IllegalStateException if the {@code Frame} is not showing on the screen.
    */
   @RunsInEDT
-  public void iconify(@Nonnull Frame frame) {
+  public void iconify(@NotNull Frame frame) {
     moveMouseIgnoringAnyError(frame, iconifyInfo(frame));
     robot.waitForIdle();
     updateFrameExtendedState(frame, ICONIFIED);
   }
 
   @RunsInEDT
-  private static Point iconifyInfo(final @Nonnull Frame frame) {
+  private static Point iconifyInfo(final @NotNull Frame frame) {
     return execute(new GuiQuery<Point>() {
       @Override
       protected Point executeInEDT() {
@@ -96,7 +96,7 @@ public class FrameDriver extends WindowDriver {
    * @throws IllegalStateException if the {@code Frame} is not showing on the screen.
    */
   @RunsInEDT
-  public void deiconify(@Nonnull Frame frame) {
+  public void deiconify(@NotNull Frame frame) {
     checkInEdtEnabledAndShowing(frame);
     updateFrameExtendedState(frame, NORMAL);
   }
@@ -109,7 +109,7 @@ public class FrameDriver extends WindowDriver {
    * @throws IllegalStateException if the {@code Frame} is not showing on the screen.
    */
   @RunsInEDT
-  public void normalize(@Nonnull Frame frame) {
+  public void normalize(@NotNull Frame frame) {
     checkInEdtEnabledAndShowing(frame);
     updateFrameExtendedState(frame, NORMAL);
   }
@@ -123,7 +123,7 @@ public class FrameDriver extends WindowDriver {
    * @throws ActionFailedException if the operating system does not support maximizing frames.
    */
   @RunsInEDT
-  public void maximize(@Nonnull Frame frame) {
+  public void maximize(@NotNull Frame frame) {
     moveMouseIgnoringAnyError(frame, maximizeInfo(frame));
     if (!supportsMaximize(ToolkitProvider.instance().defaultToolkit())) {
       throw actionFailure("Platform does not support maximizing frames");
@@ -132,7 +132,7 @@ public class FrameDriver extends WindowDriver {
   }
 
   @RunsInEDT
-  private @Nonnull static Point maximizeInfo(final @Nonnull Frame frame) {
+  private @NotNull static Point maximizeInfo(final @NotNull Frame frame) {
     Point result = execute(new GuiQuery<Point>() {
       @Override
       protected @Nullable Point executeInEDT() {
@@ -144,11 +144,11 @@ public class FrameDriver extends WindowDriver {
   }
 
   @ThreadSafeAction
-  private void updateFrameExtendedState(@Nonnull Frame frame, int state) {
+  private void updateFrameExtendedState(@NotNull Frame frame, int state) {
     frame.setExtendedState(state);
   }
 
-  private static boolean supportsMaximize(@Nonnull Toolkit toolkit) {
+  private static boolean supportsMaximize(@NotNull Toolkit toolkit) {
     return toolkit.isFrameStateSupported(MAXIMIZED_BOTH);
   }
 }

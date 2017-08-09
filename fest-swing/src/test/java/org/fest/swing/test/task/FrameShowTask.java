@@ -20,7 +20,7 @@ import static org.fest.swing.timing.Pause.pause;
 import java.awt.Dimension;
 import java.awt.Frame;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.swing.timing.Condition;
@@ -33,19 +33,19 @@ import org.fest.swing.timing.Condition;
  */
 public final class FrameShowTask {
   @RunsInCurrentThread
-  public static void packAndShow(@Nonnull Frame frame, @Nonnull Dimension preferredSize) {
+  public static void packAndShow(@NotNull Frame frame, @NotNull Dimension preferredSize) {
     frame.setPreferredSize(preferredSize);
     packAndShow(frame);
   }
 
   @RunsInCurrentThread
-  public static void packAndShow(@Nonnull Frame frame) {
+  public static void packAndShow(@NotNull Frame frame) {
     frame.pack();
     frame.setVisible(true);
   }
 
   @RunsInCurrentThread
-  public static void waitForShowing(final @Nonnull Frame frame) {
+  public static void waitForShowing(final @NotNull Frame frame) {
     pause(new Condition("Frame is showing") {
       @Override
       public boolean test() {

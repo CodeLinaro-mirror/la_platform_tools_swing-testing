@@ -14,7 +14,7 @@
  */
 package org.fest.swing.util;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * A range of values.
@@ -33,7 +33,7 @@ public final class GenericRange<T> {
    * @param from the initial value of this range.
    * @param to the final value of this range.
    */
-  public GenericRange(@Nonnull T from, @Nonnull T to) {
+  public GenericRange(@NotNull T from, @NotNull T to) {
     this.from = from;
     this.to = to;
   }
@@ -41,14 +41,14 @@ public final class GenericRange<T> {
   /**
    * @return the initial value of this range.
    */
-  public @Nonnull T from() {
+  public @NotNull T from() {
     return from;
   }
 
   /**
    * @return the final value of this range.
    */
-  public @Nonnull T to() {
+  public @NotNull T to() {
     return to;
   }
 }

@@ -18,8 +18,8 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Dialog;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -33,7 +33,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JOptionPaneTitleQuery {
   @RunsInEDT
-  static @Nullable String titleOf(final @Nonnull JOptionPane optionPane) {
+  static @Nullable String titleOf(final @NotNull JOptionPane optionPane) {
     return execute(new GuiQuery<String>() {
       @Override
       protected @Nullable String executeInEDT() {

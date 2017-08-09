@@ -17,8 +17,8 @@ import java.awt.Component;
 import java.awt.Insets;
 import java.util.Map;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JSplitPane;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -38,14 +38,14 @@ final class JSplitPaneLocationCalculator {
     add(new VerticalOrientationLocationFinder(), new HorizontalOrientationLocationFinder());
   }
 
-  private static void add(@Nonnull LocationFinder...finders) {
+  private static void add(@NotNull LocationFinder...finders) {
     for (LocationFinder finder : finders) {
       FINDERS.put(finder.orientation(), finder);
     }
   }
 
   @RunsInEDT
-  static int locationToMoveDividerTo(final @Nonnull JSplitPane splitPane, final int desiredLocation) {
+  static int locationToMoveDividerTo(final @NotNull JSplitPane splitPane, final int desiredLocation) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected @Nullable Integer executeInEDT() {
@@ -58,7 +58,7 @@ final class JSplitPaneLocationCalculator {
   private JSplitPaneLocationCalculator() {}
 
   private static abstract class LocationFinder {
-    abstract int locationToMoveDividerTo(@Nonnull JSplitPane splitPane, int desiredLocation);
+    abstract int locationToMoveDividerTo(@NotNull JSplitPane splitPane, int desiredLocation);
 
     abstract int orientation();
   }
@@ -66,7 +66,7 @@ final class JSplitPaneLocationCalculator {
   private static class VerticalOrientationLocationFinder extends LocationFinder {
     @RunsInCurrentThread
     @Override
-    int locationToMoveDividerTo(@Nonnull JSplitPane splitPane, int desiredLocation) {
+    int locationToMoveDividerTo(@NotNull JSplitPane splitPane, int desiredLocation) {
       int minimum = calculateMinimum(splitPane);
       int maximum = calculateMaximum(splitPane);
       if (maximum < minimum) {
@@ -76,7 +76,7 @@ final class JSplitPaneLocationCalculator {
     }
 
     @RunsInCurrentThread
-    private int calculateMinimum(@Nonnull JSplitPane splitPane) {
+    private int calculateMinimum(@NotNull JSplitPane splitPane) {
       Component left = splitPane.getLeftComponent();
       if (left == null || !left.isVisible()) {
         return 0;
@@ -90,7 +90,7 @@ final class JSplitPaneLocationCalculator {
     }
 
     @RunsInCurrentThread
-    private int calculateMaximum(@Nonnull JSplitPane splitPane) {
+    private int calculateMaximum(@NotNull JSplitPane splitPane) {
       Component rightComponent = splitPane.getRightComponent();
       if (splitPane.getLeftComponent() == null || rightComponent == null)
       {
@@ -115,7 +115,7 @@ final class JSplitPaneLocationCalculator {
   private static class HorizontalOrientationLocationFinder extends LocationFinder {
     @RunsInCurrentThread
     @Override
-    int locationToMoveDividerTo(@Nonnull JSplitPane splitPane, int desiredLocation) {
+    int locationToMoveDividerTo(@NotNull JSplitPane splitPane, int desiredLocation) {
       int minimum = calculateMinimum(splitPane);
       int maximum = calculateMaximum(splitPane);
       if (maximum < minimum) {
@@ -125,7 +125,7 @@ final class JSplitPaneLocationCalculator {
     }
 
     @RunsInCurrentThread
-    private int calculateMinimum(@Nonnull JSplitPane splitPane) {
+    private int calculateMinimum(@NotNull JSplitPane splitPane) {
       Component left = splitPane.getLeftComponent();
       if (left == null || !left.isVisible()) {
         return 0;
@@ -139,7 +139,7 @@ final class JSplitPaneLocationCalculator {
     }
 
     @RunsInCurrentThread
-    private int calculateMaximum(@Nonnull JSplitPane splitPane) {
+    private int calculateMaximum(@NotNull JSplitPane splitPane) {
       Component rightComponent = splitPane.getRightComponent();
       if (splitPane.getLeftComponent() == null || rightComponent == null) {
         return -1; // Don't allow dragging.

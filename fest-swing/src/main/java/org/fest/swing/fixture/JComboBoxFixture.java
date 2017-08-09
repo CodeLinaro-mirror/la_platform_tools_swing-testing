@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JComboBox;
 import javax.swing.JList;
 
@@ -51,7 +51,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JComboBoxFixture(@Nonnull Robot robot, @Nonnull JComboBox target) {
+  public JComboBoxFixture(@NotNull Robot robot, @NotNull JComboBox target) {
     super(JComboBoxFixture.class, robot, target);
   }
 
@@ -64,12 +64,12 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @throws ComponentLookupException if a matching {@code JComboBox} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JComboBox} is found.
    */
-  public JComboBoxFixture(@Nonnull Robot robot, @Nullable String comboBoxName) {
+  public JComboBoxFixture(@NotNull Robot robot, @Nullable String comboBoxName) {
     super(JComboBoxFixture.class, robot, comboBoxName, JComboBox.class);
   }
 
   @Override
-  protected @Nonnull JComboBoxDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JComboBoxDriver createDriver(@NotNull Robot robot) {
     return new JComboBoxDriver(robot);
   }
 
@@ -79,7 +79,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @see #replaceCellReader(JComboBoxCellReader)
    */
   @Override
-  public @Nonnull String[] contents() {
+  public @NotNull String[] contents() {
     return driver().contentsOf(target());
   }
 
@@ -91,7 +91,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @since 1.2
    */
   @Override
-  public @Nonnull JComboBoxFixture clearSelection() {
+  public @NotNull JComboBoxFixture clearSelection() {
     driver().clearSelection(target());
     return this;
   }
@@ -107,7 +107,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    *           {@code JComboBox}.
    */
   @Override
-  public @Nonnull JComboBoxFixture selectItem(int index) {
+  public @NotNull JComboBoxFixture selectItem(int index) {
     driver().selectItem(target(), index);
     return this;
   }
@@ -124,7 +124,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @see #replaceCellReader(JComboBoxCellReader)
    */
   @Override
-  public @Nonnull JComboBoxFixture selectItem(@Nullable String text) {
+  public @NotNull JComboBoxFixture selectItem(@Nullable String text) {
     driver().selectItem(target(), text);
     return this;
   }
@@ -143,7 +143,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @since 1.2
    */
   @Override
-  public @Nonnull JComboBoxFixture selectItem(@Nonnull Pattern pattern) {
+  public @NotNull JComboBoxFixture selectItem(@NotNull Pattern pattern) {
     driver().selectItem(target(), pattern);
     return this;
   }
@@ -173,7 +173,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @see #replaceCellReader(JComboBoxCellReader)
    */
   @Override
-  public @Nonnull JComboBoxFixture requireSelection(@Nullable String value) {
+  public @NotNull JComboBoxFixture requireSelection(@Nullable String value) {
     driver().requireSelection(target(), value);
     return this;
   }
@@ -190,7 +190,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @since 1.2
    */
   @Override
-  public @Nonnull JComboBoxFixture requireSelection(@Nonnull Pattern pattern) {
+  public @NotNull JComboBoxFixture requireSelection(@NotNull Pattern pattern) {
     driver().requireSelection(target(), pattern);
     return this;
   }
@@ -204,7 +204,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @since 1.2
    */
   @Override
-  public @Nonnull JComboBoxFixture requireSelection(int index) {
+  public @NotNull JComboBoxFixture requireSelection(int index) {
     driver().requireSelection(target(), index);
     return this;
   }
@@ -216,7 +216,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @throws AssertionError if this fixture's {@code JComboBox} has a selection.
    */
   @Override
-  public @Nonnull JComboBoxFixture requireNoSelection() {
+  public @NotNull JComboBoxFixture requireNoSelection() {
     driver().requireNoSelection(target());
     return this;
   }
@@ -230,7 +230,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @since 1.2
    */
   @Override
-  public @Nonnull JComboBoxFixture requireItemCount(int expected) {
+  public @NotNull JComboBoxFixture requireItemCount(int expected) {
     driver().requireItemCount(target(), expected);
     return this;
   }
@@ -254,7 +254,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @return this fixture.
    */
   @Override
-  @Nonnull public JComboBoxFixture requireEditable() {
+  @NotNull public JComboBoxFixture requireEditable() {
     driver().requireEditable(target());
     return this;
   }
@@ -266,7 +266,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @return this fixture.
    */
   @Override
-  @Nonnull public JComboBoxFixture requireNotEditable() {
+  @NotNull public JComboBoxFixture requireNotEditable() {
     driver().requireNotEditable(target());
     return this;
   }
@@ -281,7 +281,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @throws IllegalStateException if this fixture's {@code JComboBox} is not showing on the screen.
    * @throws IllegalStateException if this fixture's {@code JComboBox} is not editable.
    */
-  public @Nonnull JComboBoxFixture replaceText(@Nonnull String text) {
+  public @NotNull JComboBoxFixture replaceText(@NotNull String text) {
     driver().replaceText(target(), text);
     return this;
   }
@@ -295,7 +295,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @throws IllegalStateException if this fixture's {@code JComboBox} is not showing on the screen.
    * @throws IllegalStateException if this fixture's {@code JComboBox} is not editable.
    */
-  public @Nonnull JComboBoxFixture selectAllText() {
+  public @NotNull JComboBoxFixture selectAllText() {
     driver().selectAllText(target());
     return this;
   }
@@ -311,7 +311,7 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @throws IllegalStateException if this fixture's {@code JComboBox} is not editable.
    * @throws ActionFailedException if this fixture's {@code JComboBox} does not have an editor.
    */
-  public @Nonnull JComboBoxFixture enterText(@Nonnull String text) {
+  public @NotNull JComboBoxFixture enterText(@NotNull String text) {
     driver().enterText(target(), text);
     return this;
   }
@@ -322,11 +322,11 @@ public class JComboBoxFixture extends AbstractJPopupMenuInvokerFixture<JComboBox
    * @return the {@code JList} in the pop-up raised by this fixture's {@code JComboBox}.
    * @throws ComponentLookupException if the {@code JList} in the pop-up could not be found.
    */
-  public @Nonnull JList list() {
+  public @NotNull JList list() {
     return driver().dropDownList();
   }
 
-  public void replaceCellReader(@Nonnull JComboBoxCellReader cellReader) {
+  public void replaceCellReader(@NotNull JComboBoxCellReader cellReader) {
     driver().replaceCellReader(cellReader);
   }
 }

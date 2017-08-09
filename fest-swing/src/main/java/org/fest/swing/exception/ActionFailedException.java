@@ -14,7 +14,7 @@
  */
 package org.fest.swing.exception;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Error that occurred when simulation of user input failed.
@@ -28,7 +28,7 @@ public class ActionFailedException extends RuntimeException {
    * @param message the detail message.
    * @return the created exception.
    */
-  public static @Nonnull ActionFailedException actionFailure(@Nonnull String message) {
+  public static @NotNull ActionFailedException actionFailure(@NotNull String message) {
     return new ActionFailedException(message);
   }
 
@@ -39,15 +39,15 @@ public class ActionFailedException extends RuntimeException {
    * @param cause the cause of the error.
    * @return the created exception.
    */
-  public static ActionFailedException actionFailure(@Nonnull String message, @Nonnull Throwable cause) {
+  public static ActionFailedException actionFailure(@NotNull String message, @NotNull Throwable cause) {
     return new ActionFailedException(message, cause);
   }
 
-  private ActionFailedException(@Nonnull String message) {
+  private ActionFailedException(@NotNull String message) {
     super(message);
   }
 
-  private ActionFailedException(@Nonnull String message, @Nonnull Throwable cause) {
+  private ActionFailedException(@NotNull String message, @NotNull Throwable cause) {
     super(message, cause);
   }
 }

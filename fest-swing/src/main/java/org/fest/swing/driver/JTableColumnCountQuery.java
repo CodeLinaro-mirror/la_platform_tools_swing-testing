@@ -17,8 +17,8 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,7 +32,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTableColumnCountQuery {
   @RunsInEDT
-  static int columnCountOf(final @Nonnull JTable table) {
+  static int columnCountOf(final @NotNull JTable table) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected @Nullable Integer executeInEDT() {

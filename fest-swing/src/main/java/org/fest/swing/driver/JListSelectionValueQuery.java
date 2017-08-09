@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JList;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -34,7 +34,7 @@ final class JListSelectionValueQuery {
   static final Object NO_SELECTION_VALUE = new Object();
 
   @RunsInEDT
-  static @Nullable Object singleSelectionValue(final @Nonnull JList list, final @Nonnull JListCellReader cellReader) {
+  static @Nullable Object singleSelectionValue(final @NotNull JList list, final @NotNull JListCellReader cellReader) {
     return execute(new GuiQuery<Object>() {
       @Override
       protected Object executeInEDT() {

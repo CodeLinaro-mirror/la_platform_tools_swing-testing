@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.awt.Dialog;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.core.Robot;
 import org.fest.swing.driver.DialogDriver;
@@ -37,7 +37,7 @@ public class DialogFixture extends AbstractWindowFixture<DialogFixture, Dialog, 
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public DialogFixture(@Nonnull Robot robot, @Nonnull Dialog target) {
+  public DialogFixture(@NotNull Robot robot, @NotNull Dialog target) {
     super(DialogFixture.class, robot, target);
   }
 
@@ -50,12 +50,12 @@ public class DialogFixture extends AbstractWindowFixture<DialogFixture, Dialog, 
    * @throws ComponentLookupException if a {@code Dialog} having a matching name could not be found.
    * @throws ComponentLookupException if more than one {@code Dialog} having a matching name is found.
    */
-  public DialogFixture(@Nonnull Robot robot, @Nullable String dialogName) {
+  public DialogFixture(@NotNull Robot robot, @Nullable String dialogName) {
     super(DialogFixture.class, robot, dialogName, Dialog.class);
   }
 
   @Override
-  protected @Nonnull DialogDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull DialogDriver createDriver(@NotNull Robot robot) {
     return new DialogDriver(robot);
   }
 
@@ -65,7 +65,7 @@ public class DialogFixture extends AbstractWindowFixture<DialogFixture, Dialog, 
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code Dialog} is not modal.
    */
-  public @Nonnull DialogFixture requireModal() {
+  public @NotNull DialogFixture requireModal() {
     driver().requireModal(target());
     return this;
   }

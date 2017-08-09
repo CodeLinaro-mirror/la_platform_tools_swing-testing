@@ -19,7 +19,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Timeout.
@@ -36,7 +36,7 @@ public final class Timeout {
    * @param duration the duration of the timeout in milliseconds.
    * @return the created {@code Timeout}.
    */
-  public static @Nonnull Timeout timeout(long duration) {
+  public static @NotNull Timeout timeout(long duration) {
     return new Timeout(duration);
   }
 
@@ -48,7 +48,7 @@ public final class Timeout {
    * @return the created {@code Timeout}.
    * @throws NullPointerException if the given time unit is {@code null}.
    */
-  public static@Nonnull  Timeout timeout(long duration, @Nonnull TimeUnit timeUnit) {
+  public static@NotNull  Timeout timeout(long duration, @NotNull TimeUnit timeUnit) {
     checkNotNull(timeUnit);
     return new Timeout(timeUnit.toMillis(duration));
   }

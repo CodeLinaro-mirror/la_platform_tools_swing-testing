@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JButton;
 
 import org.fest.swing.core.Robot;
@@ -36,7 +36,7 @@ public class JButtonFixture extends AbstractButtonFixture<JButtonFixture, JButto
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JButtonFixture(@Nonnull Robot robot, @Nonnull JButton target) {
+  public JButtonFixture(@NotNull Robot robot, @NotNull JButton target) {
     super(JButtonFixture.class, robot, target);
   }
 
@@ -49,7 +49,7 @@ public class JButtonFixture extends AbstractButtonFixture<JButtonFixture, JButto
    * @throws ComponentLookupException if a matching {@code JButton} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JButton} is found.
    */
-  public JButtonFixture(@Nonnull Robot robot, @Nullable String buttonName) {
+  public JButtonFixture(@NotNull Robot robot, @Nullable String buttonName) {
     super(JButtonFixture.class, robot, buttonName, JButton.class);
   }
 }

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFrame;
 
 import org.fest.swing.core.Robot;
@@ -31,7 +31,7 @@ public class FakeContainerFixture extends AbstractContainerFixture<FakeContainer
   }
 
   @Override
-  protected @Nonnull FrameDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull FrameDriver createDriver(@NotNull Robot robot) {
     return new FrameDriver(robot);
   }
 }

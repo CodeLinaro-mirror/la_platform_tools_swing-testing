@@ -14,7 +14,7 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Supports functional testing of frame-like components (not necessarily subclasses of {@code java.awt.Frame}).
@@ -31,26 +31,26 @@ public interface FrameLikeFixture<S> extends WindowLikeContainerFixture<S> {
    *
    * @return this fixture.
    */
-  @Nonnull S iconify();
+  @NotNull S iconify();
 
   /**
    * Simulates a user deiconifying this fixture's frame-like component.
    *
    * @return this fixture.
    */
-  @Nonnull S deiconify();
+  @NotNull S deiconify();
 
   /**
    * Simulates a user maximizing this fixture's frame-like component.
    *
    * @return this fixture.
    */
-  @Nonnull S maximize();
+  @NotNull S maximize();
 
   /**
    * Simulates a user normalizing this fixture's frame-like component.
    *
    * @return this fixture.
    */
-  @Nonnull S normalize();
+  @NotNull S normalize();
 }

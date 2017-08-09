@@ -18,7 +18,7 @@ import static org.fest.assertions.Assertions.assertThat;
 import static org.fest.swing.test.builder.JButtons.button;
 import static org.fest.swing.test.builder.JLabels.label;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JButton;
 
 import org.fest.swing.test.core.EDTSafeTestCase;
@@ -35,7 +35,7 @@ public class GenericTypeMatcher_matches_Test extends EDTSafeTestCase {
   public void should_return_true_if_type_and_search_criteria_match() {
     GenericTypeMatcher<JButton> matcher = new GenericTypeMatcher<JButton>(JButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JButton component) {
+      protected boolean isMatching(@NotNull JButton component) {
         return true;
       }
     };
@@ -45,7 +45,7 @@ public class GenericTypeMatcher_matches_Test extends EDTSafeTestCase {
   public void should_return_false_if_type_matches_but_not_search_criteria() {
     GenericTypeMatcher<JButton> matcher = new GenericTypeMatcher<JButton>(JButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JButton component) {
+      protected boolean isMatching(@NotNull JButton component) {
         return false;
       }
     };
@@ -55,7 +55,7 @@ public class GenericTypeMatcher_matches_Test extends EDTSafeTestCase {
   public void should_return_false_if_search_criteria_matches_but_not_type() {
     GenericTypeMatcher<JButton> matcher = new GenericTypeMatcher<JButton>(JButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JButton component) {
+      protected boolean isMatching(@NotNull JButton component) {
         return true;
       }
     };
@@ -65,7 +65,7 @@ public class GenericTypeMatcher_matches_Test extends EDTSafeTestCase {
   public void should_return_false_if_search_criteria_and_type_do_not_match() {
     GenericTypeMatcher<JButton> matcher = new GenericTypeMatcher<JButton>(JButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JButton component) {
+      protected boolean isMatching(@NotNull JButton component) {
         return false;
       }
     };
@@ -75,7 +75,7 @@ public class GenericTypeMatcher_matches_Test extends EDTSafeTestCase {
   public void should_return_false_if_Component_is_null() {
     GenericTypeMatcher<JButton> matcher = new GenericTypeMatcher<JButton>(JButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JButton component) {
+      protected boolean isMatching(@NotNull JButton component) {
         return true;
       }
     };
@@ -85,7 +85,7 @@ public class GenericTypeMatcher_matches_Test extends EDTSafeTestCase {
   public void should_return_false_if_Component_is_not_showing() {
     GenericTypeMatcher<JButton> matcher = new GenericTypeMatcher<JButton>(JButton.class, true) {
       @Override
-      protected boolean isMatching(@Nonnull JButton component) {
+      protected boolean isMatching(@NotNull JButton component) {
         return true;
       }
     };

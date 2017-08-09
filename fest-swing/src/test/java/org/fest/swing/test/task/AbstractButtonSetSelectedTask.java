@@ -16,7 +16,7 @@ package org.fest.swing.test.task;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.AbstractButton;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -29,7 +29,7 @@ import org.fest.swing.edt.GuiTask;
  */
 public final class AbstractButtonSetSelectedTask {
   @RunsInEDT
-  public static void setSelected(final @Nonnull AbstractButton button, final boolean selected) {
+  public static void setSelected(final @NotNull AbstractButton button, final boolean selected) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

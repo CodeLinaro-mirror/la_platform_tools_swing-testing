@@ -19,7 +19,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.exception.ActionFailedException.actionFailure;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -37,8 +37,8 @@ import org.fest.swing.util.TextMatcher;
  */
 final class JTableMatchingCellQuery {
   @RunsInEDT
-  static @Nonnull TableCell cellWithValue(final @Nonnull JTable table, final @Nonnull TextMatcher matcher,
-      final @Nonnull JTableCellReader cellReader) {
+  static @NotNull TableCell cellWithValue(final @NotNull JTable table, final @NotNull TextMatcher matcher,
+      final @NotNull JTableCellReader cellReader) {
     TableCell result = execute(new GuiQuery<TableCell>() {
       @Override
       protected TableCell executeInEDT() {
@@ -49,8 +49,8 @@ final class JTableMatchingCellQuery {
   }
 
   @RunsInCurrentThread
-  private static @Nonnull TableCell findMatchingCell(@Nonnull JTable table, @Nonnull TextMatcher matcher,
-      @Nonnull JTableCellReader cellReader) {
+  private static @NotNull TableCell findMatchingCell(@NotNull JTable table, @NotNull TextMatcher matcher,
+      @NotNull JTableCellReader cellReader) {
     int rCount = table.getRowCount();
     int cCount = table.getColumnCount();
     for (int r = 0; r < rCount; r++) {
@@ -65,8 +65,8 @@ final class JTableMatchingCellQuery {
   }
 
   @RunsInCurrentThread
-  private static boolean cellHasValue(@Nonnull JTable table, int row, int column, @Nonnull TextMatcher matcher,
-      @Nonnull JTableCellReader cellReader) {
+  private static boolean cellHasValue(@NotNull JTable table, int row, int column, @NotNull TextMatcher matcher,
+      @NotNull JTableCellReader cellReader) {
     return matcher.isMatching(cellReader.valueAt(table, row, column));
   }
 

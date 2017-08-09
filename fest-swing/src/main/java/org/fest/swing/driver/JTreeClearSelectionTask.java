@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTree;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -29,7 +29,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTreeClearSelectionTask {
   @RunsInEDT
-  static void clearSelectionOf(final @Nonnull JTree tree) {
+  static void clearSelectionOf(final @NotNull JTree tree) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

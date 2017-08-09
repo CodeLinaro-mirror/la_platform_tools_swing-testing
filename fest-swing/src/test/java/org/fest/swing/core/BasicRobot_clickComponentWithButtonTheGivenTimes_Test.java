@@ -23,7 +23,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTextField;
 
 import org.fest.swing.test.recorder.ClickRecorder;
@@ -44,11 +44,11 @@ public class BasicRobot_clickComponentWithButtonTheGivenTimes_Test extends Basic
   private final int times;
 
   @Parameters
-  public static @Nonnull Collection<Object[]> buttons() {
+  public static @NotNull Collection<Object[]> buttons() {
     return newArrayList(clickingData());
   }
 
-  public BasicRobot_clickComponentWithButtonTheGivenTimes_Test(@Nonnull MouseButton button, int times) {
+  public BasicRobot_clickComponentWithButtonTheGivenTimes_Test(@NotNull MouseButton button, int times) {
     this.button = checkNotNull(button);
     this.times = times;
   }

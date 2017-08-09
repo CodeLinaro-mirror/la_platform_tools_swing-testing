@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTableCellValueQuery {
   @RunsInEDT
-  static @Nullable Object cellValueOf(final @Nonnull JTable table, final int row, final int column) {
+  static @Nullable Object cellValueOf(final @NotNull JTable table, final int row, final int column) {
     return execute(new GuiQuery<Object>() {
       @Override
       protected @Nullable Object executeInEDT() {

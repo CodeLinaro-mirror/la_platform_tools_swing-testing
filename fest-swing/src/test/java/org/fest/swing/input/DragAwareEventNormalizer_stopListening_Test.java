@@ -20,7 +20,7 @@ import static org.mockito.Mockito.verify;
 
 import java.awt.Toolkit;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.test.awt.ToolkitStub;
 import org.junit.Before;
@@ -50,7 +50,7 @@ public class DragAwareEventNormalizer_stopListening_Test extends DragAwareEventN
     final DragAwareEventQueue dragAwareEventQueue = mock(DragAwareEventQueue.class);
     eventNormalizer = new DragAwareEventNormalizer() {
       @Override
-      DragAwareEventQueue createEventQueue(@Nonnull Toolkit t, long m) {
+      DragAwareEventQueue createEventQueue(@NotNull Toolkit t, long m) {
         return dragAwareEventQueue;
       }
     };
@@ -64,7 +64,7 @@ public class DragAwareEventNormalizer_stopListening_Test extends DragAwareEventN
   public void should_gracefully_stop_listening_if_DragAwareQueue_is_null() {
     eventNormalizer = new DragAwareEventNormalizer() {
       @Override
-      DragAwareEventQueue createEventQueue(@Nonnull Toolkit t, long m) {
+      DragAwareEventQueue createEventQueue(@NotNull Toolkit t, long m) {
         throw new RuntimeException("Thrown on purpose");
       }
     };

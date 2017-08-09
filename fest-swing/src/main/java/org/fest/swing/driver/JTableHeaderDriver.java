@@ -23,8 +23,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Point;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JPopupMenu;
 import javax.swing.table.JTableHeader;
 
@@ -62,7 +62,7 @@ public class JTableHeaderDriver extends JComponentDriver {
    *
    * @param robot the robot to use to simulate user input.
    */
-  public JTableHeaderDriver(@Nonnull Robot robot) {
+  public JTableHeaderDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -76,7 +76,7 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if the index is out of bounds.
    */
   @RunsInEDT
-  public void clickColumn(@Nonnull JTableHeader tableHeader, int columnIndex) {
+  public void clickColumn(@NotNull JTableHeader tableHeader, int columnIndex) {
     clickColumn(tableHeader, columnIndex, LEFT_BUTTON, 1);
   }
 
@@ -92,7 +92,7 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if the index is out of bounds.
    */
   @RunsInEDT
-  public void clickColumn(@Nonnull JTableHeader tableHeader, int columnIndex, @Nonnull MouseButton button, int times) {
+  public void clickColumn(@NotNull JTableHeader tableHeader, int columnIndex, @NotNull MouseButton button, int times) {
     Point p = pointAtIndex(tableHeader, columnIndex, location);
     robot.click(tableHeader, p, button, times);
     pause(400); // needs time for sort task to be put on the EDT (JDK 1.6)
@@ -108,7 +108,7 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @throws LocationUnavailableException if a column with a matching name cannot be found.
    */
   @RunsInEDT
-  public void clickColumn(@Nonnull JTableHeader tableHeader, @Nullable String columnName) {
+  public void clickColumn(@NotNull JTableHeader tableHeader, @Nullable String columnName) {
     clickColumn(tableHeader, columnName, LEFT_BUTTON, 1);
   }
 
@@ -124,7 +124,7 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void clickColumn(@Nonnull JTableHeader tableHeader, @Nonnull Pattern columnNamePattern) {
+  public void clickColumn(@NotNull JTableHeader tableHeader, @NotNull Pattern columnNamePattern) {
     clickColumn(tableHeader, columnNamePattern, LEFT_BUTTON, 1);
   }
 
@@ -140,7 +140,7 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @throws LocationUnavailableException if a column with a matching name cannot be found.
    */
   @RunsInEDT
-  public void clickColumn(@Nonnull JTableHeader tableHeader, @Nullable String columnName, @Nonnull MouseButton button,
+  public void clickColumn(@NotNull JTableHeader tableHeader, @Nullable String columnName, @NotNull MouseButton button,
       int times) {
     clickColumn(tableHeader, new StringTextMatcher(columnName), button, times);
   }
@@ -160,13 +160,13 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void clickColumn(@Nonnull JTableHeader tableHeader, @Nonnull Pattern columnNamePattern,
-      @Nonnull MouseButton button, int times) {
+  public void clickColumn(@NotNull JTableHeader tableHeader, @NotNull Pattern columnNamePattern,
+      @NotNull MouseButton button, int times) {
     clickColumn(tableHeader, new PatternTextMatcher(columnNamePattern), button, times);
   }
 
   @RunsInEDT
-  private void clickColumn(@Nonnull JTableHeader tableHeader, @Nonnull TextMatcher matcher, @Nonnull MouseButton button,
+  private void clickColumn(@NotNull JTableHeader tableHeader, @NotNull TextMatcher matcher, @NotNull MouseButton button,
       int times) {
     Point p = pointAtName(tableHeader, matcher, location());
     robot.click(tableHeader, p, button, times);
@@ -184,12 +184,12 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @RunsInEDT
-  public @Nonnull JPopupMenu showPopupMenu(@Nonnull JTableHeader tableHeader, int columnIndex) {
+  public @NotNull JPopupMenu showPopupMenu(@NotNull JTableHeader tableHeader, int columnIndex) {
     return robot.showPopupMenu(tableHeader, pointAtIndex(tableHeader, columnIndex, location));
   }
 
   @RunsInEDT
-  private static @Nonnull Point pointAtIndex(final @Nonnull JTableHeader tableHeader, final int columnIndex,
+  private static @NotNull Point pointAtIndex(final @NotNull JTableHeader tableHeader, final int columnIndex,
       final JTableHeaderLocation location) {
     Point result = execute(new GuiQuery<Point>() {
       @Override
@@ -214,7 +214,7 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @RunsInEDT
-  public @Nonnull JPopupMenu showPopupMenu(@Nonnull JTableHeader tableHeader, @Nullable String columnName) {
+  public @NotNull JPopupMenu showPopupMenu(@NotNull JTableHeader tableHeader, @Nullable String columnName) {
     return robot.showPopupMenu(tableHeader, pointAtName(tableHeader, new StringTextMatcher(columnName), location()));
   }
 
@@ -231,13 +231,13 @@ public class JTableHeaderDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public @Nonnull JPopupMenu showPopupMenu(@Nonnull JTableHeader tableHeader, @Nonnull Pattern pattern) {
+  public @NotNull JPopupMenu showPopupMenu(@NotNull JTableHeader tableHeader, @NotNull Pattern pattern) {
     return robot.showPopupMenu(tableHeader, pointAtName(tableHeader, new PatternTextMatcher(pattern), location()));
   }
 
   @RunsInEDT
-  private static @Nonnull Point pointAtName(final @Nonnull JTableHeader tableHeader, final @Nonnull TextMatcher matcher,
-      final @Nonnull JTableHeaderLocation location) {
+  private static @NotNull Point pointAtName(final @NotNull JTableHeader tableHeader, final @NotNull TextMatcher matcher,
+      final @NotNull JTableHeaderLocation location) {
     Point result = execute(new GuiQuery<Point>() {
       @Override
       protected Point executeInEDT() {
@@ -250,7 +250,7 @@ public class JTableHeaderDriver extends JComponentDriver {
     return checkNotNull(result);
   }
 
-  private @Nonnull JTableHeaderLocation location() {
+  private @NotNull JTableHeaderLocation location() {
     return location;
   }
 }

@@ -23,8 +23,8 @@ import static org.fest.util.Preconditions.checkNotNullOrEmpty;
 import java.applet.Applet;
 import java.util.Map;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.applet.AppletViewer;
@@ -101,7 +101,7 @@ public class AppletLauncher {
    * @throws UnexpectedException if a new instance of the given type cannot be instantiated.
    */
   @RunsInEDT
-  public static @Nonnull AppletLauncher applet(@Nonnull String appletType) {
+  public static @NotNull AppletLauncher applet(@NotNull String appletType) {
     checkNotNullOrEmpty(appletType);
     Class<?> type = load(appletType);
     if (!(Applet.class.isAssignableFrom(type))) {
@@ -112,7 +112,7 @@ public class AppletLauncher {
   }
 
   @RunsInEDT
-  private static @Nonnull Class<?> load(@Nonnull String typeName) {
+  private static @NotNull Class<?> load(@NotNull String typeName) {
     try {
       return Class.forName(typeName);
     } catch (ClassNotFoundException e) {
@@ -137,11 +137,11 @@ public class AppletLauncher {
    * @throws UnexpectedException if a new instance of the given type cannot be instantiated.
    */
   @RunsInEDT
-  public static @Nonnull AppletLauncher applet(@Nonnull Class<? extends Applet> appletType) {
+  public static @NotNull AppletLauncher applet(@NotNull Class<? extends Applet> appletType) {
     return instantiate(checkNotNull(appletType));
   }
 
-  private static @Nonnull AppletLauncher instantiate(final @Nonnull Class<?> appletType) {
+  private static @NotNull AppletLauncher instantiate(final @NotNull Class<?> appletType) {
     try {
       Object applet = execute(new GuiQuery<Object>() {
         @Override
@@ -165,11 +165,11 @@ public class AppletLauncher {
    * 
    * @since 2.0
    */
-  public static @Nonnull AppletLauncher launcherFor(@Nonnull Applet applet) {
+  public static @NotNull AppletLauncher launcherFor(@NotNull Applet applet) {
     return new AppletLauncher(applet);
   }
 
-  private AppletLauncher(@Nonnull Applet applet) {
+  private AppletLauncher(@NotNull Applet applet) {
     this.applet = checkNotNull(applet);
   }
 
@@ -181,7 +181,7 @@ public class AppletLauncher {
    * @return this launcher.
    * @throws NullPointerException if {@code newParameters} is {@code null}.
    */
-  public @Nonnull AppletLauncher withParameters(@Nonnull Map<String, String> newParameters) {
+  public @NotNull AppletLauncher withParameters(@NotNull Map<String, String> newParameters) {
     parameters.clear();
     parameters.putAll(checkNotNull(newParameters));
     return this;
@@ -195,7 +195,7 @@ public class AppletLauncher {
    * @throws NullPointerException if {@code newParameters} is {@code null}.
    * @throws NullPointerException if any parameter is {@code null}.
    */
-  public @Nonnull AppletLauncher withParameters(@Nonnull AppletParameter... newParameters) {
+  public @NotNull AppletLauncher withParameters(@NotNull AppletParameter... newParameters) {
     checkNotNull(newParameters);
     parameters.clear();
     for (AppletParameter parameter : newParameters) {
@@ -204,7 +204,7 @@ public class AppletLauncher {
     return this;
   }
 
-  private void add(@Nonnull AppletParameter parameter) {
+  private void add(@NotNull AppletParameter parameter) {
     parameters.put(parameter.name, parameter.value);
   }
 
@@ -215,7 +215,7 @@ public class AppletLauncher {
    * 
    * @return the created {@code AppletViewer}.
    */
-  public @Nonnull AppletViewer start() {
+  public @NotNull AppletViewer start() {
     return showAppletViewerWith(applet, parameters);
   }
 }

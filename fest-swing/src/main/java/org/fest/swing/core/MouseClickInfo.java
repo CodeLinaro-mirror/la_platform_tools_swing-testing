@@ -20,7 +20,7 @@ import static org.fest.swing.core.MouseButton.RIGHT_BUTTON;
 import static org.fest.util.Preconditions.checkNotNull;
 import static org.fest.util.Strings.concat;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * <p>
@@ -58,7 +58,7 @@ public final class MouseClickInfo {
    * 
    * @return the created click info.
    */
-  public static @Nonnull MouseClickInfo leftButton() {
+  public static @NotNull MouseClickInfo leftButton() {
     return button(LEFT_BUTTON);
   }
 
@@ -67,7 +67,7 @@ public final class MouseClickInfo {
    * 
    * @return the created click info.
    */
-  public static @Nonnull MouseClickInfo middleButton() {
+  public static @NotNull MouseClickInfo middleButton() {
     return button(MIDDLE_BUTTON);
   }
 
@@ -76,7 +76,7 @@ public final class MouseClickInfo {
    * 
    * @return the created click info.
    */
-  public static @Nonnull MouseClickInfo rightButton() {
+  public static @NotNull MouseClickInfo rightButton() {
     return button(RIGHT_BUTTON);
   }
 
@@ -87,11 +87,11 @@ public final class MouseClickInfo {
    * @return the created click info.
    * @throws NullPointerException if {@code button} is {@code null}.
    */
-  public static @Nonnull MouseClickInfo button(@Nonnull MouseButton button) {
+  public static @NotNull MouseClickInfo button(@NotNull MouseButton button) {
     return new MouseClickInfo(button, 1);
   }
 
-  private MouseClickInfo(@Nonnull MouseButton button, int times) {
+  private MouseClickInfo(@NotNull MouseButton button, int times) {
     this.button = checkNotNull(button);
     this.times = times;
   }
@@ -99,7 +99,7 @@ public final class MouseClickInfo {
   /**
    * @return the button to click.
    */
-  public @Nonnull MouseButton button() {
+  public @NotNull MouseButton button() {
     return button;
   }
 
@@ -122,7 +122,7 @@ public final class MouseClickInfo {
   }
 
   @Override
-  public @Nonnull String toString() {
+  public @NotNull String toString() {
     return concat(String.format("%s[button=%s, times=%d]", getClass().getName(), button.toString(), times));
   }
 }

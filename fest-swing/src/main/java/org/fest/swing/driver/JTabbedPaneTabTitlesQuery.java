@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTabbedPane;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,10 +31,10 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTabbedPaneTabTitlesQuery {
   @RunsInEDT
-  static @Nonnull String[] tabTitlesOf(final @Nonnull JTabbedPane tabbedPane) {
+  static @NotNull String[] tabTitlesOf(final @NotNull JTabbedPane tabbedPane) {
     String[] result = execute(new GuiQuery<String[]>() {
       @Override
-      protected @Nonnull String[] executeInEDT() {
+      protected @NotNull String[] executeInEDT() {
         int count = tabbedPane.getTabCount();
         String[] titles = new String[count];
         for (int i = 0; i < count; i++) {

@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.exception.ActionFailedException;
 import org.fest.swing.exception.ComponentLookupException;
@@ -38,7 +38,7 @@ public interface ItemFixture<S> extends MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the component containing this fixture's item is disabled.
    * @throws IllegalStateException if the component containing this fixture's item is not showing on the screen.
    */
-  @Nonnull S select();
+  @NotNull S select();
 
   /**
    * @return the {@code String} representation of this fixture's item, or {@code null} if one can not be obtained.
@@ -52,7 +52,7 @@ public interface ItemFixture<S> extends MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the component containing this fixture's item is disabled.
    * @throws IllegalStateException if the component containing this fixture's item is not showing on the screen.
    */
-  @Nonnull S drag();
+  @NotNull S drag();
 
   /**
    * Simulates a user dropping into this fixture's item.
@@ -62,7 +62,7 @@ public interface ItemFixture<S> extends MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the component containing this fixture's item is not showing on the screen.
    * @throws ActionFailedException if there is no drag action in effect.
    */
-  @Nonnull S drop();
+  @NotNull S drop();
 
   /**
    * Shows a pop-up menu using this fixture's item as the invoker of the pop-up menu.
@@ -72,5 +72,5 @@ public interface ItemFixture<S> extends MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the component containing this fixture's item is not showing on the screen.
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
-  @Nonnull JPopupMenuFixture showPopupMenu();
+  @NotNull JPopupMenuFixture showPopupMenu();
 }

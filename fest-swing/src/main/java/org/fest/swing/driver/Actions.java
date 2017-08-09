@@ -24,8 +24,8 @@ import static org.fest.util.Strings.quote;
 
 import java.util.List;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.Action;
 import javax.swing.ActionMap;
 
@@ -35,7 +35,7 @@ import javax.swing.ActionMap;
  * @author Alex Ruiz
  */
 final class Actions {
-  static @Nonnull Object findActionKey(@Nonnull String name, @Nonnull ActionMap actionMap) {
+  static @NotNull Object findActionKey(@NotNull String name, @NotNull ActionMap actionMap) {
     Action action = actionMap.get(name);
     if (action != null) {
       return name;
@@ -56,7 +56,7 @@ final class Actions {
     throw actionFailure(message);
   }
 
-  private static @Nonnull List<String> formatAllActionKeys(@Nonnull Object[] keys) {
+  private static @NotNull List<String> formatAllActionKeys(@NotNull Object[] keys) {
     List<String> formattedKeys = newArrayList();
     for (Object key : keys) {
       String keyAsString = keyAsString(key);

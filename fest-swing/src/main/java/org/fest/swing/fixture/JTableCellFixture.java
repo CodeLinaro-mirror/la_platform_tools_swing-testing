@@ -21,8 +21,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Component;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTable;
 
 import org.fest.swing.cell.JTableCellReader;
@@ -68,13 +68,13 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws NullPointerException if {@code table} is {@code null}.
    * @throws NullPointerException if {@code cell} is {@code null}.
    */
-  protected JTableCellFixture(@Nonnull JTableFixture table, @Nonnull TableCell cell) {
+  protected JTableCellFixture(@NotNull JTableFixture table, @NotNull TableCell cell) {
     this(table, cell, table.target(), table.driver());
   }
 
   @VisibleForTesting
-  JTableCellFixture(@Nonnull JTableFixture table, @Nonnull TableCell cell, @Nonnull JTable target,
-      @Nonnull JTableDriver driver) {
+  JTableCellFixture(@NotNull JTableFixture table, @NotNull TableCell cell, @NotNull JTable target,
+      @NotNull JTableDriver driver) {
     this.table = checkNotNull(table);
     this.cell = checkNotNull(cell);
     this.target = target;
@@ -89,7 +89,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws IllegalStateException if this fixture's {@code JTable} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTableCellFixture select() {
+  public @NotNull JTableCellFixture select() {
     table.selectCell(cell());
     return this;
   }
@@ -102,7 +102,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws IllegalStateException if this fixture's {@code JTable} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTableCellFixture click() {
+  public @NotNull JTableCellFixture click() {
     table.click(cell(), LEFT_BUTTON);
     return this;
   }
@@ -117,7 +117,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws IllegalStateException if this fixture's {@code JTable} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTableCellFixture click(@Nonnull MouseClickInfo mouseClickInfo) {
+  public @NotNull JTableCellFixture click(@NotNull MouseClickInfo mouseClickInfo) {
     table.click(cell(), mouseClickInfo);
     return this;
   }
@@ -130,7 +130,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws IllegalStateException if this fixture's {@code JTable} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTableCellFixture doubleClick() {
+  public @NotNull JTableCellFixture doubleClick() {
     table.click(cell(), LEFT_BUTTON, 2);
     return this;
   }
@@ -143,7 +143,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws IllegalStateException if this fixture's {@code JTable} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTableCellFixture rightClick() {
+  public @NotNull JTableCellFixture rightClick() {
     return click(RIGHT_BUTTON);
   }
 
@@ -157,7 +157,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws IllegalStateException if this fixture's {@code JTable} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTableCellFixture click(@Nonnull MouseButton button) {
+  public @NotNull JTableCellFixture click(@NotNull MouseButton button) {
     table.click(cell(), button);
     return this;
   }
@@ -179,7 +179,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @see JTableCellWriter
    * @see #editor()
    */
-  public @Nonnull JTableCellFixture startEditing() {
+  public @NotNull JTableCellFixture startEditing() {
     driver.startCellEditing(target, cell());
     return this;
   }
@@ -201,7 +201,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @see JTableCellWriter
    * @see #editor()
    */
-  public @Nonnull JTableCellFixture stopEditing() {
+  public @NotNull JTableCellFixture stopEditing() {
     driver.stopCellEditing(target, cell());
     return this;
   }
@@ -237,7 +237,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @see JTableCellWriter
    * @see #editor()
    */
-  public @Nonnull JTableCellFixture cancelEditing() {
+  public @NotNull JTableCellFixture cancelEditing() {
     driver.cancelCellEditing(target, cell());
     return this;
   }
@@ -288,7 +288,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @see JTableFixture#replaceCellWriter(JTableCellWriter)
    * @see JTableCellWriter
    */
-  public @Nonnull JTableCellFixture enterValue(@Nonnull String value) {
+  public @NotNull JTableCellFixture enterValue(@NotNull String value) {
     driver.enterValueInCell(target, cell(), value);
     return this;
   }
@@ -300,7 +300,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @return this fixture.
    * @throws AssertionError if the value of this fixture's table cell does not match the expected one.
    */
-  public @Nonnull JTableCellFixture requireValue(@Nullable String value) {
+  public @NotNull JTableCellFixture requireValue(@Nullable String value) {
     table.requireCellValue(cell(), value);
     return this;
   }
@@ -315,7 +315,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    *           expression pattern.
    * @since 1.2
    */
-  public @Nonnull JTableCellFixture requireValue(@Nonnull Pattern pattern) {
+  public @NotNull JTableCellFixture requireValue(@NotNull Pattern pattern) {
     table.requireCellValue(cell(), pattern);
     return this;
   }
@@ -340,7 +340,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @see JTableFixture#replaceCellReader(JTableCellReader)
    * @see JTableCellReader
    */
-  public @Nonnull ColorFixture background() {
+  public @NotNull ColorFixture background() {
     return table.backgroundAt(cell());
   }
 
@@ -352,7 +352,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @see JTableFixture#replaceCellReader(JTableCellReader)
    * @see JTableCellReader
    */
-  public @Nonnull ColorFixture foreground() {
+  public @NotNull ColorFixture foreground() {
     return table.foregroundAt(cell());
   }
 
@@ -375,7 +375,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @return this fixture.
    */
   @Override
-  public @Nonnull JTableCellFixture drag() {
+  public @NotNull JTableCellFixture drag() {
     table.drag(cell());
     return this;
   }
@@ -386,7 +386,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @return this fixture.
    */
   @Override
-  public @Nonnull JTableCellFixture drop() {
+  public @NotNull JTableCellFixture drop() {
     table.drop(cell());
     return this;
   }
@@ -398,7 +398,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public @Nonnull JPopupMenuFixture showPopupMenu() {
+  public @NotNull JPopupMenuFixture showPopupMenu() {
     return table.showPopupMenuAt(cell());
   }
 
@@ -408,7 +408,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @return this fixture.
    * @throws AssertionError if this fixture's table cell is not editable.
    */
-  public @Nonnull JTableCellFixture requireEditable() {
+  public @NotNull JTableCellFixture requireEditable() {
     table.requireEditable(cell());
     return this;
   }
@@ -419,7 +419,7 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
    * @return this fixture.
    * @throws AssertionError if this fixture's table cell is editable.
    */
-  public @Nonnull JTableCellFixture requireNotEditable() {
+  public @NotNull JTableCellFixture requireNotEditable() {
     table.requireNotEditable(cell());
     return this;
   }
@@ -439,12 +439,12 @@ public class JTableCellFixture implements ItemFixture<JTableCellFixture> {
   }
 
   @VisibleForTesting
-  @Nonnull JTableFixture tableFixture() {
+  @NotNull JTableFixture tableFixture() {
     return table;
   }
 
   @VisibleForTesting
-  @Nonnull TableCell cell() {
+  @NotNull TableCell cell() {
     return cell;
   }
 }

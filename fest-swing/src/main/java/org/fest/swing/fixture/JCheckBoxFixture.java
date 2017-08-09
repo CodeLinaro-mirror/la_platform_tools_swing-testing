@@ -14,7 +14,7 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JCheckBox;
 
 import org.fest.swing.core.Robot;
@@ -34,7 +34,7 @@ public class JCheckBoxFixture extends AbstractTwoStateButtonFixture<JCheckBoxFix
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JCheckBoxFixture(@Nonnull Robot robot, @Nonnull JCheckBox target) {
+  public JCheckBoxFixture(@NotNull Robot robot, @NotNull JCheckBox target) {
     super(JCheckBoxFixture.class, robot, target);
   }
 
@@ -47,7 +47,7 @@ public class JCheckBoxFixture extends AbstractTwoStateButtonFixture<JCheckBoxFix
    * @throws ComponentLookupException if a matching {@code JCheckBox} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JCheckBox} is found.
    */
-  public JCheckBoxFixture(@Nonnull Robot robot, @Nonnull String checkBoxName) {
+  public JCheckBoxFixture(@NotNull Robot robot, @NotNull String checkBoxName) {
     super(JCheckBoxFixture.class, robot, checkBoxName, JCheckBox.class);
   }
 }

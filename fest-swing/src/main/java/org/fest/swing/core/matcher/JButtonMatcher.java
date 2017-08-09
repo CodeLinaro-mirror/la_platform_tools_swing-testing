@@ -16,8 +16,8 @@ package org.fest.swing.core.matcher;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JButton;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -55,7 +55,7 @@ public final class JButtonMatcher extends NamedComponentMatcherTemplate<JButton>
    * @param name the name to match.
    * @return the created matcher.
    */
-  public static @Nonnull JButtonMatcher withName(@Nullable String name) {
+  public static @NotNull JButtonMatcher withName(@Nullable String name) {
     return new JButtonMatcher(name, anyValue());
   }
 
@@ -81,7 +81,7 @@ public final class JButtonMatcher extends NamedComponentMatcherTemplate<JButton>
    * @param text the text to match. It can be a regular expression.
    * @return the created matcher.
    */
-  public static @Nonnull JButtonMatcher withText(@Nullable String text) {
+  public static @NotNull JButtonMatcher withText(@Nullable String text) {
     return new JButtonMatcher(anyValue(), text);
   }
 
@@ -109,7 +109,7 @@ public final class JButtonMatcher extends NamedComponentMatcherTemplate<JButton>
    * @return the created matcher.
    * @since 1.2
    */
-  public static @Nonnull JButtonMatcher withText(@Nonnull Pattern pattern) {
+  public static @NotNull JButtonMatcher withText(@NotNull Pattern pattern) {
     return new JButtonMatcher(anyValue(), pattern);
   }
 
@@ -134,7 +134,7 @@ public final class JButtonMatcher extends NamedComponentMatcherTemplate<JButton>
    * @param newText the new text to match. It can be a regular expression.
    * @return this matcher.
    */
-  public @Nonnull JButtonMatcher andText(@Nullable String newText) {
+  public @NotNull JButtonMatcher andText(@Nullable String newText) {
     text = newText;
     return this;
   }
@@ -147,7 +147,7 @@ public final class JButtonMatcher extends NamedComponentMatcherTemplate<JButton>
    * @return this matcher.
    * @since 1.2
    */
-  public JButtonMatcher andText(@Nonnull Pattern textPattern) {
+  public JButtonMatcher andText(@NotNull Pattern textPattern) {
     text = textPattern;
     return this;
   }
@@ -157,7 +157,7 @@ public final class JButtonMatcher extends NamedComponentMatcherTemplate<JButton>
    * 
    * @return this matcher.
    */
-  public @Nonnull JButtonMatcher andShowing() {
+  public @NotNull JButtonMatcher andShowing() {
     requireShowing(true);
     return this;
   }
@@ -177,7 +177,7 @@ public final class JButtonMatcher extends NamedComponentMatcherTemplate<JButton>
    */
   @RunsInCurrentThread
   @Override
-  protected boolean isMatching(@Nonnull JButton button) {
+  protected boolean isMatching(@NotNull JButton button) {
     return isNameMatching(button.getName()) && arePropertyValuesMatching(text, button.getText());
   }
 

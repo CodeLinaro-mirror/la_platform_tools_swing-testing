@@ -46,8 +46,8 @@ import java.awt.Point;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JList;
 import javax.swing.JPopupMenu;
 
@@ -94,7 +94,7 @@ public class JListDriver extends JComponentDriver {
    *
    * @param robot the robot to use to simulate user input.
    */
-  public JListDriver(@Nonnull Robot robot) {
+  public JListDriver(@NotNull Robot robot) {
     super(robot);
     replaceCellReader(new BasicJListCellReader());
   }
@@ -107,7 +107,7 @@ public class JListDriver extends JComponentDriver {
    * @see #replaceCellReader(JListCellReader)
    */
   @RunsInEDT
-  public @Nonnull String[] contentsOf(@Nonnull JList list) {
+  public @NotNull String[] contentsOf(@NotNull JList list) {
     return contents(list, cellReader());
   }
 
@@ -123,7 +123,7 @@ public class JListDriver extends JComponentDriver {
    * @throws LocationUnavailableException if an element matching the any of the given values cannot be found.
    */
   @RunsInEDT
-  public void selectItems(@Nonnull JList list, @Nonnull String[] values) {
+  public void selectItems(@NotNull JList list, @NotNull String[] values) {
     selectItems(list, new StringTextMatcher(values));
   }
 
@@ -142,12 +142,12 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void selectItems(@Nonnull JList list, @Nonnull Pattern[] patterns) {
+  public void selectItems(@NotNull JList list, @NotNull Pattern[] patterns) {
     selectItems(list, new PatternTextMatcher(patterns));
   }
 
   @RunsInEDT
-  private void selectItems(final @Nonnull  JList list, final @Nonnull TextMatcher matcher) {
+  private void selectItems(final @NotNull  JList list, final @NotNull TextMatcher matcher) {
     final List<Integer> indices = matchingItemIndices(list, matcher, cellReader());
     if (indices.isEmpty()) {
       throw failMatchingNotFound(list, matcher);
@@ -176,7 +176,7 @@ public class JListDriver extends JComponentDriver {
    * @throws LocationUnavailableException if an element matching the given value cannot be found.
    */
   @RunsInEDT
-  public void selectItem(@Nonnull JList list, @Nullable String value) {
+  public void selectItem(@NotNull JList list, @Nullable String value) {
     selectItem(list, new StringTextMatcher(value));
   }
 
@@ -192,12 +192,12 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void selectItem(@Nonnull JList list, @Nonnull Pattern pattern) {
+  public void selectItem(@NotNull JList list, @NotNull Pattern pattern) {
     selectItem(list, new PatternTextMatcher(pattern));
   }
 
   @RunsInEDT
-  private void selectItem(@Nonnull JList list, @Nonnull TextMatcher matcher) {
+  private void selectItem(@NotNull JList list, @NotNull TextMatcher matcher) {
     Pair<Integer, Point> scrollInfo = scrollToItemIfNotSelectedYet(list, matcher, cellReader());
     robot.waitForIdle();
     checkItemFound(list, scrollInfo, matcher);
@@ -218,7 +218,7 @@ public class JListDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JList} is not showing on the screen.
    * @throws LocationUnavailableException if an element matching the given value cannot be found.
    */
-  public void clickItem(@Nonnull JList list, @Nullable String value, @Nonnull MouseButton button, int times) {
+  public void clickItem(@NotNull JList list, @Nullable String value, @NotNull MouseButton button, int times) {
     clickItem(list, new StringTextMatcher(value), button, times);
   }
 
@@ -236,11 +236,11 @@ public class JListDriver extends JComponentDriver {
    * @throws LocationUnavailableException if an element matching the given regular expression pattern cannot be found.
    * @since 1.2
    */
-  public void clickItem(@Nonnull JList list, @Nonnull Pattern pattern, @Nonnull MouseButton button, int times) {
+  public void clickItem(@NotNull JList list, @NotNull Pattern pattern, @NotNull MouseButton button, int times) {
     clickItem(list, new PatternTextMatcher(pattern), button, times);
   }
 
-  private void clickItem(@Nonnull JList list, @Nonnull TextMatcher matcher, @Nonnull MouseButton button, int times) {
+  private void clickItem(@NotNull JList list, @NotNull TextMatcher matcher, @NotNull MouseButton button, int times) {
     Pair<Integer, Point> scrollInfo = scrollToItem(list, matcher, cellReader());
     robot.waitForIdle();
     checkItemFound(list, scrollInfo, matcher);
@@ -259,7 +259,7 @@ public class JListDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices is negative or greater than the index of the last item in
    *           the {@code JList}.
    */
-  public void selectItems(final @Nonnull  JList list, final @Nonnull int[] indices) {
+  public void selectItems(final @NotNull  JList list, final @NotNull int[] indices) {
     checkNotNullOrEmpty(indices);
     clearSelection(list);
     new MultipleSelectionTemplate(robot) {
@@ -282,13 +282,13 @@ public class JListDriver extends JComponentDriver {
    * @param list the target {@code JList}.
    * @since 1.2
    */
-  public void clearSelection(@Nonnull JList list) {
+  public void clearSelection(@NotNull JList list) {
     clearSelectionOf(list);
     robot.waitForIdle();
   }
 
   @RunsInEDT
-  private static void clearSelectionOf(final @Nonnull JList list) {
+  private static void clearSelectionOf(final @NotNull JList list) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -309,7 +309,7 @@ public class JListDriver extends JComponentDriver {
    *           {@code JList}.
    */
   @RunsInEDT
-  public void selectItems(@Nonnull JList list, @Nonnull From from, @Nonnull To to) {
+  public void selectItems(@NotNull JList list, @NotNull From from, @NotNull To to) {
     selectItems(list, from.value, to.value);
   }
 
@@ -325,7 +325,7 @@ public class JListDriver extends JComponentDriver {
    *           {@code JList}.
    */
   @RunsInEDT
-  public void selectItems(@Nonnull JList list, int start, int end) {
+  public void selectItems(@NotNull JList list, int start, int end) {
     validateIndicesAndClearSelection(list, start, end);
     selectItem(list, start);
     robot.pressKey(VK_SHIFT);
@@ -337,7 +337,7 @@ public class JListDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static void validateIndicesAndClearSelection(final @Nonnull JList list, final @Nonnull int... indices) {
+  private static void validateIndicesAndClearSelection(final @NotNull JList list, final @NotNull int... indices) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -358,7 +358,7 @@ public class JListDriver extends JComponentDriver {
    *           {@code JList}.
    */
   @RunsInEDT
-  public void selectItem(@Nonnull JList list, int index) {
+  public void selectItem(@NotNull JList list, int index) {
     Point cellCenter = scrollToItemIfNotSelectedYet(list, index);
     robot.waitForIdle();
     if (cellCenter == null) {
@@ -380,7 +380,7 @@ public class JListDriver extends JComponentDriver {
    *           {@code JList}.
    */
   @RunsInEDT
-  public void clickItem(@Nonnull JList list, int index, @Nonnull MouseButton button, int times) {
+  public void clickItem(@NotNull JList list, int index, @NotNull MouseButton button, int times) {
     Point cellCenter = scrollToItem(list, index);
     robot.waitForIdle();
     robot.click(list, cellCenter, button, times);
@@ -395,7 +395,7 @@ public class JListDriver extends JComponentDriver {
    * @see #replaceCellReader(JListCellReader)
    */
   @RunsInEDT
-  public void requireSelection(final @Nonnull JList list, @Nullable String value) {
+  public void requireSelection(final @NotNull JList list, @Nullable String value) {
     String selection = requiredSelection(list);
     verifyThat(selection).as(selectedIndexProperty(list)).isEqualOrMatches(value);
   }
@@ -411,12 +411,12 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireSelection(@Nonnull JList list, @Nonnull Pattern pattern) {
+  public void requireSelection(@NotNull JList list, @NotNull Pattern pattern) {
     String selection = requiredSelection(list);
     verifyThat(selection).as(selectedIndexProperty(list)).matches(pattern);
   }
 
-  private @Nullable String requiredSelection(final @Nonnull JList list) {
+  private @Nullable String requiredSelection(final @NotNull JList list) {
     Object selection = singleSelectionValue(list, cellReader());
     if (NO_SELECTION_VALUE == selection) {
       failNoSelection(list);
@@ -433,7 +433,7 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireSelection(final @Nonnull JList list, int index) {
+  public void requireSelection(final @NotNull JList list, int index) {
     int selectedIndex = selectedIndexOf(list);
     if (selectedIndex == -1) {
       failNoSelection(list);
@@ -450,7 +450,7 @@ public class JListDriver extends JComponentDriver {
    * @see #replaceCellReader(JListCellReader)
    */
   @RunsInEDT
-  public @Nonnull String[] selectionOf(@Nonnull JList list) {
+  public @NotNull String[] selectionOf(@NotNull JList list) {
     List<String> selection = selectionValues(list, cellReader());
     return selection.toArray(new String[selection.size()]);
   }
@@ -465,7 +465,7 @@ public class JListDriver extends JComponentDriver {
    * @throws AssertionError if the selected items do not match the given values.
    */
   @RunsInEDT
-  public void requireSelectedItems(@Nonnull JList list, @Nonnull String... items) {
+  public void requireSelectedItems(@NotNull JList list, @NotNull String... items) {
     requireSelectedItems(list, new StringTextMatcher(items));
   }
 
@@ -482,12 +482,12 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireSelectedItems(@Nonnull JList list, @Nonnull Pattern... patterns) {
+  public void requireSelectedItems(@NotNull JList list, @NotNull Pattern... patterns) {
     requireSelectedItems(list, new PatternTextMatcher(patterns));
   }
 
   @RunsInEDT
-  private void requireSelectedItems(@Nonnull JList list, @Nonnull TextMatcher matcher) {
+  private void requireSelectedItems(@NotNull JList list, @NotNull TextMatcher matcher) {
     List<String> matchingValues = matchingItemValues(list, matcher, cellReader());
     assertThat(selectionValues(list, cellReader())).as(propertyName(list, SELECTED_INDICES_PROPERTY))
     .isEqualTo(matchingValues);
@@ -503,7 +503,7 @@ public class JListDriver extends JComponentDriver {
    * @throws AssertionError if the selection in the {@code JList} does not match the given one.
    */
   @RunsInEDT
-  public void requireSelectedItems(@Nonnull JList list, @Nonnull int... indices) {
+  public void requireSelectedItems(@NotNull JList list, @NotNull int... indices) {
     checkNotNullOrEmpty(indices);
     sort(indices);
     assertThat(selectedIndices(list)).as(propertyName(list, SELECTED_INDICES_PROPERTY)).isEqualTo(indices);
@@ -516,17 +516,17 @@ public class JListDriver extends JComponentDriver {
    * @throws AssertionError if the {@code JList} has a selection.
    */
   @RunsInEDT
-  public void requireNoSelection(@Nonnull JList list) {
+  public void requireNoSelection(@NotNull JList list) {
     assertThat(selectedIndexOf(list)).as(selectedIndexProperty(list)).isEqualTo(-1);
   }
 
   @RunsInEDT
-  private void failNoSelection(@Nonnull JList list) {
+  private void failNoSelection(@NotNull JList list) {
     fail(String.format("[%s] No selection", selectedIndexProperty(list).value()));
   }
 
   @RunsInEDT
-  private Description selectedIndexProperty(@Nonnull JList list) {
+  private Description selectedIndexProperty(@NotNull JList list) {
     return propertyName(list, SELECTED_INDEX_PROPERTY);
   }
 
@@ -541,7 +541,7 @@ public class JListDriver extends JComponentDriver {
    * @see #replaceCellReader(JListCellReader)
    */
   @RunsInEDT
-  public void drag(@Nonnull JList list, @Nullable String value) {
+  public void drag(@NotNull JList list, @Nullable String value) {
     drag(list, new StringTextMatcher(value));
   }
 
@@ -558,11 +558,11 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void drag(@Nonnull JList list, @Nonnull Pattern pattern) {
+  public void drag(@NotNull JList list, @NotNull Pattern pattern) {
     drag(list, new PatternTextMatcher(pattern));
   }
 
-  private void drag(@Nonnull JList list, @Nonnull TextMatcher matcher) {
+  private void drag(@NotNull JList list, @NotNull TextMatcher matcher) {
     Pair<Integer, Point> scrollInfo = scrollToItem(list, matcher, cellReader());
     robot.waitForIdle();
     checkItemFound(list, scrollInfo, matcher);
@@ -580,7 +580,7 @@ public class JListDriver extends JComponentDriver {
    * @throws ActionFailedException if there is no drag action in effect.
    */
   @RunsInEDT
-  public void drop(@Nonnull JList list, @Nullable String value) {
+  public void drop(@NotNull JList list, @Nullable String value) {
     drop(list, new StringTextMatcher(value));
   }
 
@@ -596,19 +596,19 @@ public class JListDriver extends JComponentDriver {
    * @throws ActionFailedException if there is no drag action in effect.
    * @since 1.2
    */
-  public void drop(@Nonnull JList list, @Nonnull Pattern pattern) {
+  public void drop(@NotNull JList list, @NotNull Pattern pattern) {
     drop(list, new PatternTextMatcher(pattern));
   }
 
-  private void drop(@Nonnull JList list, @Nonnull TextMatcher matcher) {
+  private void drop(@NotNull JList list, @NotNull TextMatcher matcher) {
     Pair<Integer, Point> scrollInfo = scrollToItem(list, matcher, cellReader());
     robot.waitForIdle();
     checkItemFound(list, scrollInfo, matcher);
     super.drop(list, cellCenterIn(scrollInfo));
   }
 
-  private void checkItemFound(@Nonnull JList list, @Nonnull Pair<Integer, Point> scrollInfo,
-      @Nonnull TextMatcher matcher) {
+  private void checkItemFound(@NotNull JList list, @NotNull Pair<Integer, Point> scrollInfo,
+      @NotNull TextMatcher matcher) {
     if (ITEM_NOT_FOUND == scrollInfo) {
       throw failMatchingNotFound(list, matcher);
     }
@@ -625,7 +625,7 @@ public class JListDriver extends JComponentDriver {
    *           {@code JList}.
    */
   @RunsInEDT
-  public void drag(@Nonnull JList list, int index) {
+  public void drag(@NotNull JList list, int index) {
     Point cellCenter = scrollToItem(list, index);
     robot.waitForIdle();
     super.drag(list, cellCenter);
@@ -643,7 +643,7 @@ public class JListDriver extends JComponentDriver {
    * @throws ActionFailedException if there is no drag action in effect.
    */
   @RunsInEDT
-  public void drop(@Nonnull JList list, int index) {
+  public void drop(@NotNull JList list, int index) {
     Point cellCenter = scrollToItem(list, index);
     robot.waitForIdle();
     super.drop(list, cellCenter);
@@ -658,7 +658,7 @@ public class JListDriver extends JComponentDriver {
    * @throws ActionFailedException if there is no drag action in effect.
    */
   @RunsInEDT
-  public void drop(@Nonnull JList list) {
+  public void drop(@NotNull JList list) {
     checkInEdtEnabledAndShowing(list);
     super.drop(list, visibleCenterOf(list));
   }
@@ -675,7 +675,7 @@ public class JListDriver extends JComponentDriver {
    * @throws LocationUnavailableException if an element matching the given value cannot be found.
    */
   @RunsInEDT
-  public JPopupMenu showPopupMenu(@Nonnull JList list, @Nullable String value) {
+  public JPopupMenu showPopupMenu(@NotNull JList list, @Nullable String value) {
     return showPopupMenu(list, new StringTextMatcher(value));
   }
 
@@ -693,19 +693,19 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public JPopupMenu showPopupMenu(@Nonnull JList list, @Nonnull Pattern pattern) {
+  public JPopupMenu showPopupMenu(@NotNull JList list, @NotNull Pattern pattern) {
     return showPopupMenu(list, new PatternTextMatcher(pattern));
   }
 
   @RunsInEDT
-  private @Nonnull JPopupMenu showPopupMenu(@Nonnull JList list, @Nonnull TextMatcher matcher) {
+  private @NotNull JPopupMenu showPopupMenu(@NotNull JList list, @NotNull TextMatcher matcher) {
     Pair<Integer, Point> scrollInfo = scrollToItem(list, matcher, cellReader());
     robot.waitForIdle();
     checkItemFound(list, scrollInfo, matcher);
     return robot.showPopupMenu(list, cellCenterIn(scrollInfo));
   }
 
-  private @Nonnull Point cellCenterIn(@Nonnull Pair<Integer, Point> scrollInfo) {
+  private @NotNull Point cellCenterIn(@NotNull Pair<Integer, Point> scrollInfo) {
     return checkNotNull(scrollInfo.second);
   }
 
@@ -722,7 +722,7 @@ public class JListDriver extends JComponentDriver {
    *           {@code JList}.
    */
   @RunsInEDT
-  public @Nonnull JPopupMenu showPopupMenu(@Nonnull JList list, int index) {
+  public @NotNull JPopupMenu showPopupMenu(@NotNull JList list, int index) {
     Point cellCenter = scrollToItem(list, index);
     robot.waitForIdle();
     return robot.showPopupMenu(list, cellCenter);
@@ -737,7 +737,7 @@ public class JListDriver extends JComponentDriver {
    * @throws LocationUnavailableException if an element matching the given value cannot be found.
    */
   @RunsInEDT
-  public @Nonnull Point pointAt(@Nonnull JList list, @Nullable String value) {
+  public @NotNull Point pointAt(@NotNull JList list, @Nullable String value) {
     return centerOfMatchingItemCell(list, value, cellReader());
   }
 
@@ -750,7 +750,7 @@ public class JListDriver extends JComponentDriver {
    * @throws LocationUnavailableException if an element matching the given value cannot be found.
    */
   @RunsInEDT
-  public int indexOf(@Nonnull JList list, @Nullable String value) {
+  public int indexOf(@NotNull JList list, @Nullable String value) {
     return indexOf(list, new StringTextMatcher(value));
   }
 
@@ -765,12 +765,12 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public int indexOf(@Nonnull JList list, @Nonnull Pattern pattern) {
+  public int indexOf(@NotNull JList list, @NotNull Pattern pattern) {
     return indexOf(list, new PatternTextMatcher(pattern));
   }
 
   @RunsInEDT
-  private int indexOf(@Nonnull JList list, @Nonnull TextMatcher matcher) {
+  private int indexOf(@NotNull JList list, @NotNull TextMatcher matcher) {
     int index = itemIndex(list, matcher, cellReader());
     if (index >= 0) {
       return index;
@@ -779,8 +779,8 @@ public class JListDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static int itemIndex(final @Nonnull JList list, final @Nonnull TextMatcher matcher,
-      final @Nonnull JListCellReader cellReader) {
+  private static int itemIndex(final @NotNull JList list, final @NotNull TextMatcher matcher,
+      final @NotNull JListCellReader cellReader) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected Integer executeInEDT() {
@@ -790,8 +790,8 @@ public class JListDriver extends JComponentDriver {
     return checkNotNull(result);
   }
 
-  private @Nonnull LocationUnavailableException failMatchingNotFound(@Nonnull JList list,
-      @Nonnull TextMatcher matcher) {
+  private @NotNull LocationUnavailableException failMatchingNotFound(@NotNull JList list,
+      @NotNull TextMatcher matcher) {
     String format = "Unable to find item matching the %s %s among the JList contents %s";
     String msg = String.format(format, matcher.description(), matcher.formattedValues(),
         format(contents(list, cellReader())));
@@ -810,7 +810,7 @@ public class JListDriver extends JComponentDriver {
    * @see #replaceCellReader(JListCellReader)
    */
   @RunsInEDT
-  public @Nullable String value(@Nonnull JList list, int index) {
+  public @Nullable String value(@NotNull JList list, int index) {
     return itemValue(list, index, cellReader());
   }
 
@@ -821,7 +821,7 @@ public class JListDriver extends JComponentDriver {
    * @param newCellReader the new {@code JListCellValueReader} to use.
    * @throws NullPointerException if {@code newCellReader} is {@code null}.
    */
-  public void replaceCellReader(@Nonnull JListCellReader newCellReader) {
+  public void replaceCellReader(@NotNull JListCellReader newCellReader) {
     cellReader = checkNotNull(newCellReader);
   }
 
@@ -834,12 +834,12 @@ public class JListDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireItemCount(@Nonnull JList list, int expected) {
+  public void requireItemCount(@NotNull JList list, int expected) {
     int actual = itemCountIn(list);
     assertThat(actual).as(propertyName(list, "itemCount")).isEqualTo(expected);
   }
 
-  private @Nonnull JListCellReader cellReader() {
+  private @NotNull JListCellReader cellReader() {
     return cellReader;
   }
 }

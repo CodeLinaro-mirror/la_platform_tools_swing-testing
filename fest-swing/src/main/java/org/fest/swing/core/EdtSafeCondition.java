@@ -17,8 +17,8 @@ package org.fest.swing.core;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.assertions.Description;
 import org.fest.swing.annotation.RunsInEDT;
@@ -38,7 +38,7 @@ public abstract class EdtSafeCondition extends Condition {
    * 
    * @param description describes this condition.
    */
-  public EdtSafeCondition(@Nonnull String description) {
+  public EdtSafeCondition(@NotNull String description) {
     super(description);
   }
 

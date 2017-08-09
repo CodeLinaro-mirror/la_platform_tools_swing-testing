@@ -16,8 +16,8 @@ package org.fest.swing.timing;
 
 import static org.fest.util.Strings.concat;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.assertions.BasicDescription;
 import org.fest.assertions.Description;
@@ -38,7 +38,7 @@ public abstract class Condition {
    *
    * @param description describes this condition.
    */
-  public Condition(@Nonnull String description) {
+  public Condition(@NotNull String description) {
     this(new BasicDescription(description));
   }
 
@@ -64,7 +64,7 @@ public abstract class Condition {
    * @return the description of this condition.
    */
   @Override
-  public final @Nonnull String toString() {
+  public final @NotNull String toString() {
     String descriptionText = description != null ? description.value() : defaultDescription();
     String addendum = descriptionAddendum();
     return concat(descriptionText, addendum);
@@ -79,7 +79,7 @@ public abstract class Condition {
    *
    * @return by default, an empty {@code String}.
    */
-  protected @Nonnull String descriptionAddendum() {
+  protected @NotNull String descriptionAddendum() {
     return EMPTY_TEXT;
   }
 

@@ -18,7 +18,7 @@ import static org.fest.assertions.Assertions.assertThat;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JCheckBox;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -83,7 +83,7 @@ public class AbstractContainerFixture_checkBox_Test extends RobotBasedTestCase {
     robot.showWindow(window);
     JCheckBoxFixture checkBox = fixture.checkBox(new GenericTypeMatcher<JCheckBox>(JCheckBox.class) {
       @Override
-      protected boolean isMatching(@Nonnull JCheckBox c) {
+      protected boolean isMatching(@NotNull JCheckBox c) {
         return "Check Me".equals(c.getText());
       }
     });

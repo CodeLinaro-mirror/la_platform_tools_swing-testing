@@ -5,7 +5,7 @@ import static org.fest.swing.timing.Pause.pause;
 
 import java.beans.PropertyVetoException;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JInternalFrame;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -20,7 +20,7 @@ import org.fest.swing.timing.Condition;
  */
 @RunsInEDT
 final class JInternalFrameIconifyTask {
-  static void iconify(final @Nonnull JInternalFrame internalFrame) {
+  static void iconify(final @NotNull JInternalFrame internalFrame) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() throws PropertyVetoException {

@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTree;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -29,7 +29,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTreeSelectRowsTask {
   @RunsInEDT
-  static void selectRows(final @Nonnull JTree tree, final int... rows) {
+  static void selectRows(final @NotNull JTree tree, final int... rows) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

@@ -16,7 +16,7 @@ package org.fest.swing.data;
 
 import static org.fest.util.Objects.HASH_CODE_PRIME;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * A cell in a {@code JTable}.
@@ -46,7 +46,7 @@ public class TableCell {
    * @param row the row index of the table cell to create.
    * @return the created builder.
    */
-  public static @Nonnull TableCellBuilder row(int row) {
+  public static @NotNull TableCellBuilder row(int row) {
     return new TableCellBuilder(row);
   }
 
@@ -69,7 +69,7 @@ public class TableCell {
      * @param column the column index of the table cell to create.
      * @return the created table cell.
      */
-    public @Nonnull TableCell column(int column) {
+    public @NotNull TableCell column(int column) {
       return new TableCell(row, column);
     }
   }

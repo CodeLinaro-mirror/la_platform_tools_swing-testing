@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.data.TableCell;
@@ -29,7 +29,7 @@ import org.fest.swing.edt.GuiTask;
  * @author Yvonne Wang
  */
 final class JTableSelectCellsTask {
-  static void selectCells(final @Nonnull JTable table, final @Nonnull TableCell from, final @Nonnull TableCell to) {
+  static void selectCells(final @NotNull JTable table, final @NotNull TableCell from, final @NotNull TableCell to) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

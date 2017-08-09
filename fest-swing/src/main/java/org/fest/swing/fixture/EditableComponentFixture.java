@@ -14,7 +14,7 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Verifies the state of editable {@code Component}s.
@@ -32,7 +32,7 @@ public interface EditableComponentFixture<S> {
    * @throws AssertionError if the {@code Component} is not editable.
    * @return this fixture.
    */
-  @Nonnull S requireEditable();
+  @NotNull S requireEditable();
 
   /**
    * Asserts that the {@code Component} is not editable.
@@ -40,6 +40,6 @@ public interface EditableComponentFixture<S> {
    * @throws AssertionError if the {@code Component} is editable.
    * @return this fixture.
    */
-  @Nonnull S requireNotEditable();
+  @NotNull S requireNotEditable();
 
 }

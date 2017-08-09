@@ -20,7 +20,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JSlider;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -85,7 +85,7 @@ public class AbstractContainerFixture_slider_Test extends RobotBasedTestCase {
     robot.showWindow(window);
     JSliderFixture slider = fixture.slider(new GenericTypeMatcher<JSlider>(JSlider.class) {
       @Override
-      protected boolean isMatching(@Nonnull JSlider s) {
+      protected boolean isMatching(@NotNull JSlider s) {
         return s.getOrientation() == HORIZONTAL && s.getValue() == 8;
       }
     });
@@ -102,7 +102,7 @@ public class AbstractContainerFixture_slider_Test extends RobotBasedTestCase {
   private static class MyWindow extends TestWindow {
     final JSlider slider = new JSlider(HORIZONTAL, 6, 10, 8);
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -112,7 +112,7 @@ public class AbstractContainerFixture_slider_Test extends RobotBasedTestCase {
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       slider.setName("slideMeSlider");
       addComponents(slider);

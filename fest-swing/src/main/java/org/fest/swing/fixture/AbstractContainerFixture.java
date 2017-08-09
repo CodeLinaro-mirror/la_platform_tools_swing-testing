@@ -23,8 +23,8 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dialog;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -89,7 +89,7 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
    * @throws ComponentLookupException if more than one matching component is found.
    * @see org.fest.swing.core.ComponentFinder#findByType(Class)
    */
-  public AbstractContainerFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull Class<? extends C> type) {
+  public AbstractContainerFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull Class<? extends C> type) {
     super(selfType, robot, type);
     menuItemFinder = new JMenuItemFinder(robot, target());
   }
@@ -107,8 +107,8 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
    * @throws ComponentLookupException if more than one matching component is found.
    * @see org.fest.swing.core.ComponentFinder#findByName(String, Class)
    */
-  public AbstractContainerFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nullable String name,
-      @Nonnull Class<? extends C> type) {
+  public AbstractContainerFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @Nullable String name,
+      @NotNull Class<? extends C> type) {
     super(selfType, robot, name, type);
     menuItemFinder = new JMenuItemFinder(robot, target());
   }
@@ -122,7 +122,7 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public AbstractContainerFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull C target) {
+  public AbstractContainerFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull C target) {
     super(selfType, robot, target);
     menuItemFinder = new JMenuItemFinder(robot, target());
   }
@@ -130,77 +130,77 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JButtonFixture button() {
+  public @NotNull JButtonFixture button() {
     return new JButtonFixture(robot(), findByType(JButton.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JButtonFixture button(@Nonnull GenericTypeMatcher<? extends JButton> matcher) {
+  public @NotNull JButtonFixture button(@NotNull GenericTypeMatcher<? extends JButton> matcher) {
     return new JButtonFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JButtonFixture button(@Nullable String name) {
+  public @NotNull JButtonFixture button(@Nullable String name) {
     return new JButtonFixture(robot(), findByName(name, JButton.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JCheckBoxFixture checkBox() {
+  public @NotNull JCheckBoxFixture checkBox() {
     return new JCheckBoxFixture(robot(), findByType(JCheckBox.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JCheckBoxFixture checkBox(@Nonnull GenericTypeMatcher<? extends JCheckBox> matcher) {
+  public @NotNull JCheckBoxFixture checkBox(@NotNull GenericTypeMatcher<? extends JCheckBox> matcher) {
     return new JCheckBoxFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JCheckBoxFixture checkBox(@Nullable String name) {
+  public @NotNull JCheckBoxFixture checkBox(@Nullable String name) {
     return new JCheckBoxFixture(robot(), findByName(name, JCheckBox.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JComboBoxFixture comboBox() {
+  public @NotNull JComboBoxFixture comboBox() {
     return new JComboBoxFixture(robot(), findByType(JComboBox.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JComboBoxFixture comboBox(@Nonnull GenericTypeMatcher<? extends JComboBox> matcher) {
+  public @NotNull JComboBoxFixture comboBox(@NotNull GenericTypeMatcher<? extends JComboBox> matcher) {
     return new JComboBoxFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JComboBoxFixture comboBox(@Nullable String name) {
+  public @NotNull JComboBoxFixture comboBox(@Nullable String name) {
     return new JComboBoxFixture(robot(), findByName(name, JComboBox.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull DialogFixture dialog() {
+  public @NotNull DialogFixture dialog() {
     return dialog(defaultDialogLookupTimeout());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull DialogFixture dialog(@Nonnull Timeout timeout) {
+  public @NotNull DialogFixture dialog(@NotNull Timeout timeout) {
     TypeMatcher matcher = new TypeMatcher(Dialog.class, requireShowing());
     return findDialog(matcher, timeout);
   }
@@ -208,34 +208,34 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull DialogFixture dialog(@Nonnull GenericTypeMatcher<? extends Dialog> matcher) {
+  public @NotNull DialogFixture dialog(@NotNull GenericTypeMatcher<? extends Dialog> matcher) {
     return dialog(matcher, defaultDialogLookupTimeout());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull DialogFixture dialog(@Nonnull GenericTypeMatcher<? extends Dialog> matcher,
-      @Nonnull Timeout timeout) {
+  public @NotNull DialogFixture dialog(@NotNull GenericTypeMatcher<? extends Dialog> matcher,
+      @NotNull Timeout timeout) {
     return findDialog(matcher, timeout);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull DialogFixture dialog(@Nullable String name) {
+  public @NotNull DialogFixture dialog(@Nullable String name) {
     return dialog(name, defaultDialogLookupTimeout());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull DialogFixture dialog(@Nullable String name, @Nonnull Timeout timeout) {
+  public @NotNull DialogFixture dialog(@Nullable String name, @NotNull Timeout timeout) {
     NameMatcher matcher = new NameMatcher(name, Dialog.class, requireShowing());
     return findDialog(matcher, timeout);
   }
 
-  private @Nonnull DialogFixture findDialog(@Nonnull ComponentMatcher matcher, @Nonnull Timeout timeout) {
+  private @NotNull DialogFixture findDialog(@NotNull ComponentMatcher matcher, @NotNull Timeout timeout) {
     String description = "dialog to be found using matcher " + matcher;
     ComponentFoundCondition condition = new ComponentFoundCondition(description, robot().finder(), matcher);
     pause(condition, timeout);
@@ -246,14 +246,14 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JFileChooserFixture fileChooser() {
+  public @NotNull JFileChooserFixture fileChooser() {
     return fileChooser(defaultDialogLookupTimeout());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JFileChooserFixture fileChooser(@Nonnull Timeout timeout) {
+  public @NotNull JFileChooserFixture fileChooser(@NotNull Timeout timeout) {
     TypeMatcher matcher = new TypeMatcher(JFileChooser.class, requireShowing());
     return findFileChooser(matcher, timeout);
   }
@@ -261,34 +261,34 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JFileChooserFixture fileChooser(@Nonnull GenericTypeMatcher<? extends JFileChooser> matcher) {
+  public @NotNull JFileChooserFixture fileChooser(@NotNull GenericTypeMatcher<? extends JFileChooser> matcher) {
     return fileChooser(matcher, defaultDialogLookupTimeout());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JFileChooserFixture fileChooser(@Nonnull GenericTypeMatcher<? extends JFileChooser> matcher,
-      @Nonnull Timeout timeout) {
+  public @NotNull JFileChooserFixture fileChooser(@NotNull GenericTypeMatcher<? extends JFileChooser> matcher,
+      @NotNull Timeout timeout) {
     return findFileChooser(matcher, timeout);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JFileChooserFixture fileChooser(@Nullable String name) {
+  public @NotNull JFileChooserFixture fileChooser(@Nullable String name) {
     return new JFileChooserFixture(robot(), findByName(name, JFileChooser.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JFileChooserFixture fileChooser(@Nullable String name, @Nonnull Timeout timeout) {
+  public @NotNull JFileChooserFixture fileChooser(@Nullable String name, @NotNull Timeout timeout) {
     NameMatcher matcher = new NameMatcher(name, JFileChooser.class, requireShowing());
     return findFileChooser(matcher, timeout);
   }
 
-  private @Nonnull JFileChooserFixture findFileChooser(@Nonnull ComponentMatcher matcher, @Nonnull Timeout timeout) {
+  private @NotNull JFileChooserFixture findFileChooser(@NotNull ComponentMatcher matcher, @NotNull Timeout timeout) {
     String description = "file chooser to be found using matcher " + matcher;
     ComponentFoundCondition condition = new ComponentFoundCondition(description, robot().finder(), matcher);
     pause(condition, timeout);
@@ -299,56 +299,56 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JLabelFixture label() {
+  public @NotNull JLabelFixture label() {
     return new JLabelFixture(robot(), findByType(JLabel.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JLabelFixture label(@Nonnull GenericTypeMatcher<? extends JLabel> matcher) {
+  public @NotNull JLabelFixture label(@NotNull GenericTypeMatcher<? extends JLabel> matcher) {
     return new JLabelFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JLabelFixture label(@Nullable String name) {
+  public @NotNull JLabelFixture label(@Nullable String name) {
     return new JLabelFixture(robot(), findByName(name, JLabel.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JListFixture list() {
+  public @NotNull JListFixture list() {
     return new JListFixture(robot(), findByType(JList.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JListFixture list(@Nonnull GenericTypeMatcher<? extends JList> matcher) {
+  public @NotNull JListFixture list(@NotNull GenericTypeMatcher<? extends JList> matcher) {
     return new JListFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JListFixture list(@Nullable String name) {
+  public @NotNull JListFixture list(@Nullable String name) {
     return new JListFixture(robot(), findByName(name, JList.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JMenuItemFixture menuItemWithPath(@Nonnull String... path) {
+  public @NotNull JMenuItemFixture menuItemWithPath(@NotNull String... path) {
     return new JMenuItemFixture(robot(), menuItemFinder.menuItemWithPath(path));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JMenuItemFixture menuItem(@Nullable String name) {
+  public @NotNull JMenuItemFixture menuItem(@Nullable String name) {
     boolean requireShowing = SHOWING_ONLY.equals(robot().settings().componentLookupScope());
     return new JMenuItemFixture(robot(), finder().findByName(target(), name, JMenuItem.class, requireShowing));
   }
@@ -356,21 +356,21 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JMenuItemFixture menuItem(@Nonnull GenericTypeMatcher<? extends JMenuItem> matcher) {
+  public @NotNull JMenuItemFixture menuItem(@NotNull GenericTypeMatcher<? extends JMenuItem> matcher) {
     return new JMenuItemFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JOptionPaneFixture optionPane() {
+  public @NotNull JOptionPaneFixture optionPane() {
     return optionPane(defaultDialogLookupTimeout());
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JOptionPaneFixture optionPane(@Nonnull Timeout timeout) {
+  public @NotNull JOptionPaneFixture optionPane(@NotNull Timeout timeout) {
     TypeMatcher matcher = new TypeMatcher(JOptionPane.class, requireShowing());
     String description = "option pane to be found using matcher " + matcher;
     ComponentFoundCondition condition = new ComponentFoundCondition(description, robot().finder(), matcher);
@@ -382,294 +382,294 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JPanelFixture panel() {
+  public @NotNull JPanelFixture panel() {
     return new JPanelFixture(robot(), findByType(JPanel.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JPanelFixture panel(@Nonnull GenericTypeMatcher<? extends JPanel> matcher) {
+  public @NotNull JPanelFixture panel(@NotNull GenericTypeMatcher<? extends JPanel> matcher) {
     return new JPanelFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JPanelFixture panel(@Nullable String name) {
+  public @NotNull JPanelFixture panel(@Nullable String name) {
     return new JPanelFixture(robot(), findByName(name, JPanel.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JProgressBarFixture progressBar() {
+  public @NotNull JProgressBarFixture progressBar() {
     return new JProgressBarFixture(robot(), findByType(JProgressBar.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JProgressBarFixture progressBar(@Nonnull GenericTypeMatcher<? extends JProgressBar> matcher) {
+  public @NotNull JProgressBarFixture progressBar(@NotNull GenericTypeMatcher<? extends JProgressBar> matcher) {
     return new JProgressBarFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JProgressBarFixture progressBar(@Nullable String name) {
+  public @NotNull JProgressBarFixture progressBar(@Nullable String name) {
     return new JProgressBarFixture(robot(), findByName(name, JProgressBar.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JRadioButtonFixture radioButton() {
+  public @NotNull JRadioButtonFixture radioButton() {
     return new JRadioButtonFixture(robot(), findByType(JRadioButton.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JRadioButtonFixture radioButton(@Nonnull GenericTypeMatcher<? extends JRadioButton> matcher) {
+  public @NotNull JRadioButtonFixture radioButton(@NotNull GenericTypeMatcher<? extends JRadioButton> matcher) {
     return new JRadioButtonFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JRadioButtonFixture radioButton(@Nullable String name) {
+  public @NotNull JRadioButtonFixture radioButton(@Nullable String name) {
     return new JRadioButtonFixture(robot(), findByName(name, JRadioButton.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JScrollBarFixture scrollBar() {
+  public @NotNull JScrollBarFixture scrollBar() {
     return new JScrollBarFixture(robot(), findByType(JScrollBar.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JScrollBarFixture scrollBar(@Nonnull GenericTypeMatcher<? extends JScrollBar> matcher) {
+  public @NotNull JScrollBarFixture scrollBar(@NotNull GenericTypeMatcher<? extends JScrollBar> matcher) {
     return new JScrollBarFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JScrollBarFixture scrollBar(@Nullable String name) {
+  public @NotNull JScrollBarFixture scrollBar(@Nullable String name) {
     return new JScrollBarFixture(robot(), findByName(name, JScrollBar.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JScrollPaneFixture scrollPane() {
+  public @NotNull JScrollPaneFixture scrollPane() {
     return new JScrollPaneFixture(robot(), findByType(JScrollPane.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JScrollPaneFixture scrollPane(@Nonnull GenericTypeMatcher<? extends JScrollPane> matcher) {
+  public @NotNull JScrollPaneFixture scrollPane(@NotNull GenericTypeMatcher<? extends JScrollPane> matcher) {
     return new JScrollPaneFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JScrollPaneFixture scrollPane(@Nullable String name) {
+  public @NotNull JScrollPaneFixture scrollPane(@Nullable String name) {
     return new JScrollPaneFixture(robot(), findByName(name, JScrollPane.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSliderFixture slider() {
+  public @NotNull JSliderFixture slider() {
     return new JSliderFixture(robot(), findByType(JSlider.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSliderFixture slider(@Nonnull GenericTypeMatcher<? extends JSlider> matcher) {
+  public @NotNull JSliderFixture slider(@NotNull GenericTypeMatcher<? extends JSlider> matcher) {
     return new JSliderFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSliderFixture slider(@Nullable String name) {
+  public @NotNull JSliderFixture slider(@Nullable String name) {
     return new JSliderFixture(robot(), findByName(name, JSlider.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSpinnerFixture spinner() {
+  public @NotNull JSpinnerFixture spinner() {
     return new JSpinnerFixture(robot(), findByType(JSpinner.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSpinnerFixture spinner(@Nonnull GenericTypeMatcher<? extends JSpinner> matcher) {
+  public @NotNull JSpinnerFixture spinner(@NotNull GenericTypeMatcher<? extends JSpinner> matcher) {
     return new JSpinnerFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSpinnerFixture spinner(@Nullable String name) {
+  public @NotNull JSpinnerFixture spinner(@Nullable String name) {
     return new JSpinnerFixture(robot(), findByName(name, JSpinner.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSplitPaneFixture splitPane() {
+  public @NotNull JSplitPaneFixture splitPane() {
     return new JSplitPaneFixture(robot(), findByType(JSplitPane.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSplitPaneFixture splitPane(@Nonnull GenericTypeMatcher<? extends JSplitPane> matcher) {
+  public @NotNull JSplitPaneFixture splitPane(@NotNull GenericTypeMatcher<? extends JSplitPane> matcher) {
     return new JSplitPaneFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JSplitPaneFixture splitPane(@Nullable String name) {
+  public @NotNull JSplitPaneFixture splitPane(@Nullable String name) {
     return new JSplitPaneFixture(robot(), findByName(name, JSplitPane.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTabbedPaneFixture tabbedPane() {
+  public @NotNull JTabbedPaneFixture tabbedPane() {
     return new JTabbedPaneFixture(robot(), findByType(JTabbedPane.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTabbedPaneFixture tabbedPane(@Nonnull GenericTypeMatcher<? extends JTabbedPane> matcher) {
+  public @NotNull JTabbedPaneFixture tabbedPane(@NotNull GenericTypeMatcher<? extends JTabbedPane> matcher) {
     return new JTabbedPaneFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTabbedPaneFixture tabbedPane(@Nullable String name) {
+  public @NotNull JTabbedPaneFixture tabbedPane(@Nullable String name) {
     return new JTabbedPaneFixture(robot(), findByName(name, JTabbedPane.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTableFixture table() {
+  public @NotNull JTableFixture table() {
     return new JTableFixture(robot(), findByType(JTable.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTableFixture table(@Nonnull GenericTypeMatcher<? extends JTable> matcher) {
+  public @NotNull JTableFixture table(@NotNull GenericTypeMatcher<? extends JTable> matcher) {
     return new JTableFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTableFixture table(@Nullable String name) {
+  public @NotNull JTableFixture table(@Nullable String name) {
     return new JTableFixture(robot(), findByName(name, JTable.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTextComponentFixture textBox() {
+  public @NotNull JTextComponentFixture textBox() {
     return new JTextComponentFixture(robot(), findByType(JTextComponent.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTextComponentFixture textBox(@Nonnull GenericTypeMatcher<? extends JTextComponent> matcher) {
+  public @NotNull JTextComponentFixture textBox(@NotNull GenericTypeMatcher<? extends JTextComponent> matcher) {
     return new JTextComponentFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTextComponentFixture textBox(@Nullable String name) {
+  public @NotNull JTextComponentFixture textBox(@Nullable String name) {
     return new JTextComponentFixture(robot(), findByName(name, JTextComponent.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JToggleButtonFixture toggleButton() {
+  public @NotNull JToggleButtonFixture toggleButton() {
     return new JToggleButtonFixture(robot(), findByType(JToggleButton.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JToggleButtonFixture toggleButton(@Nonnull GenericTypeMatcher<? extends JToggleButton> matcher) {
+  public @NotNull JToggleButtonFixture toggleButton(@NotNull GenericTypeMatcher<? extends JToggleButton> matcher) {
     return new JToggleButtonFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JToggleButtonFixture toggleButton(@Nullable String name) {
+  public @NotNull JToggleButtonFixture toggleButton(@Nullable String name) {
     return new JToggleButtonFixture(robot(), findByName(name, JToggleButton.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JToolBarFixture toolBar() {
+  public @NotNull JToolBarFixture toolBar() {
     return new JToolBarFixture(robot(), findByType(JToolBar.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JToolBarFixture toolBar(@Nonnull GenericTypeMatcher<? extends JToolBar> matcher) {
+  public @NotNull JToolBarFixture toolBar(@NotNull GenericTypeMatcher<? extends JToolBar> matcher) {
     return new JToolBarFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JToolBarFixture toolBar(@Nullable String name) {
+  public @NotNull JToolBarFixture toolBar(@Nullable String name) {
     return new JToolBarFixture(robot(), findByName(name, JToolBar.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTreeFixture tree() {
+  public @NotNull JTreeFixture tree() {
     return new JTreeFixture(robot(), findByType(JTree.class));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTreeFixture tree(@Nonnull GenericTypeMatcher<? extends JTree> matcher) {
+  public @NotNull JTreeFixture tree(@NotNull GenericTypeMatcher<? extends JTree> matcher) {
     return new JTreeFixture(robot(), find(matcher));
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull JTreeFixture tree(@Nullable String name) {
+  public @NotNull JTreeFixture tree(@Nullable String name) {
     return new JTreeFixture(robot(), findByName(name, JTree.class));
   }
 
@@ -681,7 +681,7 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  protected final @Nonnull <T extends Component> T findByType(@Nonnull Class<T> type) {
+  protected final @NotNull <T extends Component> T findByType(@NotNull Class<T> type) {
     return finder().findByType(target(), type, requireShowing());
   }
 
@@ -694,7 +694,7 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  protected final @Nonnull <T extends Component> T findByName(@Nullable String name, @Nonnull Class<T> type) {
+  protected final @NotNull <T extends Component> T findByName(@Nullable String name, @NotNull Class<T> type) {
     return finder().findByName(target(), name, type, requireShowing());
   }
 
@@ -707,22 +707,22 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
    * @throws ComponentLookupException if a matching component could not be found.
    * @throws ComponentLookupException if more than one matching component is found.
    */
-  protected final @Nonnull <T extends Component> T find(@Nonnull GenericTypeMatcher<? extends T> matcher) {
+  protected final @NotNull <T extends Component> T find(@NotNull GenericTypeMatcher<? extends T> matcher) {
     return finder().find(target(), matcher);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public @Nonnull <T extends Component, F extends AbstractComponentFixture<?, T, ?>> F with(
-      @Nonnull ComponentFixtureExtension<T, F> extension) {
+  public @NotNull <T extends Component, F extends AbstractComponentFixture<?, T, ?>> F with(
+      @NotNull ComponentFixtureExtension<T, F> extension) {
     return extension.createFixture(robot(), target());
   }
 
   /**
    * @return the {@code ComponentFinder} contained in this fixture's {@code Robot}.
    */
-  protected final @Nonnull ComponentFinder finder() {
+  protected final @NotNull ComponentFinder finder() {
     return robot().finder();
   }
 
@@ -730,7 +730,7 @@ public abstract class AbstractContainerFixture<S, C extends Container, D extends
    * @return the timeout to use when looking for a dialog. It's value is 100 ms.
    */
   @Override
-  public @Nonnull Timeout defaultDialogLookupTimeout() {
+  public @NotNull Timeout defaultDialogLookupTimeout() {
     return DEFAULT_DIALOG_LOOKUP_TIMEOUT;
   }
 }

@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.util.Platform.controlOrCommandKey;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.core.Robot;
@@ -29,7 +29,7 @@ import org.fest.swing.core.Robot;
 abstract class MultipleSelectionTemplate {
   private final Robot robot;
 
-  MultipleSelectionTemplate(@Nonnull Robot robot) {
+  MultipleSelectionTemplate(@NotNull Robot robot) {
     this.robot = robot;
   }
 

@@ -16,7 +16,7 @@ package org.fest.swing.core;
 
 import static org.fest.swing.util.AWTExceptionHandlerInstaller.installAWTExceptionHandler;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Terminates any running FEST-Swing tests.
@@ -32,8 +32,8 @@ class TestTerminator {
     this(new ThreadsSource(), new FrameDisposer(), new MainThreadIdentifier());
   }
 
-  TestTerminator(@Nonnull ThreadsSource threadsSource, @Nonnull FrameDisposer frameDisposer,
-      @Nonnull MainThreadIdentifier mainThreadIdentifier) {
+  TestTerminator(@NotNull ThreadsSource threadsSource, @NotNull FrameDisposer frameDisposer,
+      @NotNull MainThreadIdentifier mainThreadIdentifier) {
     this.threadsSource = threadsSource;
     this.frameDisposer = frameDisposer;
     this.mainThreadIdentifier = mainThreadIdentifier;

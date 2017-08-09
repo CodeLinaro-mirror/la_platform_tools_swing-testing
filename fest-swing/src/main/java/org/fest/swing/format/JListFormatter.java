@@ -21,7 +21,7 @@ import static org.fest.util.Strings.quote;
 import java.awt.Component;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JList;
 import javax.swing.ListModel;
 
@@ -42,7 +42,7 @@ public class JListFormatter extends ComponentFormatterTemplate {
    */
   @RunsInCurrentThread
   @Override
-  protected @Nonnull String doFormat(@Nonnull Component c) {
+  protected @NotNull String doFormat(@NotNull Component c) {
     JList list = (JList) c;
     String format = "%s[name=%s, selectedValues=%s, contents=%s, selectionMode=%s, enabled=%b, visible=%b, showing=%b]";
     return String.format(format, list.getClass().getName(), quote(list.getName()),
@@ -50,7 +50,7 @@ public class JListFormatter extends ComponentFormatterTemplate {
         SELECTION_MODES.get(list.getSelectionMode()), list.isEnabled(), list.isVisible(), list.isShowing());
   }
 
-  private @Nonnull Object[] contentsOf(JList list) {
+  private @NotNull Object[] contentsOf(JList list) {
     List<Object> contents = newArrayList();
     ListModel model = list.getModel();
     int size = model.getSize();
@@ -64,7 +64,7 @@ public class JListFormatter extends ComponentFormatterTemplate {
    * @return {@code JList.class}.
    */
   @Override
-  public @Nonnull Class<? extends Component> targetType() {
+  public @NotNull Class<? extends Component> targetType() {
     return JList.class;
   }
 }

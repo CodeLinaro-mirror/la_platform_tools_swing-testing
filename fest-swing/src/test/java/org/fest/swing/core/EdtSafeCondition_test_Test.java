@@ -20,7 +20,7 @@ import static org.fest.util.Lists.newArrayList;
 
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.exception.EdtViolationException;
 import org.fest.swing.test.data.BooleanProvider;
@@ -40,7 +40,7 @@ public class EdtSafeCondition_test_Test {
   private final boolean conditionSatisfied;
 
   @Parameters
-  public static @Nonnull Collection<Object[]> booleans() {
+  public static @NotNull Collection<Object[]> booleans() {
     return newArrayList(BooleanProvider.booleans());
   }
 

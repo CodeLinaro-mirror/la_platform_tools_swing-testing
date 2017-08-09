@@ -17,7 +17,7 @@ package org.fest.swing.test.task;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComponent;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
@@ -33,7 +33,7 @@ import org.fest.swing.edt.GuiTask;
  */
 public final class ComponentSetPopupMenuTask {
   @RunsInEDT
-  public static void setPopupMenu(final @Nonnull JComponent c, final @Nonnull JPopupMenu popupMenu) {
+  public static void setPopupMenu(final @NotNull JComponent c, final @NotNull JPopupMenu popupMenu) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -43,7 +43,7 @@ public final class ComponentSetPopupMenuTask {
   }
 
   @RunsInEDT
-  public static @Nonnull JPopupMenu createAndSetPopupMenu(final @Nonnull JComponent c, final String... items) {
+  public static @NotNull JPopupMenu createAndSetPopupMenu(final @NotNull JComponent c, final String... items) {
     JPopupMenu result = execute(new GuiQuery<JPopupMenu>() {
       @Override
       protected JPopupMenu executeInEDT() {

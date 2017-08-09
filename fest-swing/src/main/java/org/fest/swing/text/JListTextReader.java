@@ -14,7 +14,7 @@
  */
 package org.fest.swing.text;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JList;
 import javax.swing.ListModel;
 
@@ -38,7 +38,7 @@ public class JListTextReader extends TextReader<JList> {
   }
 
   @VisibleForTesting
-  JListTextReader(@Nonnull JListCellReader cellReader) {
+  JListTextReader(@NotNull JListCellReader cellReader) {
     this.cellReader = cellReader;
   }
 
@@ -46,7 +46,7 @@ public class JListTextReader extends TextReader<JList> {
    * @return {@code JList.class}.
    */
   @Override
-  public @Nonnull Class<JList> supportedComponent() {
+  public @NotNull Class<JList> supportedComponent() {
     return JList.class;
   }
 
@@ -61,7 +61,7 @@ public class JListTextReader extends TextReader<JList> {
    */
   @RunsInCurrentThread
   @Override
-  protected boolean checkContainsText(@Nonnull JList list, @Nonnull String text) {
+  protected boolean checkContainsText(@NotNull JList list, @NotNull String text) {
     ListModel model = list.getModel();
     int elementCount = model.getSize();
     for (int i = 0; i < elementCount; i++) {

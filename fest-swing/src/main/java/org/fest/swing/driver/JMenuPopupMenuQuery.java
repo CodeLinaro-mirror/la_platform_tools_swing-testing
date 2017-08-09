@@ -3,8 +3,8 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
 
@@ -19,7 +19,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JMenuPopupMenuQuery {
   @RunsInEDT
-  static @Nonnull JPopupMenu popupMenuOf(final @Nonnull JMenu menu) {
+  static @NotNull JPopupMenu popupMenuOf(final @NotNull JMenu menu) {
     JPopupMenu result = execute(new GuiQuery<JPopupMenu>() {
       @Override
       protected @Nullable JPopupMenu executeInEDT() {

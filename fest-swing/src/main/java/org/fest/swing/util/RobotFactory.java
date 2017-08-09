@@ -17,7 +17,7 @@ package org.fest.swing.util;
 import java.awt.AWTException;
 import java.awt.Robot;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Factory of AWT {@code Robot}s.
@@ -33,7 +33,7 @@ public class RobotFactory {
    *           thrown when {@code GraphicsEnvironment.isHeadless()} returns {@code true}.
    * @throws SecurityException if {@code createRobot} permission is not granted.
    */
-  public @Nonnull Robot newRobotInPrimaryScreen() throws AWTException {
+  public @NotNull Robot newRobotInPrimaryScreen() throws AWTException {
     return new Robot();
   }
 }

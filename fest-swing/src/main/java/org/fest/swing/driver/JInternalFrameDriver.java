@@ -35,8 +35,8 @@ import java.awt.Dimension;
 import java.awt.Point;
 import java.beans.PropertyVetoException;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JInternalFrame;
 import javax.swing.JInternalFrame.JDesktopIcon;
 
@@ -72,7 +72,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    *
    * @param robot the robot to use to simulate user input.
    */
-  public JInternalFrameDriver(@Nonnull Robot robot) {
+  public JInternalFrameDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -82,7 +82,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @param internalFrame the target {@code JInternalFrame}.
    */
   @RunsInEDT
-  public void moveToFront(final @Nonnull JInternalFrame internalFrame) {
+  public void moveToFront(final @NotNull JInternalFrame internalFrame) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -98,7 +98,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @param internalFrame the target {@code JInternalFrame}.
    */
   @RunsInEDT
-  public void moveToBack(final @Nonnull JInternalFrame internalFrame) {
+  public void moveToBack(final @NotNull JInternalFrame internalFrame) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -117,13 +117,13 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @RunsInEDT
-  public void maximize(@Nonnull JInternalFrame internalFrame) {
+  public void maximize(@NotNull JInternalFrame internalFrame) {
     Pair<Container, Point> maximizeLocation = maximizeLocationOf(internalFrame);
     maximizeOrNormalize(internalFrame, MAXIMIZE, maximizeLocation);
   }
 
   @RunsInEDT
-  private static @Nonnull Pair<Container, Point> maximizeLocationOf(final @Nonnull JInternalFrame internalFrame) {
+  private static @NotNull Pair<Container, Point> maximizeLocationOf(final @NotNull JInternalFrame internalFrame) {
     Pair<Container, Point> result = execute(new GuiQuery<Pair<Container, Point>>() {
       @Override
       protected @Nullable Pair<Container, Point> executeInEDT() {
@@ -135,7 +135,7 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static void checkCanMaximize(@Nonnull JInternalFrame internalFrame) {
+  private static void checkCanMaximize(@NotNull JInternalFrame internalFrame) {
     checkShowingOrIconified(internalFrame);
     if (!internalFrame.isMaximizable()) {
       String msg = String.format("The JInternalFrame <%s> is not maximizable", format(internalFrame));
@@ -151,13 +151,13 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @RunsInEDT
-  public void normalize(@Nonnull JInternalFrame internalFrame) {
+  public void normalize(@NotNull JInternalFrame internalFrame) {
     Pair<Container, Point> normalizeLocation = validateAndFindNormalizeLocation(internalFrame);
     maximizeOrNormalize(internalFrame, NORMALIZE, normalizeLocation);
   }
 
   @RunsInEDT
-  private static Pair<Container, Point> validateAndFindNormalizeLocation(final @Nonnull JInternalFrame internalFrame) {
+  private static Pair<Container, Point> validateAndFindNormalizeLocation(final @NotNull JInternalFrame internalFrame) {
     return execute(new GuiQuery<Pair<Container, Point>>() {
       @Override
       protected Pair<Container, Point> executeInEDT() {
@@ -168,28 +168,28 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static void checkShowingOrIconified(@Nonnull JInternalFrame internalFrame) {
+  private static void checkShowingOrIconified(@NotNull JInternalFrame internalFrame) {
     if (!internalFrame.isIcon()) {
       checkShowing(internalFrame);
     }
   }
 
   @RunsInCurrentThread
-  private static @Nonnull Pair<Container, Point> findMaximizeLocation(@Nonnull JInternalFrame internalFrame) {
+  private static @NotNull Pair<Container, Point> findMaximizeLocation(@NotNull JInternalFrame internalFrame) {
     Container clickTarget = internalFrame.isIcon() ? internalFrame.getDesktopIcon() : internalFrame;
     Point location = maximizeButtonLocation(checkNotNull(clickTarget));
     return Pair.of(clickTarget, location);
   }
 
   @RunsInEDT
-  private void maximizeOrNormalize(@Nonnull JInternalFrame internalFrame, @Nonnull JInternalFrameAction action,
-      @Nonnull Pair<Container, Point> toMoveMouseTo) {
+  private void maximizeOrNormalize(@NotNull JInternalFrame internalFrame, @NotNull JInternalFrameAction action,
+      @NotNull Pair<Container, Point> toMoveMouseTo) {
     moveMouseIgnoringAnyError(toMoveMouseTo.first, toMoveMouseTo.second);
     setMaximumProperty(internalFrame, action);
   }
 
   @RunsInEDT
-  private void setMaximumProperty(@Nonnull JInternalFrame internalFrame, @Nonnull JInternalFrameAction action) {
+  private void setMaximumProperty(@NotNull JInternalFrame internalFrame, @NotNull JInternalFrameAction action) {
     try {
       setMaximum(internalFrame, action);
       robot.waitForIdle();
@@ -207,7 +207,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @RunsInEDT
-  public void iconify(@Nonnull JInternalFrame internalFrame) {
+  public void iconify(@NotNull JInternalFrame internalFrame) {
     Pair<Boolean, Point> iconifyInfo = findIconifyInfo(internalFrame);
     if (iconifyInfo.first) {
       return; // internal frame is already iconified
@@ -217,7 +217,7 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static @Nonnull Pair<Boolean, Point> findIconifyInfo(final @Nonnull JInternalFrame internalFrame) {
+  private static @NotNull Pair<Boolean, Point> findIconifyInfo(final @NotNull JInternalFrame internalFrame) {
     Pair<Boolean, Point> result = execute(new GuiQuery<Pair<Boolean, Point>>() {
       @Override
       protected @Nullable Pair<Boolean, Point> executeInEDT() throws Throwable {
@@ -233,7 +233,7 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static @Nonnull Pair<Boolean, Point> iconifyInfo(@Nonnull JInternalFrame internalFrame) {
+  private static @NotNull Pair<Boolean, Point> iconifyInfo(@NotNull JInternalFrame internalFrame) {
     boolean iconified = isIconified(internalFrame);
     if (iconified) {
       return Pair.of(true, null);
@@ -249,7 +249,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @RunsInEDT
-  public void deiconify(@Nonnull JInternalFrame internalFrame) {
+  public void deiconify(@NotNull JInternalFrame internalFrame) {
     Triple<Boolean, Container, Point> deiconifyInfo = validateAndfindDeiconifyInfo(internalFrame);
     if (deiconifyInfo.first) {
       return; // internal frame is already de-iconified
@@ -259,8 +259,8 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static @Nonnull Triple<Boolean, Container, Point> validateAndfindDeiconifyInfo(
-      final @Nonnull JInternalFrame internalFrame) {
+  private static @NotNull Triple<Boolean, Container, Point> validateAndfindDeiconifyInfo(
+      final @NotNull JInternalFrame internalFrame) {
     Triple<Boolean, Container, Point> result = execute(new GuiQuery<Triple<Boolean, Container, Point>>() {
       @Override
       protected @Nullable Triple<Boolean, Container, Point> executeInEDT() throws Throwable {
@@ -272,7 +272,7 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static @Nonnull Triple<Boolean, Container, Point> deiconifyInfo(@Nonnull JInternalFrame internalFrame) {
+  private static @NotNull Triple<Boolean, Container, Point> deiconifyInfo(@NotNull JInternalFrame internalFrame) {
     boolean deiconified = !isIconified(internalFrame);
     if (deiconified) {
       return Triple.of(true, null, null);
@@ -282,13 +282,13 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static @Nonnull Point findIconifyLocation(JInternalFrame internalFrame) {
+  private static @NotNull Point findIconifyLocation(JInternalFrame internalFrame) {
     JDesktopIcon desktopIcon = checkNotNull(internalFrame.getDesktopIcon());
     return iconifyButtonLocation(desktopIcon);
   }
 
   @RunsInEDT
-  private void setIconProperty(@Nonnull JInternalFrame internalFrame, @Nonnull JInternalFrameAction action) {
+  private void setIconProperty(@NotNull JInternalFrame internalFrame, @NotNull JInternalFrameAction action) {
     try {
       setIcon(internalFrame, action);
       robot.waitForIdle();
@@ -298,8 +298,8 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @VisibleForTesting
-  void failIfVetoed(@Nonnull JInternalFrame internalFrame, @Nonnull JInternalFrameAction action,
-      @Nonnull UnexpectedException unexpected) {
+  void failIfVetoed(@NotNull JInternalFrame internalFrame, @NotNull JInternalFrameAction action,
+      @NotNull UnexpectedException unexpected) {
     PropertyVetoException vetoError = vetoFrom(unexpected);
     if (vetoError == null) {
       return;
@@ -308,7 +308,7 @@ public class JInternalFrameDriver extends JComponentDriver {
     throw actionFailure(msg);
   }
 
-  private @Nullable PropertyVetoException vetoFrom(@Nonnull UnexpectedException unexpected) {
+  private @Nullable PropertyVetoException vetoFrom(@NotNull UnexpectedException unexpected) {
     Throwable cause = unexpected.getCause();
     if (!(cause instanceof PropertyVetoException)) {
       return null;
@@ -325,7 +325,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JInternalFrame} is not resizable by the user.
    */
   @RunsInEDT
-  public void resizeWidth(@Nonnull JInternalFrame internalFrame, int width) {
+  public void resizeWidth(@NotNull JInternalFrame internalFrame, int width) {
     doResizeWidth(internalFrame, width);
   }
 
@@ -338,7 +338,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JInternalFrame} is not resizable by the user.
    */
   @RunsInEDT
-  public void resizeHeight(@Nonnull JInternalFrame w, int height) {
+  public void resizeHeight(@NotNull JInternalFrame w, int height) {
     doResizeHeight(w, height);
   }
 
@@ -351,7 +351,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JInternalFrame} is not resizable by the user.
    */
   @RunsInEDT
-  public void resizeTo(@Nonnull JInternalFrame internalFrame, @Nonnull Dimension size) {
+  public void resizeTo(@NotNull JInternalFrame internalFrame, @NotNull Dimension size) {
     resize(internalFrame, size.width, size.height);
   }
 
@@ -363,7 +363,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JInternalFrame} is not showing on the screen.
    */
   @RunsInEDT
-  public void move(@Nonnull JInternalFrame internalFrame, @Nonnull Point where) {
+  public void move(@NotNull JInternalFrame internalFrame, @NotNull Point where) {
     move(internalFrame, where.x, where.y);
   }
 
@@ -375,7 +375,7 @@ public class JInternalFrameDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JInternalFrame} is not closable.
    */
   @RunsInEDT
-  public void close(@Nonnull JInternalFrame internalFrame) {
+  public void close(@NotNull JInternalFrame internalFrame) {
     Point closeButtonLocation = findCloseButtonLocation(internalFrame);
     if (closeButtonLocation == null) {
       return; // internal frame is already closed
@@ -386,7 +386,7 @@ public class JInternalFrameDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static @Nullable Point findCloseButtonLocation(final @Nonnull JInternalFrame internalFrame) {
+  private static @Nullable Point findCloseButtonLocation(final @NotNull JInternalFrame internalFrame) {
     return execute(new GuiQuery<Point>() {
       @Override
       protected @Nullable Point executeInEDT() {

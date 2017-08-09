@@ -19,7 +19,7 @@ import static org.fest.swing.timing.Timeout.timeout;
 import static org.fest.util.Strings.concat;
 import static org.fest.util.Strings.quote;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JDialog;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -151,12 +151,12 @@ public class AbstractContainerFixture_dialog_Test extends RobotBasedTestCase {
     }
 
     @Override
-    protected boolean isMatching(@Nonnull JDialog dialog) {
+    protected boolean isMatching(@NotNull JDialog dialog) {
       return TITLE.equals(dialog.getTitle());
     }
 
     @Override
-    public @Nonnull String toString() {
+    public @NotNull String toString() {
       return concat("dialog with title ", quote(TITLE));
     }
   }

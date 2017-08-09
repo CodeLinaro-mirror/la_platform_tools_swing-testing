@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.driver.JTreeAddRootIfInvisibleTask.addRootIfInvisible;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
 
@@ -33,7 +33,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTreeExpandPathTask {
   @RunsInEDT
-  static void expandTreePath(final @Nonnull JTree tree, final @Nonnull TreePath path) {
+  static void expandTreePath(final @NotNull JTree tree, final @NotNull TreePath path) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

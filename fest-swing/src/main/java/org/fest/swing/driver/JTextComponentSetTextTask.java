@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.text.JTextComponent;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -29,7 +29,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTextComponentSetTextTask {
   @RunsInEDT
-  static void setTextIn(final @Nonnull JTextComponent textBox, final String text) {
+  static void setTextIn(final @NotNull JTextComponent textBox, final String text) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

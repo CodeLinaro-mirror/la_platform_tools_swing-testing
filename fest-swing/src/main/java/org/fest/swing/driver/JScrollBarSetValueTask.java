@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JScrollBar;
 
 import org.fest.swing.edt.GuiTask;
@@ -28,7 +28,7 @@ import org.fest.swing.edt.GuiTask;
  * @author Yvonne Wang
  */
 final class JScrollBarSetValueTask {
-  static void setValue(final @Nonnull JScrollBar scrollBar, final int value) {
+  static void setValue(final @NotNull JScrollBar scrollBar, final int value) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

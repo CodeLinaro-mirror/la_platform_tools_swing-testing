@@ -21,7 +21,7 @@ import static org.fest.util.Lists.newArrayList;
 import java.awt.Component;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -36,7 +36,7 @@ class UnexpectedJOptionPaneFinder {
 
   private final ComponentFinder finder;
 
-  UnexpectedJOptionPaneFinder(@Nonnull ComponentFinder finder) {
+  UnexpectedJOptionPaneFinder(@NotNull ComponentFinder finder) {
     this.finder = finder;
   }
 
@@ -48,11 +48,11 @@ class UnexpectedJOptionPaneFinder {
     }
   }
 
-  private List<Component> findAll(@Nonnull ComponentMatcher m) {
+  private List<Component> findAll(@NotNull ComponentMatcher m) {
     return newArrayList(finder.findAll(m));
   }
 
-  private @Nonnull AssertionError unexpectedJOptionPanesFound(@Nonnull List<Component> found) {
+  private @NotNull AssertionError unexpectedJOptionPanesFound(@NotNull List<Component> found) {
     StringBuilder message = new StringBuilder();
     message.append("Expecting no JOptionPane to be showing, but found:<[");
     int size = found.size();

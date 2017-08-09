@@ -18,8 +18,8 @@ import static org.fest.swing.driver.JTableCellPreconditions.validateCellIsEditab
 import static org.fest.swing.driver.JTableCellPreconditions.checkCellIndicesInBounds;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
 
@@ -34,7 +34,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTableCancelCellEditingTask {
   @RunsInEDT
-  static void cancelEditing(final @Nonnull JTable table, final int row, final int column) {
+  static void cancelEditing(final @NotNull JTable table, final int row, final int column) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -47,7 +47,7 @@ final class JTableCancelCellEditingTask {
   }
 
   @RunsInEDT
-  static void cancelEditing(final @Nonnull TableCellEditor cellEditor) {
+  static void cancelEditing(final @NotNull TableCellEditor cellEditor) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

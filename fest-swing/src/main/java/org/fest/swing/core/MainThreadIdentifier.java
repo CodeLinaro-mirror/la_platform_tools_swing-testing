@@ -16,8 +16,8 @@ package org.fest.swing.core;
 
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Identifies the "main" thread.
@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  * @author Alex Ruiz
  */
 class MainThreadIdentifier {
-  @Nullable Thread mainThreadIn(@Nonnull Thread[] threads) {
+  @Nullable Thread mainThreadIn(@NotNull Thread[] threads) {
     for (Thread t : threads) {
       if (isMain(checkNotNull(t))) {
         return t;
@@ -34,7 +34,7 @@ class MainThreadIdentifier {
     return null;
   }
 
-  private boolean isMain(@Nonnull Thread thread) {
+  private boolean isMain(@NotNull Thread thread) {
     return "main".equalsIgnoreCase(thread.getName());
   }
 }

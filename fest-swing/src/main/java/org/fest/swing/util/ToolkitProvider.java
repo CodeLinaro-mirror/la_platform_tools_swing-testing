@@ -18,7 +18,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Toolkit;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Provider of {@code Toolkit}s.
@@ -29,11 +29,11 @@ public class ToolkitProvider {
   /**
    * @return the singleton instance of this class.
    */
-  public static @Nonnull ToolkitProvider instance() {
+  public static @NotNull ToolkitProvider instance() {
     return SingletonHolder.instance;
   }
 
-  public @Nonnull Toolkit defaultToolkit() {
+  public @NotNull Toolkit defaultToolkit() {
     return checkNotNull(Toolkit.getDefaultToolkit());
   }
 

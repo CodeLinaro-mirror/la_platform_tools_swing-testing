@@ -22,8 +22,8 @@ import java.awt.Component;
 import java.awt.Container;
 import java.util.List;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JList;
 import javax.swing.JPopupMenu;
 
@@ -69,7 +69,7 @@ final class JComboBoxDropDownListFinder {
     return findListIn(popup);
   }
 
-  private @Nullable JList findListIn(@Nonnull Container parent) {
+  private @Nullable JList findListIn(@NotNull Container parent) {
     List<Component> found = newArrayList(robot.finder().findAll(parent, LIST_MATCHER));
     if (found.size() != 1) {
       return null;

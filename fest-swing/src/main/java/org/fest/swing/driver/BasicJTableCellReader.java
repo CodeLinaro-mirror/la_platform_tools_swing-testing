@@ -22,8 +22,8 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -56,7 +56,7 @@ public class BasicJTableCellReader implements JTableCellReader {
    * @param reader knows how to read values from the cell renderer component in a {@code JTable}.
    * @throws NullPointerException if {@code reader} is {@code null}.
    */
-  public BasicJTableCellReader(@Nonnull CellRendererReader reader) {
+  public BasicJTableCellReader(@NotNull CellRendererReader reader) {
     this.rendererReader = checkNotNull(reader);
   }
 
@@ -85,7 +85,7 @@ public class BasicJTableCellReader implements JTableCellReader {
    */
   @Override
   @RunsInCurrentThread
-  public @Nullable String valueAt(@Nonnull JTable table, int row, int column) {
+  public @Nullable String valueAt(@NotNull JTable table, int row, int column) {
     Component c = cellRendererIn(table, row, column);
     String value = (c != null) ? rendererReader.valueFrom(c) : null;
     if (value != null) {
@@ -103,7 +103,7 @@ public class BasicJTableCellReader implements JTableCellReader {
     return asText(table.getValueAt(row, column));
   }
 
-  private @Nullable String valueAsText(@Nonnull JComboBox comboBox) {
+  private @Nullable String valueAsText(@NotNull JComboBox comboBox) {
     int selectedIndex = comboBox.getSelectedIndex();
     if (selectedIndex == -1) {
       return null;
@@ -128,7 +128,7 @@ public class BasicJTableCellReader implements JTableCellReader {
    */
   @Override
   @RunsInCurrentThread
-  public @Nullable Font fontAt(@Nonnull JTable table, int row, int column) {
+  public @Nullable Font fontAt(@NotNull JTable table, int row, int column) {
     Component c = cellRendererIn(table, row, column);
     return c != null ? c.getFont() : null;
   }
@@ -145,7 +145,7 @@ public class BasicJTableCellReader implements JTableCellReader {
    */
   @Override
   @RunsInCurrentThread
-  public @Nullable Color backgroundAt(@Nonnull JTable table, int row, int column) {
+  public @Nullable Color backgroundAt(@NotNull JTable table, int row, int column) {
     Component c = cellRendererIn(table, row, column);
     return c != null ? c.getBackground() : null;
   }
@@ -167,13 +167,13 @@ public class BasicJTableCellReader implements JTableCellReader {
    */
   @Override
   @RunsInCurrentThread
-  public @Nullable Color foregroundAt(@Nonnull JTable table, int row, int column) {
+  public @Nullable Color foregroundAt(@NotNull JTable table, int row, int column) {
     Component c = cellRendererIn(table, row, column);
     return c != null ? c.getForeground() : null;
   }
 
   @RunsInCurrentThread
-  private @Nullable Component cellRendererIn(final @Nonnull JTable table, final int row, final int column) {
+  private @Nullable Component cellRendererIn(final @NotNull JTable table, final int row, final int column) {
     return table.prepareRenderer(table.getCellRenderer(row, column), row, column);
   }
 }

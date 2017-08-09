@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,10 +32,10 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTableContentsQuery {
   @RunsInEDT
-  static @Nonnull String[][] tableContents(final @Nonnull JTable table, final @Nonnull JTableCellReader cellReader) {
+  static @NotNull String[][] tableContents(final @NotNull JTable table, final @NotNull JTableCellReader cellReader) {
     String[][] result = execute(new GuiQuery<String[][]>() {
       @Override
-      protected @Nonnull String[][] executeInEDT() {
+      protected @NotNull String[][] executeInEDT() {
         int rCount = table.getRowCount();
         int cCount = table.getColumnCount();
         String[][] contents = new String[rCount][cCount];

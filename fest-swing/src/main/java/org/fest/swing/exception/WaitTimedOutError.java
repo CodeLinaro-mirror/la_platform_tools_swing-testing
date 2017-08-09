@@ -14,7 +14,7 @@
  */
 package org.fest.swing.exception;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Error thrown when a wait (for some condition) times out.
@@ -27,7 +27,7 @@ public final class WaitTimedOutError extends RuntimeException {
    * 
    * @param message the detail message.
    */
-  public WaitTimedOutError(@Nonnull String message) {
+  public WaitTimedOutError(@NotNull String message) {
     super(message);
   }
 }

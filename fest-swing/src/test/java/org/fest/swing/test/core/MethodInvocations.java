@@ -25,8 +25,8 @@ import static org.fest.util.Strings.quote;
 
 import java.util.Map;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Mechanism to record and verify expected method invocations.
@@ -43,7 +43,7 @@ public class MethodInvocations {
    * @param methodName the name of the invoked method.
    * @return {@code this}.
    */
-  public @Nonnull MethodInvocations invoked(@Nonnull String methodName) {
+  public @NotNull MethodInvocations invoked(@NotNull String methodName) {
     invocations.put(methodName, new Object[0]);
     return this;
   }
@@ -55,7 +55,7 @@ public class MethodInvocations {
    * @param args the arguments passed to the invoked method.
    * @return {@code this}.
    */
-  public @Nonnull MethodInvocations invoked(@Nonnull String methodName, @Nonnull Args args) {
+  public @NotNull MethodInvocations invoked(@NotNull String methodName, @NotNull Args args) {
     checkNotNull(args);
     invocations.put(methodName, args.args);
     return this;
@@ -68,7 +68,7 @@ public class MethodInvocations {
    * @return {@code this}.
    * @throws AssertionError if the method was not invoked.
    */
-  public @Nonnull MethodInvocations requireInvoked(@Nonnull String methodName) {
+  public @NotNull MethodInvocations requireInvoked(@NotNull String methodName) {
     if (!invocations.containsKey(methodName)) {
       methodNotInvoked(methodName);
     }
@@ -84,7 +84,7 @@ public class MethodInvocations {
    * @throws AssertionError if the method was not invoked.
    * @throws AssertionError if different arguments were passed to the method to verify.
    */
-  public @Nonnull MethodInvocations requireInvoked(@Nonnull String methodName, @Nonnull Args args) {
+  public @NotNull MethodInvocations requireInvoked(@NotNull String methodName, @NotNull Args args) {
     checkNotNull(args);
     if (!invocations.containsKey(methodName)) {
       methodNotInvoked(methodName);
@@ -97,7 +97,7 @@ public class MethodInvocations {
     return this;
   }
 
-  private void methodNotInvoked(@Nonnull String methodName) {
+  private void methodNotInvoked(@NotNull String methodName) {
     fail(concat("expecting method ", quote(methodName), " to be invoked"));
   }
 
@@ -116,7 +116,7 @@ public class MethodInvocations {
      * @param args the arguments to store.
      * @return the created {@code Args}.
      */
-    public static @Nonnull Args args(@Nullable Object... args) {
+    public static @NotNull Args args(@Nullable Object... args) {
       return new Args(args);
     }
 

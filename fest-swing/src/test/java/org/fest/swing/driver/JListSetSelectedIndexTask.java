@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JList;
 
 import org.fest.swing.edt.GuiTask;
@@ -28,7 +28,7 @@ import org.fest.swing.edt.GuiTask;
  * @author Yvonne Wang
  */
 final class JListSetSelectedIndexTask {
-  static void setSelectedIndex(final @Nonnull JList list, final int index) {
+  static void setSelectedIndex(final @NotNull JList list, final int index) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

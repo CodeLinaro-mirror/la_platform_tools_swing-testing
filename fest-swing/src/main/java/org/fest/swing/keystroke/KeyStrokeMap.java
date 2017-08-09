@@ -20,8 +20,8 @@ import static org.fest.swing.util.Platform.osFamily;
 
 import java.util.Locale;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.KeyStroke;
 
 import org.fest.util.VisibleForTesting;
@@ -51,7 +51,7 @@ public class KeyStrokeMap {
   }
 
   @VisibleForTesting
-  static void updateKeyStrokeMapCollection(@Nonnull KeyStrokeMapCollection c) {
+  static void updateKeyStrokeMapCollection(@NotNull KeyStrokeMapCollection c) {
     maps = c;
   }
 
@@ -60,13 +60,13 @@ public class KeyStrokeMap {
    * 
    * @param provider the given {@code KeyStrokeMappingProvider}.
    */
-  public static void addKeyStrokesFrom(@Nonnull KeyStrokeMappingProvider provider) {
+  public static void addKeyStrokesFrom(@NotNull KeyStrokeMappingProvider provider) {
     for (KeyStrokeMapping entry : provider.keyStrokeMappings()) {
       add(entry.character(), entry.keyStroke());
     }
   }
 
-  private static void add(@Nonnull Character character, @Nonnull KeyStroke keyStroke) {
+  private static void add(@NotNull Character character, @NotNull KeyStroke keyStroke) {
     maps.add(character, keyStroke);
   }
 
@@ -106,7 +106,7 @@ public class KeyStrokeMap {
    * @param keyStroke the given {@code KeyStroke}.
    * @return {@code KeyEvent.VK_UNDEFINED} if the result is unknown.
    */
-  public static char charFor(@Nonnull KeyStroke keyStroke) {
+  public static char charFor(@NotNull KeyStroke keyStroke) {
     Character character = maps.charFor(keyStroke);
     // Try again, but strip all modifiers but shift
     if (character == null) {
@@ -118,7 +118,7 @@ public class KeyStrokeMap {
     return character;
   }
 
-  private static @Nullable Character charWithoutModifiersButShift(@Nonnull KeyStroke keyStroke) {
+  private static @Nullable Character charWithoutModifiersButShift(@NotNull KeyStroke keyStroke) {
     int mask = keyStroke.getModifiers() & ~SHIFT_MASK;
     return maps.charFor(KeyStroke.getKeyStroke(keyStroke.getKeyCode(), mask));
   }

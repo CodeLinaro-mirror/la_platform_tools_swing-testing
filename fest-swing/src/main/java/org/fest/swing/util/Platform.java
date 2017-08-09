@@ -24,7 +24,7 @@ import java.awt.HeadlessException;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.util.VisibleForTesting;
 
@@ -47,7 +47,7 @@ public final class Platform {
   }
 
   @VisibleForTesting
-  static void initialize(@Nonnull OSIdentifier osIdentifier, @Nonnull Toolkit toolkit) {
+  static void initialize(@NotNull OSIdentifier osIdentifier, @NotNull Toolkit toolkit) {
     Platform.osIdentifier = osIdentifier;
     Platform.toolkit = toolkit;
   }
@@ -174,7 +174,7 @@ public final class Platform {
    * @return the current operating system family.
    * @since 1.2
    */
-  public static @Nonnull OSFamily osFamily() {
+  public static @NotNull OSFamily osFamily() {
     return osIdentifier.osFamily();
   }
 

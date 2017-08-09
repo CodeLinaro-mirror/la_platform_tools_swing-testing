@@ -19,7 +19,7 @@ import static org.fest.swing.test.task.ComponentRequestFocusAndWaitForFocusGainT
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JButton;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -53,7 +53,7 @@ public class BasicRobot_focus_Test extends BasicRobot_TestCase {
     giveFocusAndVerifyThatHasFocus(window().textField());
   }
 
-  private void giveFocusAndVerifyThatHasFocus(@Nonnull Component c) {
+  private void giveFocusAndVerifyThatHasFocus(@NotNull Component c) {
     robot().focus(c);
     waitTillHasFocus(c);
   }

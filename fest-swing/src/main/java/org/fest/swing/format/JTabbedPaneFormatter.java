@@ -18,7 +18,7 @@ import static org.fest.util.Strings.quote;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTabbedPane;
 
 import org.fest.util.Arrays;
@@ -38,7 +38,7 @@ public class JTabbedPaneFormatter extends ComponentFormatterTemplate {
    * @return the {@code String} representation of the given {@code JTabbedPane}.
    */
   @Override
-  protected @Nonnull String doFormat(@Nonnull Component c) {
+  protected @NotNull String doFormat(@NotNull Component c) {
     JTabbedPane tabbedPane = (JTabbedPane) c;
     String format = "%s[name=%s, selectedTabIndex=%d, selectedTabTitle=%s, tabCount=%d, tabTitles=%s, enabled=%b, visible=%s, showing=%s";
     return String.format(format, tabbedPane.getClass().getName(), quote(tabbedPane.getName()),
@@ -73,7 +73,7 @@ public class JTabbedPaneFormatter extends ComponentFormatterTemplate {
    * @return {@code JTabbedPane.class}.
    */
   @Override
-  public @Nonnull Class<? extends Component> targetType() {
+  public @NotNull Class<? extends Component> targetType() {
     return JTabbedPane.class;
   }
 }

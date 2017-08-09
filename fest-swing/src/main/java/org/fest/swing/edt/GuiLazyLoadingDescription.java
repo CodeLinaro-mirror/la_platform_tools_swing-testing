@@ -17,8 +17,8 @@ package org.fest.swing.edt;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.assertions.Description;
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -36,7 +36,7 @@ public abstract class GuiLazyLoadingDescription implements Description {
    * @return the text loaded in the event dispatch thread (EDT.)
    */
   @Override
-  public final @Nonnull String value() {
+  public final @NotNull String value() {
     String result = execute(new GuiQuery<String>() {
       @Override
       protected @Nullable String executeInEDT() {
@@ -59,5 +59,5 @@ public abstract class GuiLazyLoadingDescription implements Description {
    * @return the lazy-loaded text of this description.
    */
   @RunsInCurrentThread
-  protected abstract @Nonnull String loadDescription();
+  protected abstract @NotNull String loadDescription();
 }

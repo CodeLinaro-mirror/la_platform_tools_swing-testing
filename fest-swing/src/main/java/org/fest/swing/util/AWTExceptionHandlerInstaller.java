@@ -16,7 +16,7 @@ package org.fest.swing.util;
 
 import static org.fest.reflect.core.Reflection.constructor;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.util.VisibleForTesting;
 
@@ -46,12 +46,12 @@ public final class AWTExceptionHandlerInstaller {
    * @param exceptionHandlerType the type of exception handler to be installed in the current JVM.
    * @throws IllegalArgumentException if the given type does not have a default constructor.
    */
-  public static void installAWTExceptionHandler(@Nonnull Class<?> exceptionHandlerType) {
+  public static void installAWTExceptionHandler(@NotNull Class<?> exceptionHandlerType) {
     installAWTExceptionHandler(exceptionHandlerType, WRITER);
   }
 
   @VisibleForTesting
-  static void installAWTExceptionHandler(@Nonnull Class<?> exceptionHandlerType, SystemPropertyWriter writer) {
+  static void installAWTExceptionHandler(@NotNull Class<?> exceptionHandlerType, SystemPropertyWriter writer) {
     try {
       constructor().in(exceptionHandlerType).target();
     } catch (RuntimeException e) {

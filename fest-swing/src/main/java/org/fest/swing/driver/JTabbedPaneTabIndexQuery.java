@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTabbedPane;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -33,7 +33,7 @@ import org.fest.swing.util.TextMatcher;
  */
 final class JTabbedPaneTabIndexQuery {
   @RunsInEDT
-  static int indexOfTab(final @Nonnull JTabbedPane tabbedPane, final @Nonnull TextMatcher matcher) {
+  static int indexOfTab(final @NotNull JTabbedPane tabbedPane, final @NotNull TextMatcher matcher) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected Integer executeInEDT() {

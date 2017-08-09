@@ -14,7 +14,7 @@
  */
 package org.fest.swing.text;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.AbstractButton;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -31,7 +31,7 @@ public class AbstractButtonTextReader extends TextReader<AbstractButton> {
    * @return {@code AbstractButton.class}.
    */
   @Override
-  public @Nonnull Class<AbstractButton> supportedComponent() {
+  public @NotNull Class<AbstractButton> supportedComponent() {
     return AbstractButton.class;
   }
 
@@ -44,7 +44,7 @@ public class AbstractButtonTextReader extends TextReader<AbstractButton> {
    */
   @RunsInCurrentThread
   @Override
-  protected boolean checkContainsText(@Nonnull AbstractButton button, @Nonnull String text) {
+  protected boolean checkContainsText(@NotNull AbstractButton button, @NotNull String text) {
     String buttonText = button.getText();
     if (buttonText == null) {
       return false;

@@ -18,7 +18,7 @@ import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -27,7 +27,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
  */
 final class WindowMetrics {
   @RunsInCurrentThread
-  static @Nonnull Point absoluteCenterOf(@Nonnull Window window) {
+  static @NotNull Point absoluteCenterOf(@NotNull Window window) {
     Insets insets = window.getInsets();
     int w = window.getWidth() - (insets.left + insets.right);
     int h = window.getHeight() - (insets.top + insets.bottom);

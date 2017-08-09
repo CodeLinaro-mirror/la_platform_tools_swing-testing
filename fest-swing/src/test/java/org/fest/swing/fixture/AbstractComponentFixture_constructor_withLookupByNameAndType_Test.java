@@ -22,8 +22,8 @@ import static org.mockito.Mockito.when;
 import java.awt.Component;
 import java.awt.Frame;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.core.ComponentFinder;
 import org.fest.swing.core.Robot;
@@ -79,13 +79,13 @@ public class AbstractComponentFixture_constructor_withLookupByNameAndType_Test {
   }
 
   private static class ComponentFixture extends AbstractComponentFixture<ComponentFixture, Component, ComponentDriver> {
-    public ComponentFixture(@Nonnull Class<ComponentFixture> selfType, @Nonnull Robot robot, @Nullable String name,
-        @Nonnull Class<? extends Component> type) {
+    public ComponentFixture(@NotNull Class<ComponentFixture> selfType, @NotNull Robot robot, @Nullable String name,
+        @NotNull Class<? extends Component> type) {
       super(selfType, robot, name, type);
     }
 
     @Override
-    protected @Nonnull ComponentDriver createDriver(@Nonnull Robot robot) {
+    protected @NotNull ComponentDriver createDriver(@NotNull Robot robot) {
       return new ComponentDriver(robot);
     }
   }

@@ -21,7 +21,7 @@ import static org.fest.util.Preconditions.checkNotNullOrEmpty;
 
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.exception.WaitTimedOutError;
 import org.fest.swing.util.TimeoutWatch;
@@ -43,7 +43,7 @@ public final class Pause {
    * @throws NullPointerException if the given condition is {@code null}.
    * @throws WaitTimedOutError if the wait times out (more than 30 seconds).
    */
-  public static void pause(@Nonnull Condition condition) {
+  public static void pause(@NotNull Condition condition) {
     pause(condition, DEFAULT_DELAY);
   }
 
@@ -56,7 +56,7 @@ public final class Pause {
    * @throws NullPointerException if the given condition is {@code null}.
    * @throws WaitTimedOutError if the wait times out.
    */
-  public static void pause(@Nonnull Condition condition, @Nonnull Timeout timeout) {
+  public static void pause(@NotNull Condition condition, @NotNull Timeout timeout) {
     checkNotNull(timeout);
     pause(condition, timeout.duration());
   }
@@ -69,7 +69,7 @@ public final class Pause {
    * @throws NullPointerException if the given condition is {@code null}.
    * @throws WaitTimedOutError if the wait times out.
    */
-  public static void pause(@Nonnull Condition condition, long timeout) {
+  public static void pause(@NotNull Condition condition, long timeout) {
     checkNotNull(condition);
     TimeoutWatch watch = startWatchWithTimeoutOf(timeout);
     while (!condition.test()) {
@@ -91,7 +91,7 @@ public final class Pause {
    * @throws NullPointerException if the array of conditions has one or more {@code null} values.
    * @throws WaitTimedOutError if the wait times out (more than 30 seconds).
    */
-  public static void pause(@Nonnull Condition[] conditions) {
+  public static void pause(@NotNull Condition[] conditions) {
     pause(conditions, DEFAULT_DELAY);
   }
 
@@ -106,7 +106,7 @@ public final class Pause {
    * @throws NullPointerException if the array of conditions has one or more {@code null} values.
    * @throws WaitTimedOutError if the wait times out.
    */
-  public static void pause(@Nonnull Condition[] conditions, @Nonnull Timeout timeout) {
+  public static void pause(@NotNull Condition[] conditions, @NotNull Timeout timeout) {
     pause(conditions, timeout.duration());
   }
 
@@ -120,7 +120,7 @@ public final class Pause {
    * @throws NullPointerException if the array of conditions has one or more {@code null} values.
    * @throws WaitTimedOutError if the wait times out.
    */
-  public static void pause(@Nonnull Condition[] conditions, long timeout) {
+  public static void pause(@NotNull Condition[] conditions, long timeout) {
     checkNotNullOrEmpty(conditions);
     TimeoutWatch watch = startWatchWithTimeoutOf(timeout);
     while (!areSatisfied(conditions)) {
@@ -137,7 +137,7 @@ public final class Pause {
     }
   }
 
-  private static boolean areSatisfied(@Nonnull Condition[] conditions) {
+  private static boolean areSatisfied(@NotNull Condition[] conditions) {
     for (Condition condition : conditions) {
       checkNotNull(condition);
       if (!condition.test()) {
@@ -155,7 +155,7 @@ public final class Pause {
    * @see #pause(long)
    * @throws NullPointerException if {@code unit} is {@code null}.
    */
-  public static void pause(long timeout, @Nonnull TimeUnit unit) {
+  public static void pause(long timeout, @NotNull TimeUnit unit) {
     checkNotNull(unit);
     pause(unit.toMillis(timeout));
   }

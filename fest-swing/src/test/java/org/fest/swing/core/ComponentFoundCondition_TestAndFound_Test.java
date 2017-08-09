@@ -20,8 +20,8 @@ import static org.fest.swing.test.swing.TestWindow.createNewWindow;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTextField;
 
 import org.fest.swing.test.core.RobotBasedTestCase;
@@ -66,7 +66,7 @@ public class ComponentFoundCondition_TestAndFound_Test extends RobotBasedTestCas
 
     TypeMatcher() {}
 
-    void typeToMatch(@Nonnull Class<? extends Component> newType) {
+    void typeToMatch(@NotNull Class<? extends Component> newType) {
       this.type = newType;
     }
 

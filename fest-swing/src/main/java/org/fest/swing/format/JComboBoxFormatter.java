@@ -19,7 +19,7 @@ import static org.fest.util.Strings.quote;
 import java.awt.Component;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -40,7 +40,7 @@ public class JComboBoxFormatter extends ComponentFormatterTemplate {
    */
   @RunsInCurrentThread
   @Override
-  protected @Nonnull String doFormat(@Nonnull Component c) {
+  protected @NotNull String doFormat(@NotNull Component c) {
     JComboBox comboBox = (JComboBox) c;
     String format = "%s[name=%s, selectedItem=%s, contents=%s, editable=%b, enabled=%b, visible=%b, showing=%b]";
     return String.format(format, comboBox.getClass().getName(), quote(comboBox.getName()),
@@ -49,7 +49,7 @@ public class JComboBoxFormatter extends ComponentFormatterTemplate {
   }
 
   @RunsInCurrentThread
-  private @Nonnull Object[] contentsOf(@Nonnull JComboBox comboBox) {
+  private @NotNull Object[] contentsOf(@NotNull JComboBox comboBox) {
     List<Object> contents = Lists.newArrayList();
     int count = comboBox.getItemCount();
     for (int i = 0; i < count; i++) {
@@ -62,7 +62,7 @@ public class JComboBoxFormatter extends ComponentFormatterTemplate {
    * @return {@code JComboBox.class}.
    */
   @Override
-  public @Nonnull Class<? extends Component> targetType() {
+  public @NotNull Class<? extends Component> targetType() {
     return JComboBox.class;
   }
 }

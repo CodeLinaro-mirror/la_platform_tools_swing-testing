@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTabbedPane;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -30,7 +30,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTabbedPaneSelectTabTask {
   @RunsInEDT
-  static void setSelectedTab(final @Nonnull JTabbedPane tabbedPane, final int index) {
+  static void setSelectedTab(final @NotNull JTabbedPane tabbedPane, final int index) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

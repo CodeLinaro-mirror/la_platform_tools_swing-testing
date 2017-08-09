@@ -18,8 +18,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JPopupMenu;
 import javax.swing.table.JTableHeader;
 
@@ -45,12 +45,12 @@ public class JTableHeaderFixture extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JTableHeaderFixture(@Nonnull Robot robot, @Nonnull JTableHeader target) {
+  public JTableHeaderFixture(@NotNull Robot robot, @NotNull JTableHeader target) {
     super(JTableHeaderFixture.class, robot, target);
   }
 
   @Override
-  protected @Nonnull JTableHeaderDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JTableHeaderDriver createDriver(@NotNull Robot robot) {
     return new JTableHeaderDriver(robot);
   }
 
@@ -63,7 +63,7 @@ public class JTableHeaderFixture extends
    * @throws IllegalStateException if this fixture's {@code JTableHeader} is not showing on the screen.
    * @throws IndexOutOfBoundsException if the index is out of bounds.
    */
-  public @Nonnull JTableHeaderFixture clickColumn(int index) {
+  public @NotNull JTableHeaderFixture clickColumn(int index) {
     driver().clickColumn(target(), index);
     return this;
   }
@@ -77,7 +77,7 @@ public class JTableHeaderFixture extends
    * @throws IllegalStateException if this fixture's {@code JTableHeader} is not showing on the screen.
    * @throws LocationUnavailableException if a column with a matching name cannot be found.
    */
-  public @Nonnull JTableHeaderFixture clickColumn(@Nullable String columnName) {
+  public @NotNull JTableHeaderFixture clickColumn(@Nullable String columnName) {
     driver().clickColumn(target(), columnName);
     return this;
   }
@@ -94,7 +94,7 @@ public class JTableHeaderFixture extends
    * @throws LocationUnavailableException if a column with a matching name cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTableHeaderFixture clickColumn(@Nonnull Pattern columnNamePattern) {
+  public @NotNull JTableHeaderFixture clickColumn(@NotNull Pattern columnNamePattern) {
     driver().clickColumn(target(), columnNamePattern);
     return this;
   }
@@ -111,7 +111,7 @@ public class JTableHeaderFixture extends
    * @throws IllegalStateException if this fixture's {@code JTableHeader} is not showing on the screen.
    * @throws IndexOutOfBoundsException if the index is out of bounds.
    */
-  public @Nonnull JTableHeaderFixture clickColumn(int index, @Nonnull MouseClickInfo mouseClickInfo) {
+  public @NotNull JTableHeaderFixture clickColumn(int index, @NotNull MouseClickInfo mouseClickInfo) {
     checkNotNull(mouseClickInfo);
     driver().clickColumn(target(), index, mouseClickInfo.button(), mouseClickInfo.times());
     return this;
@@ -129,7 +129,7 @@ public class JTableHeaderFixture extends
    * @throws IllegalStateException if this fixture's {@code JTableHeader} is not showing on the screen.
    * @throws LocationUnavailableException if a column with a matching name cannot be found.
    */
-  public @Nonnull JTableHeaderFixture clickColumn(@Nullable String columnName, @Nonnull MouseClickInfo mouseClickInfo) {
+  public @NotNull JTableHeaderFixture clickColumn(@Nullable String columnName, @NotNull MouseClickInfo mouseClickInfo) {
     checkNotNull(mouseClickInfo);
     driver().clickColumn(target(), columnName, mouseClickInfo.button(), mouseClickInfo.times());
     return this;
@@ -149,8 +149,8 @@ public class JTableHeaderFixture extends
    * @throws LocationUnavailableException if a column with a matching name cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTableHeaderFixture clickColumn(@Nonnull Pattern columnNamePattern,
-      @Nonnull MouseClickInfo mouseClickInfo) {
+  public @NotNull JTableHeaderFixture clickColumn(@NotNull Pattern columnNamePattern,
+      @NotNull MouseClickInfo mouseClickInfo) {
     checkNotNull(mouseClickInfo);
     driver().clickColumn(target(), columnNamePattern, mouseClickInfo.button(), mouseClickInfo.times());
     return this;
@@ -166,7 +166,7 @@ public class JTableHeaderFixture extends
    * @throws IndexOutOfBoundsException if the index is out of bounds.
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(int columnIndex) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(int columnIndex) {
     JPopupMenu popupMenu = driver().showPopupMenu(target(), columnIndex);
     return new JPopupMenuFixture(robot(), popupMenu);
   }
@@ -180,7 +180,7 @@ public class JTableHeaderFixture extends
    * @throws IllegalStateException if this fixture's {@code JTableHeader} is not showing on the screen.
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(@Nullable String columnName) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(@Nullable String columnName) {
     JPopupMenu popupMenu = driver().showPopupMenu(target(), columnName);
     return new JPopupMenuFixture(robot(), popupMenu);
   }
@@ -197,7 +197,7 @@ public class JTableHeaderFixture extends
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    * @since 1.2
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(@Nonnull Pattern columnNamePattern) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(@NotNull Pattern columnNamePattern) {
     JPopupMenu popupMenu = driver().showPopupMenu(target(), columnNamePattern);
     return new JPopupMenuFixture(robot(), popupMenu);
   }

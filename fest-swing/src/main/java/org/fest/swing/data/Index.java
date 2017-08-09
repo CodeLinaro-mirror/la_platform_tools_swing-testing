@@ -16,7 +16,7 @@ package org.fest.swing.data;
 
 import static org.fest.util.Objects.HASH_CODE_PRIME;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * An integer-based index.
@@ -30,7 +30,7 @@ public final class Index {
    * @param value the value of the index to create.
    * @return the created index.
    */
-  public static @Nonnull Index atIndex(int value) {
+  public static @NotNull Index atIndex(int value) {
     return new Index(value);
   }
 

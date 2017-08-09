@@ -21,8 +21,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Component;
 import java.util.List;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.swing.annotation.RunsInEDT;
@@ -48,13 +48,13 @@ public final class FocusOwnerFinder {
   }
 
   @VisibleForTesting
-  static void replaceStrategiesWith(@Nonnull FocusOwnerFinderStrategy... strategies) {
+  static void replaceStrategiesWith(@NotNull FocusOwnerFinderStrategy... strategies) {
     STRATEGIES.clear();
     STRATEGIES.addAll(newArrayList(strategies));
   }
 
   @VisibleForTesting
-  static @Nonnull List<FocusOwnerFinderStrategy> strategies() {
+  static @NotNull List<FocusOwnerFinderStrategy> strategies() {
     return newArrayList(STRATEGIES);
   }
 
@@ -94,7 +94,7 @@ public final class FocusOwnerFinder {
     return null;
   }
 
-  private static @Nullable Component focusOwnerFrom(@Nonnull FocusOwnerFinderStrategy strategy) {
+  private static @Nullable Component focusOwnerFrom(@NotNull FocusOwnerFinderStrategy strategy) {
     try {
       return strategy.focusOwner();
     } catch (Exception e) {

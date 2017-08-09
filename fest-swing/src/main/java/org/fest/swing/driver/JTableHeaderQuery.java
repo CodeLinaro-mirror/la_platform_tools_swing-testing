@@ -2,8 +2,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTable;
 import javax.swing.table.JTableHeader;
 
@@ -19,7 +19,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTableHeaderQuery {
   @RunsInEDT
-  static @Nullable JTableHeader tableHeader(final @Nonnull JTable table) {
+  static @Nullable JTableHeader tableHeader(final @NotNull JTable table) {
     return execute(new GuiQuery<JTableHeader>() {
       @Override
       protected @Nullable JTableHeader executeInEDT() {

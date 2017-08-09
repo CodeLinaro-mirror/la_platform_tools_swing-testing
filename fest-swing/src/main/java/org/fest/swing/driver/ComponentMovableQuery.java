@@ -18,7 +18,7 @@ import java.awt.Component;
 import java.awt.Dialog;
 import java.awt.Frame;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JInternalFrame;
 
 import org.fest.swing.annotation.RunsInCurrentThread;

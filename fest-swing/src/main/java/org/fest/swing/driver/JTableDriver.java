@@ -42,9 +42,8 @@ import java.awt.Font;
 import java.awt.Point;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JPopupMenu;
 import javax.swing.JTable;
 import javax.swing.table.JTableHeader;
@@ -99,7 +98,7 @@ public class JTableDriver extends JComponentDriver {
    *
    * @param robot the robot to use to simulate user events.
    */
-  public JTableDriver(@Nonnull Robot robot) {
+  public JTableDriver(@NotNull Robot robot) {
     super(robot);
     replaceCellReader(new BasicJTableCellReader());
     replaceCellWriter(new BasicJTableCellWriter(robot));
@@ -112,7 +111,7 @@ public class JTableDriver extends JComponentDriver {
    * @return the {@code JTableHeader} of the given {@code JTable}.
    */
   @RunsInEDT
-  public @Nullable JTableHeader tableHeaderOf(@Nonnull JTable table) {
+  public @Nullable JTableHeader tableHeaderOf(@NotNull JTable table) {
     return tableHeader(table);
   }
 
@@ -125,13 +124,13 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellReader(JTableCellReader)
    */
   @RunsInEDT
-  public @Nullable String selectionValue(@Nonnull JTable table) {
+  public @Nullable String selectionValue(@NotNull JTable table) {
     return selectionValue(table, cellReader());
   }
 
   @RunsInEDT
-  private static @Nullable String selectionValue(final @Nonnull JTable table,
-      final @Nonnull JTableCellReader cellReader) {
+  private static @Nullable String selectionValue(final @NotNull JTable table,
+      final @NotNull JTableCellReader cellReader) {
     return execute(new GuiQuery<String>() {
       @Override
       protected String executeInEDT() {
@@ -154,7 +153,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws ActionFailedException if a matching cell could not be found.
    */
   @RunsInEDT
-  public @Nonnull TableCell cell(@Nonnull JTable table, @Nonnull TableCellFinder cellFinder) {
+  public @NotNull TableCell cell(@NotNull JTable table, @NotNull TableCellFinder cellFinder) {
     checkNotNull(cellFinder);
     TableCell cell = cellFinder.findCell(table, cellReader());
     checkCellIndicesInBounds(table, cell);
@@ -170,7 +169,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws ActionFailedException if a cell with a matching value cannot be found.
    */
   @RunsInEDT
-  public @Nonnull TableCell cell(@Nonnull JTable table, @Nullable String value) {
+  public @NotNull TableCell cell(@NotNull JTable table, @Nullable String value) {
     return cellWithValue(table, new StringTextMatcher(value), cellReader());
   }
 
@@ -185,7 +184,7 @@ public class JTableDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public @Nonnull TableCell cell(@Nonnull JTable table, @Nonnull Pattern pattern) {
+  public @NotNull TableCell cell(@NotNull JTable table, @NotNull Pattern pattern) {
     return cellWithValue(table, new PatternTextMatcher(pattern), cellReader());
   }
 
@@ -201,14 +200,14 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellReader(JTableCellReader)
    */
   @RunsInEDT
-  public @Nullable String value(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public @Nullable String value(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     return cellValue(table, cell, cellReader());
   }
 
   @RunsInEDT
-  private static @Nullable String cellValue(final @Nonnull JTable table, final @Nonnull TableCell cell,
-      final @Nonnull JTableCellReader cellReader) {
+  private static @Nullable String cellValue(final @NotNull JTable table, final @NotNull TableCell cell,
+      final @NotNull JTableCellReader cellReader) {
     return execute(new GuiQuery<String>() {
       @Override
       protected String executeInEDT() {
@@ -230,13 +229,13 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellReader(JTableCellReader)
    */
   @RunsInEDT
-  public @Nullable String value(@Nonnull JTable table, int row, int column) {
+  public @Nullable String value(@NotNull JTable table, int row, int column) {
     return cellValue(table, row, column, cellReader());
   }
 
   @RunsInEDT
-  private static @Nullable String cellValue(final @Nonnull JTable table, final int row, final int column,
-      final @Nonnull JTableCellReader cellReader) {
+  private static @Nullable String cellValue(final @NotNull JTable table, final int row, final int column,
+      final @NotNull JTableCellReader cellReader) {
     return execute(new GuiQuery<String>() {
       @Override
       protected String executeInEDT() {
@@ -256,14 +255,14 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public @Nullable Font font(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public @Nullable Font font(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     return cellFont(table, cell, cellReader());
   }
 
   @RunsInEDT
-  private static @Nullable Font cellFont(final @Nonnull JTable table, final @Nonnull TableCell cell,
-      final @Nonnull JTableCellReader cellReader) {
+  private static @Nullable Font cellFont(final @NotNull JTable table, final @NotNull TableCell cell,
+      final @NotNull JTableCellReader cellReader) {
     return execute(new GuiQuery<Font>() {
       @Override
       protected Font executeInEDT() {
@@ -283,14 +282,14 @@ public class JTableDriver extends JComponentDriver {
    * @throws ActionFailedException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public Color background(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public Color background(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     return cellBackground(table, cell, cellReader());
   }
 
   @RunsInEDT
-  private static @Nullable Color cellBackground(final @Nonnull JTable table, final @Nonnull TableCell cell,
-      final @Nonnull JTableCellReader cellReader) {
+  private static @Nullable Color cellBackground(final @NotNull JTable table, final @NotNull TableCell cell,
+      final @NotNull JTableCellReader cellReader) {
     return execute(new GuiQuery<Color>() {
       @Override
       protected Color executeInEDT() {
@@ -310,14 +309,14 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public @Nullable Color foreground(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public @Nullable Color foreground(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     return cellForeground(table, cell, cellReader());
   }
 
   @RunsInEDT
-  private static @Nullable Color cellForeground(final @Nonnull JTable table, final @Nonnull TableCell cell,
-      final @Nonnull JTableCellReader cellReader) {
+  private static @Nullable Color cellForeground(final @NotNull JTable table, final @NotNull TableCell cell,
+      final @NotNull JTableCellReader cellReader) {
     return execute(new GuiQuery<Color>() {
       @Override
       protected Color executeInEDT() {
@@ -339,7 +338,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws NullPointerException if any element in {@code cells} is {@code null}.
    * @throws IndexOutOfBoundsException if any of the indices of any of the {@code cells} are out of bounds.
    */
-  public void selectCells(final @Nonnull JTable table, final @Nonnull TableCell[] cells) {
+  public void selectCells(final @NotNull JTable table, final @NotNull TableCell[] cells) {
     checkNotNullOrEmpty(cells);
     new MultipleSelectionTemplate(robot) {
       @Override
@@ -361,12 +360,12 @@ public class JTableDriver extends JComponentDriver {
    * @throws AssertionError is the {@code JTable} has a selection.
    */
   @RunsInEDT
-  public void requireNoSelection(@Nonnull JTable table) {
+  public void requireNoSelection(@NotNull JTable table) {
     assertNoSelection(table);
   }
 
   @RunsInEDT
-  private static void assertNoSelection(final @Nonnull JTable table) {
+  private static void assertNoSelection(final @NotNull JTable table) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -392,7 +391,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public void selectCell(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void selectCell(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     selectCell(table, cell.row, cell.column);
   }
@@ -410,8 +409,8 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public void click(@Nonnull JTable table, @Nonnull TableCell cell, @Nonnull MouseButton mouseButton,
-      @Nonnegative int times) {
+  public void click(@NotNull JTable table, @NotNull TableCell cell, @NotNull MouseButton mouseButton,
+      int times) {
     if (times <= 0) {
       throw new IllegalArgumentException("The number of times to click a cell should be greater than zero");
     }
@@ -430,7 +429,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public void drag(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void drag(@NotNull JTable table, @NotNull TableCell cell) {
     Point pointAtCell = scrollToPointAtCell(table, cell, location());
     drag(table, pointAtCell);
   }
@@ -446,7 +445,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public void drop(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void drop(@NotNull JTable table, @NotNull TableCell cell) {
     Point pointAtCell = scrollToPointAtCell(table, cell, location());
     drop(table, pointAtCell);
   }
@@ -463,14 +462,14 @@ public class JTableDriver extends JComponentDriver {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @RunsInEDT
-  public @Nonnull JPopupMenu showPopupMenuAt(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public @NotNull JPopupMenu showPopupMenuAt(@NotNull JTable table, @NotNull TableCell cell) {
     Point pointAtCell = scrollToPointAtCell(table, cell, location());
     return robot.showPopupMenu(table, pointAtCell);
   }
 
   @RunsInEDT
-  private static @Nonnull Point scrollToPointAtCell(final @Nonnull JTable table, final @Nonnull TableCell cell,
-      final @Nonnull JTableLocation location) {
+  private static @NotNull Point scrollToPointAtCell(final @NotNull JTable table, final @NotNull TableCell cell,
+      final @NotNull JTableLocation location) {
     checkNotNull(cell);
     Point result = execute(new GuiQuery<Point>() {
       @Override
@@ -483,7 +482,7 @@ public class JTableDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static void scrollToCell(@Nonnull JTable table, @Nonnull TableCell cell, @Nonnull JTableLocation location) {
+  private static void scrollToCell(@NotNull JTable table, @NotNull TableCell cell, @NotNull JTableLocation location) {
     checkEnabledAndShowing(table);
     JTableCellPreconditions.checkCellIndicesInBounds(table, cell);
     table.scrollRectToVisible(location.cellBounds(table, cell));
@@ -499,13 +498,13 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public @Nonnull Point pointAt(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public @NotNull Point pointAt(@NotNull JTable table, @NotNull TableCell cell) {
     return pointAtCell(table, cell, location());
   }
 
   @RunsInEDT
-  private static @Nonnull Point pointAtCell(final @Nonnull JTable table, final @Nonnull TableCell cell,
-      final @Nonnull JTableLocation location) {
+  private static @NotNull Point pointAtCell(final @NotNull JTable table, final @NotNull TableCell cell,
+      final @NotNull JTableLocation location) {
     Point result = execute(new GuiQuery<Point>() {
       @Override
       protected Point executeInEDT() {
@@ -526,14 +525,14 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellReader(JTableCellReader)
    */
   @RunsInEDT
-  public void requireContents(@Nonnull JTable table, @Nonnull String[][] contents) {
+  public void requireContents(@NotNull JTable table, @NotNull String[][] contents) {
     String[][] actual = contents(table);
     if (!equal(actual, contents)) {
       failNotEqual(actual, contents, propertyName(table, CONTENTS_PROPERTY));
     }
   }
 
-  private static void failNotEqual(@Nonnull String[][] actual, @Nonnull String[][] expected,
+  private static void failNotEqual(@NotNull String[][] actual, @NotNull String[][] expected,
       @Nullable Description description) {
     String descriptionValue = description != null ? description.value() : null;
     String message = descriptionValue == null ? "" : String.format("[%s] ", descriptionValue);
@@ -549,7 +548,7 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellReader(JTableCellReader)
    */
   @RunsInEDT
-  public @Nonnull String[][] contents(@Nonnull JTable table) {
+  public @NotNull String[][] contents(@NotNull JTable table) {
     return tableContents(table, cellReader());
   }
 
@@ -564,7 +563,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws AssertionError if the value of the given cell does not match the given value.
    */
   @RunsInEDT
-  public void requireCellValue(@Nonnull JTable table, @Nonnull TableCell cell, @Nullable String value) {
+  public void requireCellValue(@NotNull JTable table, @NotNull TableCell cell, @Nullable String value) {
     verifyThat(value(table, cell)).as(cellValueProperty(table, cell)).isEqualOrMatches(value);
   }
 
@@ -581,12 +580,12 @@ public class JTableDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireCellValue(@Nonnull JTable table, @Nonnull TableCell cell, @Nonnull Pattern pattern) {
+  public void requireCellValue(@NotNull JTable table, @NotNull TableCell cell, @NotNull Pattern pattern) {
     verifyThat(value(table, cell)).as(cellValueProperty(table, cell)).matches(pattern);
   }
 
   @RunsInEDT
-  private @Nonnull Description cellValueProperty(@Nonnull JTable table, @Nonnull TableCell cell) {
+  private @NotNull Description cellValueProperty(@NotNull JTable table, @NotNull TableCell cell) {
     return cellProperty(table, concat(VALUE_PROPERTY, " ", cell));
   }
 
@@ -605,7 +604,7 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellWriter(JTableCellWriter)
    */
   @RunsInEDT
-  public void enterValueInCell(@Nonnull JTable table, @Nonnull TableCell cell, @Nonnull String value) {
+  public void enterValueInCell(@NotNull JTable table, @NotNull TableCell cell, @NotNull String value) {
     checkNotNull(cell);
     cellWriter.enterValue(table, cell.row, cell.column, value);
   }
@@ -620,7 +619,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws AssertionError if the given table cell is not editable.
    */
   @RunsInEDT
-  public void requireEditable(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void requireEditable(@NotNull JTable table, @NotNull TableCell cell) {
     requireEditableEqualTo(table, cell, true);
   }
 
@@ -634,12 +633,12 @@ public class JTableDriver extends JComponentDriver {
    * @throws AssertionError if the given table cell is editable.
    */
   @RunsInEDT
-  public void requireNotEditable(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void requireNotEditable(@NotNull JTable table, @NotNull TableCell cell) {
     requireEditableEqualTo(table, cell, false);
   }
 
   @RunsInEDT
-  private static void requireEditableEqualTo(final @Nonnull JTable table, final @Nonnull TableCell cell,
+  private static void requireEditableEqualTo(final @NotNull JTable table, final @NotNull TableCell cell,
       boolean editable) {
     checkNotNull(cell);
     boolean cellEditable = checkNotNull(execute(new GuiQuery<Boolean>() {
@@ -652,7 +651,7 @@ public class JTableDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static @Nonnull Description cellProperty(@Nonnull JTable table, @Nonnull String propertyName) {
+  private static @NotNull Description cellProperty(@NotNull JTable table, @NotNull String propertyName) {
     return propertyName(table, propertyName);
   }
 
@@ -668,7 +667,7 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellWriter(JTableCellWriter)
    */
   @RunsInEDT
-  public Component cellEditor(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public Component cellEditor(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     return cellWriter.editorForCell(table, cell.row, cell.column);
   }
@@ -688,7 +687,7 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellWriter(JTableCellWriter)
    */
   @RunsInEDT
-  public void startCellEditing(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void startCellEditing(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     cellWriter.startCellEditing(table, cell.row, cell.column);
   }
@@ -708,7 +707,7 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellWriter(JTableCellWriter)
    */
   @RunsInEDT
-  public void stopCellEditing(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void stopCellEditing(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     cellWriter.stopCellEditing(table, cell.row, cell.column);
   }
@@ -728,7 +727,7 @@ public class JTableDriver extends JComponentDriver {
    * @see #replaceCellWriter(JTableCellWriter)
    */
   @RunsInEDT
-  public void cancelCellEditing(@Nonnull JTable table, @Nonnull TableCell cell) {
+  public void cancelCellEditing(@NotNull JTable table, @NotNull TableCell cell) {
     checkNotNull(cell);
     cellWriter.cancelCellEditing(table, cell.row, cell.column);
   }
@@ -742,7 +741,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws IndexOutOfBoundsException if any of the indices (row and column) is out of bounds.
    */
   @RunsInEDT
-  public void checkCellIndicesInBounds(final @Nonnull JTable table, final @Nonnull TableCell cell) {
+  public void checkCellIndicesInBounds(final @NotNull JTable table, final @NotNull TableCell cell) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -758,7 +757,7 @@ public class JTableDriver extends JComponentDriver {
    * @param newCellReader the new {@code JTableCellValueReader} to use.
    * @throws NullPointerException if {@code newCellReader} is {@code null}.
    */
-  public void replaceCellReader(@Nonnull JTableCellReader newCellReader) {
+  public void replaceCellReader(@NotNull JTableCellReader newCellReader) {
     cellReader = checkNotNull(newCellReader);
   }
 
@@ -780,7 +779,7 @@ public class JTableDriver extends JComponentDriver {
    * @see JTable#getRowCount()
    */
   @RunsInEDT
-  public int rowCountOf(@Nonnull JTable table) {
+  public int rowCountOf(@NotNull JTable table) {
     return JTableRowCountQuery.rowCountOf(table);
   }
 
@@ -793,12 +792,12 @@ public class JTableDriver extends JComponentDriver {
    * @throws ActionFailedException if a column with a matching id could not be found.
    */
   @RunsInEDT
-  public int columnIndex(@Nonnull JTable table, @Nonnull Object columnId) {
+  public int columnIndex(@NotNull JTable table, @NotNull Object columnId) {
     return findColumnIndex(table, columnId);
   }
 
   @RunsInEDT
-  private static int findColumnIndex(final @Nonnull JTable table, final @Nonnull Object columnId) {
+  private static int findColumnIndex(final @NotNull JTable table, final @NotNull Object columnId) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected Integer executeInEDT() {
@@ -812,7 +811,7 @@ public class JTableDriver extends JComponentDriver {
     return checkNotNull(result);
   }
 
-  private static @Nonnull ActionFailedException failColumnIndexNotFound(@Nonnull Object columnId) {
+  private static @NotNull ActionFailedException failColumnIndexNotFound(@NotNull Object columnId) {
     throw actionFailure(String.format("Unable to find a column with id '%s'", columnId.toString()));
   }
 
@@ -824,7 +823,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws AssertionError if the given {@code JTable} does not have the given number of rows.
    */
   @RunsInEDT
-  public void requireRowCount(@Nonnull JTable table, int rowCount) {
+  public void requireRowCount(@NotNull JTable table, int rowCount) {
     assertThat(rowCountOf(table)).as(propertyName(table, "rowCount")).isEqualTo(rowCount);
   }
 
@@ -836,7 +835,7 @@ public class JTableDriver extends JComponentDriver {
    * @throws AssertionError if the given {@code JTable} does not have the given number of columns.
    */
   @RunsInEDT
-  public void requireColumnCount(@Nonnull JTable table, int columnCount) {
+  public void requireColumnCount(@NotNull JTable table, int columnCount) {
     assertThat(columnCountOf(table)).as(propertyName(table, "columnCount")).isEqualTo(columnCount);
   }
 
@@ -854,7 +853,7 @@ public class JTableDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void selectRows(final @Nonnull JTable table, final @Nonnull int... rows) {
+  public void selectRows(final @NotNull JTable table, final @NotNull int... rows) {
     checkNotNullOrEmpty(rows);
     new MultipleSelectionTemplate(robot) {
       @Override
@@ -870,7 +869,7 @@ public class JTableDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private void selectCell(@Nonnull JTable table, int row, int column) {
+  private void selectCell(@NotNull JTable table, int row, int column) {
     Pair<Boolean, Point> cellSelectionInfo = cellSelectionInfo(table, row, column, location);
     if (cellSelectionInfo.first) {
       return; // cell already selected
@@ -879,8 +878,8 @@ public class JTableDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static @Nonnull Pair<Boolean, Point> cellSelectionInfo(final @Nonnull JTable table, final int row, final int column,
-      final @Nonnull JTableLocation location) {
+  private static @NotNull Pair<Boolean, Point> cellSelectionInfo(final @NotNull JTable table, final int row, final int column,
+      final @NotNull JTableLocation location) {
     Pair<Boolean, Point> result = execute(new GuiQuery<Pair<Boolean, Point>>() {
       @Override
       protected Pair<Boolean, Point> executeInEDT() {
@@ -896,8 +895,8 @@ public class JTableDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static void scrollToCell(final @Nonnull JTable table, final int row, final int column,
-      final @Nonnull JTableLocation location) {
+  private static void scrollToCell(final @NotNull JTable table, final int row, final int column,
+      final @NotNull JTableLocation location) {
     checkEnabledAndShowing(table);
     JTableCellPreconditions.checkCellIndicesInBounds(table, row, column);
     table.scrollRectToVisible(location.cellBounds(table, row, column));
@@ -913,13 +912,13 @@ public class JTableDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireSelectedRows(@Nonnull JTable table, @Nonnull int... rows) {
+  public void requireSelectedRows(@NotNull JTable table, @NotNull int... rows) {
     int[] selectedRows = selectedRowsOf(table);
     assertThat(selectedRows).as(propertyName(table, SELECTED_ROWS_PROPERTY)).contains(rows);
   }
 
   @RunsInEDT
-  private static @Nonnull int[] selectedRowsOf(final @Nonnull JTable table) {
+  private static @NotNull int[] selectedRowsOf(final @NotNull JTable table) {
     int[] result = execute(new GuiQuery<int[]>() {
       @Override
       protected int[] executeInEDT() {
@@ -930,11 +929,11 @@ public class JTableDriver extends JComponentDriver {
   }
 
   @VisibleForTesting
-  @Nonnull JTableCellReader cellReader() {
+  @NotNull JTableCellReader cellReader() {
     return cellReader;
   }
 
-  private @Nonnull JTableLocation location() {
+  private @NotNull JTableLocation location() {
     return location;
   }
 }

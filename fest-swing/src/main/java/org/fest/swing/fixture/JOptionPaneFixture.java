@@ -18,8 +18,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.core.Robot;
@@ -40,11 +40,11 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @throws ComponentLookupException if a showing {@code JOptionPane} could not be found.
    * @throws ComponentLookupException if more than one showing {@code JOptionPane} is found.
    */
-  public JOptionPaneFixture(@Nonnull Robot robot) {
+  public JOptionPaneFixture(@NotNull Robot robot) {
     this(robot, findShowingOptionPane(robot));
   }
 
-  private static @Nonnull JOptionPane findShowingOptionPane(@Nonnull Robot robot) {
+  private static @NotNull JOptionPane findShowingOptionPane(@NotNull Robot robot) {
     checkNotNull(robot);
     return robot.finder().findByType(JOptionPane.class, true);
   }
@@ -57,12 +57,12 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws IllegalArgumentException if {@code target} is {@code null}.
    */
-  public JOptionPaneFixture(@Nonnull Robot robot, @Nonnull JOptionPane target) {
+  public JOptionPaneFixture(@NotNull Robot robot, @NotNull JOptionPane target) {
     super(JOptionPaneFixture.class, robot, target);
   }
 
   @Override
-  protected @Nonnull JOptionPaneDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JOptionPaneDriver createDriver(@NotNull Robot robot) {
     return new JOptionPaneDriver(robot);
   }
 
@@ -81,7 +81,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @return a fixture wrapping the "OK" button.
    * @throws ComponentLookupException if the a "OK" button cannot be found.
    */
-  public @Nonnull JButtonFixture okButton() {
+  public @NotNull JButtonFixture okButton() {
     return new JButtonFixture(robot(), driver().okButton(target()));
   }
 
@@ -92,7 +92,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @return a fixture wrapping the "Cancel" button.
    * @throws ComponentLookupException if the a "Cancel" button cannot be found.
    */
-  public @Nonnull JButtonFixture cancelButton() {
+  public @NotNull JButtonFixture cancelButton() {
     return new JButtonFixture(robot(), driver().cancelButton(target()));
   }
 
@@ -103,7 +103,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @return a fixture wrapping the "Yes" button.
    * @throws ComponentLookupException if the a "Yes" button cannot be found.
    */
-  public @Nonnull JButtonFixture yesButton() {
+  public @NotNull JButtonFixture yesButton() {
     return new JButtonFixture(robot(), driver().yesButton(target()));
   }
 
@@ -114,7 +114,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @return a fixture wrapping the "No" button.
    * @throws ComponentLookupException if the a "No" button cannot be found.
    */
-  public @Nonnull JButtonFixture noButton() {
+  public @NotNull JButtonFixture noButton() {
     return new JButtonFixture(robot(), driver().noButton(target()));
   }
 
@@ -125,7 +125,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @return a fixture wrapping a button matching the given text.
    * @throws ComponentLookupException if the a button with the given text cannot be found.
    */
-  public @Nonnull JButtonFixture buttonWithText(@Nullable String text) {
+  public @NotNull JButtonFixture buttonWithText(@Nullable String text) {
     return new JButtonFixture(robot(), driver().buttonWithText(target(), text));
   }
 
@@ -138,7 +138,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @throws ComponentLookupException if the a button with the given text cannot be found.
    * @since 1.2
    */
-  public @Nonnull JButtonFixture buttonWithText(@Nonnull Pattern pattern) {
+  public @NotNull JButtonFixture buttonWithText(@NotNull Pattern pattern) {
     return new JButtonFixture(robot(), driver().buttonWithText(target(), pattern));
   }
 
@@ -147,7 +147,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    *
    * @return this fixture.
    */
-  public @Nonnull JOptionPaneFixture requireErrorMessage() {
+  public @NotNull JOptionPaneFixture requireErrorMessage() {
     driver().requireErrorMessage(target());
     return this;
   }
@@ -157,7 +157,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    *
    * @return this fixture.
    */
-  public @Nonnull JOptionPaneFixture requireInformationMessage() {
+  public @NotNull JOptionPaneFixture requireInformationMessage() {
     driver().requireInformationMessage(target());
     return this;
   }
@@ -167,7 +167,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    *
    * @return this fixture.
    */
-  public @Nonnull JOptionPaneFixture requireWarningMessage() {
+  public @NotNull JOptionPaneFixture requireWarningMessage() {
     driver().requireWarningMessage(target());
     return this;
   }
@@ -177,7 +177,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    *
    * @return this fixture.
    */
-  public @Nonnull JOptionPaneFixture requireQuestionMessage() {
+  public @NotNull JOptionPaneFixture requireQuestionMessage() {
     driver().requireQuestionMessage(target());
     return this;
   }
@@ -187,7 +187,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    *
    * @return this fixture.
    */
-  public @Nonnull JOptionPaneFixture requirePlainMessage() {
+  public @NotNull JOptionPaneFixture requirePlainMessage() {
     driver().requirePlainMessage(target());
     return this;
   }
@@ -199,7 +199,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code JOptionPaneFixture} does not have the given title.
    */
-  public @Nonnull JOptionPaneFixture requireTitle(@Nullable String title) {
+  public @NotNull JOptionPaneFixture requireTitle(@Nullable String title) {
     driver().requireTitle(target(), title);
     return this;
   }
@@ -213,7 +213,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @throws AssertionError if this fixture's {@code JOptionPaneFixture} does not have the given title.
    * @since 1.2
    */
-  public @Nonnull JOptionPaneFixture requireTitle(@Nonnull Pattern pattern) {
+  public @NotNull JOptionPaneFixture requireTitle(@NotNull Pattern pattern) {
     driver().requireTitle(target(), pattern);
     return this;
   }
@@ -226,7 +226,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @throws AssertionError if the message in this fixture's {@code JOptionPaneFixture} is not equal to or does not
    *           match the given message.
    */
-  public @Nonnull JOptionPaneFixture requireMessage(@Nullable Object message) {
+  public @NotNull JOptionPaneFixture requireMessage(@Nullable Object message) {
     driver().requireMessage(target(), message);
     return this;
   }
@@ -243,7 +243,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    *           expression pattern.
    * @since 1.2
    */
-  public @Nonnull JOptionPaneFixture requireMessage(@Nonnull Pattern pattern) {
+  public @NotNull JOptionPaneFixture requireMessage(@NotNull Pattern pattern) {
     driver().requireMessage(target(), pattern);
     return this;
   }
@@ -255,7 +255,7 @@ public class JOptionPaneFixture extends AbstractContainerFixture<JOptionPaneFixt
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code JOptionPaneFixture} does not have the given options.
    */
-  public @Nonnull JOptionPaneFixture requireOptions(@Nonnull Object[] options) {
+  public @NotNull JOptionPaneFixture requireOptions(@NotNull Object[] options) {
     driver().requireOptions(target(), options);
     return this;
   }

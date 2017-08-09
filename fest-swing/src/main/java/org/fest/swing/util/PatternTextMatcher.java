@@ -22,8 +22,8 @@ import static org.fest.util.Strings.quote;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Matches text to a group of {@code String} values. Matching is perform by equality or by regular expression matching.
@@ -40,7 +40,7 @@ public class PatternTextMatcher implements TextMatcher {
    * @throws NullPointerException if the array of patterns is {@code null}.
    * @throws IllegalArgumentException if the array of patterns is empty.
    */
-  public PatternTextMatcher(@Nonnull Pattern... patterns) {
+  public PatternTextMatcher(@NotNull Pattern... patterns) {
     this.patterns = checkNotNullOrEmpty(patterns);
   }
 
@@ -66,7 +66,7 @@ public class PatternTextMatcher implements TextMatcher {
    *         pattern.
    */
   @Override
-  public @Nonnull String description() {
+  public @NotNull String description() {
     return patterns.length == 1 ? "pattern" : "patterns";
   }
 
@@ -74,7 +74,7 @@ public class PatternTextMatcher implements TextMatcher {
    * @return the regular expression patterns in this matcher, formatted as a single {@code String}.
    */
   @Override
-  public @Nonnull String formattedValues() {
+  public @NotNull String formattedValues() {
     if (patterns.length == 1) {
       return checkNotNull(quote(patterns[0].pattern()));
     }

@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JPopupMenu;
 import javax.swing.JTree;
 
@@ -74,7 +74,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JTreeFixture(@Nonnull Robot robot, @Nonnull JTree target) {
+  public JTreeFixture(@NotNull Robot robot, @NotNull JTree target) {
     super(JTreeFixture.class, robot, target);
   }
 
@@ -87,12 +87,12 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws ComponentLookupException if a matching {@code JTree} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JTree} is found.
    */
-  public JTreeFixture(@Nonnull Robot robot, @Nullable String treeName) {
+  public JTreeFixture(@NotNull Robot robot, @Nullable String treeName) {
     super(JTreeFixture.class, robot, treeName, JTree.class);
   }
 
   @Override
-  protected @Nonnull JTreeDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JTreeDriver createDriver(@NotNull Robot robot) {
     return new JTreeDriver(robot);
   }
 
@@ -108,7 +108,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture clickRow(int row) {
+  public @NotNull JTreeFixture clickRow(int row) {
     driver().clickRow(target(), row);
     return this;
   }
@@ -127,7 +127,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture clickRow(int row, @Nonnull MouseButton button) {
+  public @NotNull JTreeFixture clickRow(int row, @NotNull MouseButton button) {
     driver().clickRow(target(), row, button);
     return this;
   }
@@ -146,7 +146,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture clickRow(int row, @Nonnull MouseClickInfo mouseClickInfo) {
+  public @NotNull JTreeFixture clickRow(int row, @NotNull MouseClickInfo mouseClickInfo) {
     driver().clickRow(target(), row, mouseClickInfo);
     return this;
   }
@@ -160,7 +160,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws IllegalStateException if this fixture's {@code JTree} is not showing on the screen.
    * @throws LocationUnavailableException if the given path cannot be found.
    */
-  public @Nonnull JTreeFixture clickPath(@Nonnull String path) {
+  public @NotNull JTreeFixture clickPath(@NotNull String path) {
     driver().clickPath(target(), path);
     return this;
   }
@@ -177,7 +177,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if the given path cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture clickPath(@Nonnull String path, @Nonnull MouseButton button) {
+  public @NotNull JTreeFixture clickPath(@NotNull String path, @NotNull MouseButton button) {
     driver().clickPath(target(), path, button);
     return this;
   }
@@ -194,7 +194,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if the given path cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture clickPath(@Nonnull String path, @Nonnull MouseClickInfo mouseClickInfo) {
+  public @NotNull JTreeFixture clickPath(@NotNull String path, @NotNull MouseClickInfo mouseClickInfo) {
     driver().clickPath(target(), path, mouseClickInfo);
     return this;
   }
@@ -211,7 +211,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture doubleClickRow(int row) {
+  public @NotNull JTreeFixture doubleClickRow(int row) {
     driver().doubleClickRow(target(), row);
     return this;
   }
@@ -226,7 +226,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if the given path cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture doubleClickPath(@Nonnull String path) {
+  public @NotNull JTreeFixture doubleClickPath(@NotNull String path) {
     driver().doubleClickPath(target(), path);
     return this;
   }
@@ -243,7 +243,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture rightClickRow(int row) {
+  public @NotNull JTreeFixture rightClickRow(int row) {
     driver().rightClickRow(target(), row);
     return this;
   }
@@ -258,7 +258,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if the given path cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture rightClickPath(@Nonnull String path) {
+  public @NotNull JTreeFixture rightClickPath(@NotNull String path) {
     driver().rightClickPath(target(), path);
     return this;
   }
@@ -274,7 +274,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    *           visible rows in the {@code JTree}.
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    */
-  public @Nonnull JTreeFixture drag(int row) {
+  public @NotNull JTreeFixture drag(int row) {
     driver().drag(target(), row);
     return this;
   }
@@ -291,7 +291,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    * @throws ActionFailedException if there is no drag action in effect.
    */
-  public @Nonnull JTreeFixture drop(int row) {
+  public @NotNull JTreeFixture drop(int row) {
     driver().drop(target(), row);
     return this;
   }
@@ -305,7 +305,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws IllegalStateException if this fixture's {@code JTree} is not showing on the screen.
    * @throws LocationUnavailableException if the given path cannot be found.
    */
-  public @Nonnull JTreeFixture drag(@Nonnull String path) {
+  public @NotNull JTreeFixture drag(@NotNull String path) {
     driver().drag(target(), path);
     return this;
   }
@@ -320,7 +320,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if the given path cannot be found.
    * @throws ActionFailedException if there is no drag action in effect.
    */
-  public @Nonnull JTreeFixture drop(@Nonnull String path) {
+  public @NotNull JTreeFixture drop(@NotNull String path) {
     driver().drop(target(), path);
     return this;
   }
@@ -336,7 +336,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    *           visible rows in the {@code JTree}.
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    */
-  public @Nonnull JTreeFixture selectRow(int row) {
+  public @NotNull JTreeFixture selectRow(int row) {
     driver().selectRow(target(), row);
     return this;
   }
@@ -354,7 +354,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    *           visible rows in the {@code JTree}.
    * @throws LocationUnavailableException if a tree path for any of the given rows cannot be found.
    */
-  public @Nonnull JTreeFixture selectRows(@Nonnull int... rows) {
+  public @NotNull JTreeFixture selectRows(@NotNull int... rows) {
     driver().selectRows(target(), rows);
     return this;
   }
@@ -369,7 +369,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws IllegalStateException if this fixture's {@code JTree} is not showing on the screen.
    * @throws LocationUnavailableException if the given path cannot be found.
    */
-  public @Nonnull JTreeFixture selectPath(@Nonnull String path) {
+  public @NotNull JTreeFixture selectPath(@NotNull String path) {
     driver().selectPath(target(), path);
     return this;
   }
@@ -385,7 +385,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws IllegalStateException if this fixture's {@code JTree} is not showing on the screen.
    * @throws LocationUnavailableException if the any of the given paths cannot be found.
    */
-  public @Nonnull JTreeFixture selectPaths(@Nonnull String... paths) {
+  public @NotNull JTreeFixture selectPaths(@NotNull String... paths) {
     driver().selectPaths(target(), paths);
     return this;
   }
@@ -402,7 +402,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    * @throws ActionFailedException if this method fails to toggle the row.
    */
-  public @Nonnull JTreeFixture toggleRow(int row) {
+  public @NotNull JTreeFixture toggleRow(int row) {
     driver().toggleRow(target(), row);
     return this;
   }
@@ -421,7 +421,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws ActionFailedException if this method fails to expand the row.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture expandRow(int row) {
+  public @NotNull JTreeFixture expandRow(int row) {
     driver().expandRow(target(), row);
     return this;
   }
@@ -439,7 +439,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws ActionFailedException if this method fails to collapse the row.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture collapseRow(int row) {
+  public @NotNull JTreeFixture collapseRow(int row) {
     driver().collapseRow(target(), row);
     return this;
   }
@@ -455,7 +455,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws ActionFailedException if this method fails to expand the path.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture expandPath(@Nonnull String path) {
+  public @NotNull JTreeFixture expandPath(@NotNull String path) {
     driver().expandPath(target(), path);
     return this;
   }
@@ -471,7 +471,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws ActionFailedException if this method fails to collapse the path.
    * @since 1.2
    */
-  public @Nonnull JTreeFixture collapsePath(@Nonnull String path) {
+  public @NotNull JTreeFixture collapsePath(@NotNull String path) {
     driver().collapsePath(target(), path);
     return this;
   }
@@ -488,7 +488,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(int row) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(int row) {
     JPopupMenu popupMenu = driver().showPopupMenu(target(), row);
     return new JPopupMenuFixture(robot(), popupMenu);
   }
@@ -504,7 +504,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    * @throws LocationUnavailableException if the given path cannot be found.
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(@Nonnull String path) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(@NotNull String path) {
     JPopupMenu popupMenu = driver().showPopupMenu(target(), path);
     return new JPopupMenuFixture(robot(), popupMenu);
   }
@@ -516,7 +516,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws AssertionError if this fixture's {@code JTree} is not editable.
    */
   @Override
-  public @Nonnull JTreeFixture requireEditable() {
+  public @NotNull JTreeFixture requireEditable() {
     driver().requireEditable(target());
     return this;
   }
@@ -528,7 +528,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws AssertionError if this fixture's {@code JTree} is editable.
    */
   @Override
-  public @Nonnull JTreeFixture requireNotEditable() {
+  public @NotNull JTreeFixture requireNotEditable() {
     driver().requireNotEditable(target());
     return this;
   }
@@ -541,7 +541,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws AssertionError if this fixture's {@code JTree} selection is not equal to the given rows.
    * @return this fixture.
    */
-  public @Nonnull JTreeFixture requireSelection(@Nonnull int... rows) {
+  public @NotNull JTreeFixture requireSelection(@NotNull int... rows) {
     driver().requireSelection(target(), rows);
     return this;
   }
@@ -555,7 +555,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if any of the given path cannot be found.
    * @throws AssertionError if this fixture's {@code JTree} selection is not equal to the given paths.
    */
-  public @Nonnull JTreeFixture requireSelection(@Nonnull String... paths) {
+  public @NotNull JTreeFixture requireSelection(@NotNull String... paths) {
     driver().requireSelection(target(), paths);
     return this;
   }
@@ -566,7 +566,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code JTree} has a selection.
    */
-  public @Nonnull JTreeFixture requireNoSelection() {
+  public @NotNull JTreeFixture requireNoSelection() {
     driver().requireNoSelection(target());
     return this;
   }
@@ -585,7 +585,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @return this fixture.
    * @throws NullPointerException if the given separator is {@code null}.
    */
-  public @Nonnull JTreeFixture replaceSeparator(@Nonnull String separator) {
+  public @NotNull JTreeFixture replaceSeparator(@NotNull String separator) {
     driver().replaceSeparator(separator);
     return this;
   }
@@ -598,7 +598,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws NullPointerException if {@code cellReader} is {@code null}.
    * @return this fixture.
    */
-  public @Nonnull JTreeFixture replaceCellReader(@Nonnull JTreeCellReader cellReader) {
+  public @NotNull JTreeFixture replaceCellReader(@NotNull JTreeCellReader cellReader) {
     driver().replaceCellReader(cellReader);
     return this;
   }
@@ -612,7 +612,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    *           visible rows in the {@code JTree}.
    * @since 1.2
    */
-  public @Nonnull JTreeRowFixture node(int row) {
+  public @NotNull JTreeRowFixture node(int row) {
     driver().checkRowInBounds(target(), row);
     return new JTreeRowFixture(this, row);
   }
@@ -625,7 +625,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if the given path cannot be found.
    * @since 1.2
    */
-  public @Nonnull JTreePathFixture node(@Nonnull String path) {
+  public @NotNull JTreePathFixture node(@NotNull String path) {
     driver().checkPathExists(target(), path);
     return new JTreePathFixture(this, path);
   }
@@ -652,7 +652,7 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    * @throws LocationUnavailableException if the given path cannot be found.
    * @since 1.2
    */
-  public @Nullable String valueAt(@Nonnull String path) {
+  public @Nullable String valueAt(@NotNull String path) {
     return driver().nodeValue(target(), path);
   }
 }

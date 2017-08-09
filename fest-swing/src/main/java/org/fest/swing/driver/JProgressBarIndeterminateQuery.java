@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JProgressBarIndeterminateQuery {
   @RunsInEDT
-  static boolean isIndeterminate(final @Nonnull JProgressBar progressBar) {
+  static boolean isIndeterminate(final @NotNull JProgressBar progressBar) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {

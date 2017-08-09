@@ -14,7 +14,7 @@
  */
 package org.fest.swing.testing;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.core.BasicRobot;
 import org.fest.swing.core.Robot;
@@ -50,7 +50,7 @@ public abstract class FestSwingTestCaseTemplate {
   /**
    * @return this test's {@link Robot}
    */
-  protected final @Nonnull Robot robot() {
+  protected final @NotNull Robot robot() {
     return robot;
   }
 }

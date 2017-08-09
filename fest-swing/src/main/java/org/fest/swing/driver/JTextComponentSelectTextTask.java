@@ -14,7 +14,7 @@
  */
 package org.fest.swing.driver;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.text.JTextComponent;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -33,7 +33,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
  */
 final class JTextComponentSelectTextTask {
   @RunsInCurrentThread
-  static void selectTextInRange(@Nonnull JTextComponent textBox, int start, int end) {
+  static void selectTextInRange(@NotNull JTextComponent textBox, int start, int end) {
     textBox.setCaretPosition(start);
     textBox.moveCaretPosition(end);
   }

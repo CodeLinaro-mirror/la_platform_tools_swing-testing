@@ -21,8 +21,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Color;
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 
@@ -56,7 +56,7 @@ public class BasicJTableCellReader_backgroundAt_Test extends BasicJTableCellRead
   }
 
   @RunsInEDT
-  private static @Nonnull Color backgroundOf(final @Nonnull Component component) {
+  private static @NotNull Color backgroundOf(final @NotNull Component component) {
     Color result = execute(new GuiQuery<Color>() {
       @Override
       protected @Nullable

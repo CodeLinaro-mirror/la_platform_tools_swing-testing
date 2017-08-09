@@ -18,8 +18,8 @@ import static org.fest.swing.core.MouseButton.LEFT_BUTTON;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JList;
 
 import org.fest.swing.cell.JListCellReader;
@@ -57,7 +57,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws ComponentLookupException if a matching {@code JList} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JList} is found.
    */
-  public JListFixture(@Nonnull Robot robot, @Nullable String listName) {
+  public JListFixture(@NotNull Robot robot, @Nullable String listName) {
     super(JListFixture.class, robot, listName, JList.class);
   }
 
@@ -69,12 +69,12 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JListFixture(@Nonnull Robot robot, @Nonnull JList target) {
+  public JListFixture(@NotNull Robot robot, @NotNull JList target) {
     super(JListFixture.class, robot, target);
   }
 
   @Override
-  protected @Nonnull JListDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JListDriver createDriver(@NotNull Robot robot) {
     return new JListDriver(robot);
   }
 
@@ -101,7 +101,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see #replaceCellReader(JListCellReader)
    */
   @Override
-  public @Nonnull String[] contents() {
+  public @NotNull String[] contents() {
     return driver().contentsOf(target());
   }
 
@@ -112,7 +112,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @return the {@code String} representation of the selected elements in this fixture's {@code JList}.
    * @see #replaceCellReader(JListCellReader)
    */
-  public @Nonnull String[] selection() {
+  public @NotNull String[] selection() {
     return driver().selectionOf(target());
   }
 
@@ -123,7 +123,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @return a fixture that manages the list item specified by the given index.
    * @throws IndexOutOfBoundsException if the index is out of bounds.
    */
-  public @Nonnull JListItemFixture item(int index) {
+  public @NotNull JListItemFixture item(int index) {
     return new JListItemFixture(this, index);
   }
 
@@ -134,7 +134,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @return a fixture that manages the list item specified by the given text.
    * @throws LocationUnavailableException if an element matching the given text cannot be found.
    */
-  public @Nonnull JListItemFixture item(@Nullable String text) {
+  public @NotNull JListItemFixture item(@Nullable String text) {
     return new JListItemFixture(this, driver().indexOf(target(), text));
   }
 
@@ -147,7 +147,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws NullPointerException if the given regular expression pattern is {@code null}.
    * @since 1.2
    */
-  public @Nonnull JListItemFixture item(@Nonnull Pattern pattern) {
+  public @NotNull JListItemFixture item(@NotNull Pattern pattern) {
     return new JListItemFixture(this, driver().indexOf(target(), pattern));
   }
 
@@ -159,7 +159,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @since 1.2
    */
   @Override
-  public @Nonnull JListFixture clearSelection() {
+  public @NotNull JListFixture clearSelection() {
     driver().clearSelection(target());
     return this;
   }
@@ -177,7 +177,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see JListItemFixture#select()
    */
   @Override
-  public @Nonnull JListFixture selectItem(int index) {
+  public @NotNull JListFixture selectItem(int index) {
     driver().selectItem(target(), index);
     return this;
   }
@@ -195,7 +195,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see #replaceCellReader(JListCellReader)
    */
   @Override
-  public @Nonnull JListFixture selectItem(@Nullable String text) {
+  public @NotNull JListFixture selectItem(@Nullable String text) {
     driver().selectItem(target(), text);
     return this;
   }
@@ -216,7 +216,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @since 1.2
    */
   @Override
-  public @Nonnull JListFixture selectItem(@Nonnull Pattern pattern) {
+  public @NotNull JListFixture selectItem(@NotNull Pattern pattern) {
     driver().selectItem(target(), pattern);
     return this;
   }
@@ -231,7 +231,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see #replaceCellReader(JListCellReader)
    */
   @Override
-  public @Nonnull JListFixture requireSelection(@Nullable String text) {
+  public @NotNull JListFixture requireSelection(@Nullable String text) {
     driver().requireSelection(target(), text);
     return this;
   }
@@ -248,7 +248,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @since 1.2
    */
   @Override
-  public @Nonnull JListFixture requireSelection(@Nonnull Pattern pattern) {
+  public @NotNull JListFixture requireSelection(@NotNull Pattern pattern) {
     driver().requireSelection(target(), pattern);
     return this;
   }
@@ -262,7 +262,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @since 1.2
    */
   @Override
-  public @Nonnull JListFixture requireSelection(int index) {
+  public @NotNull JListFixture requireSelection(int index) {
     driver().requireSelection(target(), index);
     return this;
   }
@@ -274,7 +274,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws AssertionError if this fixture's {@code JList} has a selection.
    */
   @Override
-  public @Nonnull JListFixture requireNoSelection() {
+  public @NotNull JListFixture requireNoSelection() {
     driver().requireNoSelection(target());
     return this;
   }
@@ -288,7 +288,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @since 1.2
    */
   @Override
-  public @Nonnull JListFixture requireItemCount(int expected) {
+  public @NotNull JListFixture requireItemCount(int expected) {
     driver().requireItemCount(target(), expected);
     return this;
   }
@@ -304,7 +304,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws IndexOutOfBoundsException if the any index is negative or greater than the index of the last item in the
    *           {@code JList}.
    */
-  public @Nonnull JListFixture selectItems(@Nonnull Range.From from, @Nonnull Range.To to) {
+  public @NotNull JListFixture selectItems(@NotNull Range.From from, @NotNull Range.To to) {
     driver().selectItems(target(), from, to);
     return this;
   }
@@ -321,7 +321,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws IllegalStateException if this fixture's {@code JList} is disabled.
    * @throws IllegalStateException if this fixture's {@code JList} is not showing on the screen.
    */
-  public @Nonnull JListFixture selectItems(@Nonnull int... indices) {
+  public @NotNull JListFixture selectItems(@NotNull int... indices) {
     driver().selectItems(target(), indices);
     return this;
   }
@@ -339,7 +339,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws LocationUnavailableException if an element matching the any of the given values cannot be found.
    * @see #replaceCellReader(JListCellReader)
    */
-  public @Nonnull JListFixture selectItems(@Nonnull String... items) {
+  public @NotNull JListFixture selectItems(@NotNull String... items) {
     driver().selectItems(target(), items);
     return this;
   }
@@ -360,7 +360,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see #replaceCellReader(JListCellReader)
    * @since 1.2
    */
-  public @Nonnull JListFixture selectItems(@Nonnull Pattern... patterns) {
+  public @NotNull JListFixture selectItems(@NotNull Pattern... patterns) {
     driver().selectItems(target(), patterns);
     return this;
   }
@@ -378,7 +378,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see JListItemFixture#click()
    * @since 1.2
    */
-  public @Nonnull JListFixture clickItem(int index) {
+  public @NotNull JListFixture clickItem(int index) {
     driver().clickItem(target(), index, LEFT_BUTTON, 1);
     return this;
   }
@@ -416,12 +416,12 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see #replaceCellReader(JListCellReader)
    * @since 1.2
    */
-  public @Nonnull JListFixture clickItem(@Nonnull Pattern pattern) {
+  public @NotNull JListFixture clickItem(@NotNull Pattern pattern) {
     driver().clickItem(target(), pattern, LEFT_BUTTON, 1);
     return this;
   }
 
-  void clickItem(int index, @Nonnull MouseButton button, int times) {
+  void clickItem(int index, @NotNull MouseButton button, int times) {
     driver().clickItem(target(), index, button, times);
   }
 
@@ -435,7 +435,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws AssertionError if the selection in this fixture's {@code JList} does not match the given one.
    * @since 1.2
    */
-  public @Nonnull JListFixture requireSelectedItems(@Nonnull int... indices) {
+  public @NotNull JListFixture requireSelectedItems(@NotNull int... indices) {
     driver().requireSelectedItems(target(), indices);
     return this;
   }
@@ -451,7 +451,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws AssertionError if the selected items do not match the given text items.
    * @see #replaceCellReader(JListCellReader)
    */
-  public @Nonnull JListFixture requireSelectedItems(@Nonnull String... items) {
+  public @NotNull JListFixture requireSelectedItems(@NotNull String... items) {
     driver().requireSelectedItems(target(), items);
     return this;
   }
@@ -469,7 +469,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @see #replaceCellReader(JListCellReader)
    * @since 1.2
    */
-  public @Nonnull JListFixture requireSelectedItems(@Nonnull Pattern[] patterns) {
+  public @NotNull JListFixture requireSelectedItems(@NotNull Pattern[] patterns) {
     driver().requireSelectedItems(target(), patterns);
     return this;
   }
@@ -484,7 +484,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws IndexOutOfBoundsException if the given index is negative or greater than the index of the last item in the
    *           {@code JList}.
    */
-  public @Nonnull JListFixture drag(int index) {
+  public @NotNull JListFixture drag(int index) {
     driver().drag(target(), index);
     return this;
   }
@@ -500,7 +500,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    *           {@code JList}.
    * @throws ActionFailedException if there is no drag action in effect.
    */
-  public @Nonnull JListFixture drop(int index) {
+  public @NotNull JListFixture drop(int index) {
     driver().drop(target(), index);
     return this;
   }
@@ -515,7 +515,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws LocationUnavailableException if an element matching the given text cannot be found.
    * @return this fixture.
    */
-  public @Nonnull JListFixture drag(@Nullable String text) {
+  public @NotNull JListFixture drag(@Nullable String text) {
     driver().drag(target(), text);
     return this;
   }
@@ -530,7 +530,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws LocationUnavailableException if an element matching the given text cannot be found.
    * @throws ActionFailedException if there is no drag action in effect.
    */
-  public @Nonnull JListFixture drop(@Nullable String text) {
+  public @NotNull JListFixture drop(@Nullable String text) {
     driver().drop(target(), text);
     return this;
   }
@@ -547,7 +547,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws LocationUnavailableException if an element matching the given regular expression pattern cannot be found.
    * @since 1.2
    */
-  public @Nonnull JListFixture drag(@Nonnull Pattern pattern) {
+  public @NotNull JListFixture drag(@NotNull Pattern pattern) {
     driver().drag(target(), pattern);
     return this;
   }
@@ -564,7 +564,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws ActionFailedException if there is no drag action in effect.
    * @since 1.2
    */
-  public @Nonnull JListFixture drop(@Nonnull Pattern pattern) {
+  public @NotNull JListFixture drop(@NotNull Pattern pattern) {
     driver().drop(target(), pattern);
     return this;
   }
@@ -580,7 +580,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws IndexOutOfBoundsException if the given index is negative or greater than the index of the last item in the
    *           {@code JList}.
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(int index) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(int index) {
     return new JPopupMenuFixture(robot(), driver().showPopupMenu(target(), index));
   }
 
@@ -594,7 +594,7 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    * @throws LocationUnavailableException if an element matching the given value cannot be found.
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(@Nullable String text) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(@Nullable String text) {
     return new JPopupMenuFixture(robot(), driver().showPopupMenu(target(), text));
   }
 
@@ -611,11 +611,11 @@ public class JListFixture extends AbstractJPopupMenuInvokerFixture<JListFixture,
    * @throws LocationUnavailableException if an element matching the given value cannot be found.
    * @since 1.2
    */
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(@Nonnull Pattern pattern) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(@NotNull Pattern pattern) {
     return new JPopupMenuFixture(robot(), driver().showPopupMenu(target(), pattern));
   }
 
-  public void replaceCellReader(@Nonnull JListCellReader cellReader) {
+  public void replaceCellReader(@NotNull JListCellReader cellReader) {
     driver().replaceCellReader(cellReader);
   }
 }

@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JSlider;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -29,7 +29,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JSliderSetValueTask {
   @RunsInEDT
-  static void setValue(final @Nonnull JSlider slider, final int newValue) {
+  static void setValue(final @NotNull JSlider slider, final int newValue) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

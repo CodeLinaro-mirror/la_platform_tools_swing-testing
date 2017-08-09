@@ -20,7 +20,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JCheckBox;
 import javax.swing.JTable;
 
@@ -37,14 +37,14 @@ import org.fest.swing.util.Pair;
  * @author Yvonne Wang
  */
 public class JTableCheckBoxEditorCellWriter extends AbstractJTableCellWriter {
-  public JTableCheckBoxEditorCellWriter(@Nonnull Robot robot) {
+  public JTableCheckBoxEditorCellWriter(@NotNull Robot robot) {
     super(robot);
   }
 
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void enterValue(@Nonnull JTable table, int row, int column, @Nonnull String value) {
+  public void enterValue(@NotNull JTable table, int row, int column, @NotNull String value) {
     boolean realValue = parseBoolean(value);
     Pair<Boolean, Point> editingInfo = doStartCellEditing(table, row, column, location());
     if (editingInfo.first == realValue) {
@@ -56,13 +56,13 @@ public class JTableCheckBoxEditorCellWriter extends AbstractJTableCellWriter {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void startCellEditing(@Nonnull JTable table, int row, int column) {
+  public void startCellEditing(@NotNull JTable table, int row, int column) {
     doStartCellEditing(table, row, column, location());
   }
 
   @RunsInEDT
-  private static @Nonnull Pair<Boolean, Point> doStartCellEditing(final @Nonnull JTable table, final int row, final int column,
-      final @Nonnull JTableLocation location) {
+  private static @NotNull Pair<Boolean, Point> doStartCellEditing(final @NotNull JTable table, final int row, final int column,
+      final @NotNull JTableLocation location) {
     Pair<Boolean, Point> result = execute(new GuiQuery<Pair<Boolean, Point>>() {
       @Override
       protected Pair<Boolean, Point> executeInEDT() {

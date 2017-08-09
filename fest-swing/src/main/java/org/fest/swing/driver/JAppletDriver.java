@@ -25,8 +25,8 @@ import java.net.URL;
 import java.util.Collections;
 import java.util.Enumeration;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JApplet;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -59,7 +59,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * 
    * @param robot the robot used to simulate user input.
    */
-  public JAppletDriver(@Nonnull Robot robot) {
+  public JAppletDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -69,13 +69,13 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @param robot the robot used to simulate user input.
    * @param newApplet the applet to simulate user input against.
    */
-  public JAppletDriver(@Nonnull Robot robot, @Nonnull JApplet newApplet) {
+  public JAppletDriver(@NotNull Robot robot, @NotNull JApplet newApplet) {
     this(robot);
     applet = newApplet;
   }
 
   @RunsInEDT
-  private static void doResize(final @Nonnull JApplet applet, final int width, final int height) {
+  private static void doResize(final @NotNull JApplet applet, final int width, final int height) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -85,7 +85,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
   }
 
   @RunsInEDT
-  private static @Nullable URL codeBase(final @Nonnull JApplet applet) {
+  private static @Nullable URL codeBase(final @NotNull JApplet applet) {
     return execute(new GuiQuery<URL>() {
       @Override
       protected @Nullable URL executeInEDT() {
@@ -95,7 +95,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
   }
 
   @RunsInEDT
-  private static @Nullable URL documentBase(final @Nonnull JApplet applet) {
+  private static @Nullable URL documentBase(final @NotNull JApplet applet) {
     return execute(new GuiQuery<URL>() {
       @Override
       protected URL executeInEDT() {
@@ -105,7 +105,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
   }
 
   @RunsInEDT
-  private static @Nullable String parameter(final @Nonnull JApplet applet, final @Nullable String parameterName) {
+  private static @Nullable String parameter(final @NotNull JApplet applet, final @Nullable String parameterName) {
     return execute(new GuiQuery<String>() {
       @Override
       protected @Nullable String executeInEDT() {
@@ -115,7 +115,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
   }
 
   @RunsInEDT
-  private static boolean active(final @Nonnull JApplet applet) {
+  private static boolean active(final @NotNull JApplet applet) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected @Nullable Boolean executeInEDT() {
@@ -145,7 +145,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @param height the new height.
    */
   @RunsInEDT
-  public void appletResize(@Nonnull JApplet applet, int width, int height) {
+  public void appletResize(@NotNull JApplet applet, int width, int height) {
     doResize(applet, width, height);
   }
 
@@ -170,7 +170,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
   }
 
   @RunsInEDT
-  private static @Nullable AppletContext appletContext(final @Nonnull JApplet applet) {
+  private static @Nullable AppletContext appletContext(final @NotNull JApplet applet) {
     return execute(new GuiQuery<AppletContext>() {
       @Override
       protected @Nullable AppletContext executeInEDT() {
@@ -195,7 +195,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @return the URL of the directory that contains the given {@code JApplet}.
    */
   @RunsInEDT
-  public @Nullable URL getCodeBase(@Nonnull JApplet applet) {
+  public @Nullable URL getCodeBase(@NotNull JApplet applet) {
     return codeBase(applet);
   }
 
@@ -217,7 +217,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @return the URL of the document the given {@code JApplet} is embedded.
    */
   @RunsInEDT
-  public @Nullable URL getDocumentBase(@Nonnull JApplet applet) {
+  public @Nullable URL getDocumentBase(@NotNull JApplet applet) {
     return documentBase(applet);
   }
 
@@ -243,7 +243,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @return the value of the named parameter in the given {code JApplet} in the HTML tag, or {@code null} if not set.
    */
   @RunsInEDT
-  public String getParameter(@Nonnull JApplet applet, @Nullable String name) {
+  public String getParameter(@NotNull JApplet applet, @Nullable String name) {
     return parameter(applet, name);
   }
 
@@ -265,7 +265,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @return {@code true} if the given {@code JApplet} is active; {@code false} otherwise.
    */
   @RunsInEDT
-  public boolean isActive(@Nonnull JApplet applet) {
+  public boolean isActive(@NotNull JApplet applet) {
     return active(applet);
   }
 
@@ -276,7 +276,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @return the {@code Applet} with the given name.
    */
   @RunsInEDT
-  public Applet getApplet(@Nonnull String name) {
+  public Applet getApplet(@NotNull String name) {
     return applet.getAppletContext().getApplet(name);
   }
 
@@ -284,7 +284,7 @@ public class JAppletDriver extends ComponentDriver implements AppletStub {
    * @return the collection of {@code Applet}s within the {@code AppletContext}.
    */
   @RunsInEDT
-  public @Nonnull Enumeration<Applet> getApplets() {
+  public @NotNull Enumeration<Applet> getApplets() {
     Enumeration<Applet> applets = applet.getAppletContext().getApplets();
     return applets != null ? applets : enumeration(Collections.<Applet>emptyList());
   }

@@ -17,7 +17,7 @@ package org.fest.swing.keystroke;
 import static org.fest.util.Objects.HASH_CODE_PRIME;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.KeyStroke;
 
 /**
@@ -37,7 +37,7 @@ public class KeyStrokeMapping {
    * @param modifiers the set of modifiers for the intended {@code KeyStroke}.
    * @return the created {@code KeyStrokeMapping}.
    */
-  public static @Nonnull KeyStrokeMapping mapping(char character, int keyCode, int modifiers) {
+  public static @NotNull KeyStrokeMapping mapping(char character, int keyCode, int modifiers) {
     return new KeyStrokeMapping(character, keyCode, modifiers);
   }
 
@@ -58,7 +58,7 @@ public class KeyStrokeMapping {
    * @param character the character corresponding to the given {@code KeyStroke}.
    * @param keyStroke the {@code KeyStroke} corresponding to the given character.
    */
-  public KeyStrokeMapping(char character, @Nonnull KeyStroke keyStroke) {
+  public KeyStrokeMapping(char character, @NotNull KeyStroke keyStroke) {
     this.character = character;
     this.keyStroke = keyStroke;
   }
@@ -73,7 +73,7 @@ public class KeyStrokeMapping {
   /**
    * @return the {@code KeyStroke} corresponding to this mapping's character.
    */
-  public @Nonnull KeyStroke keyStroke() {
+  public @NotNull KeyStroke keyStroke() {
     return keyStroke;
   }
 

@@ -17,7 +17,7 @@ package org.fest.swing.fixture;
 import java.awt.Component;
 import java.awt.Container;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.core.Robot;
 
@@ -39,5 +39,5 @@ public abstract class ComponentFixtureExtension<C extends Component, F extends A
    * @param root the container where the component to handle by the created fixture is contained.
    * @return the created {@code ComponentFixture}.
    */
-  public abstract @Nonnull F createFixture(@Nonnull Robot robot, @Nonnull Container root);
+  public abstract @NotNull F createFixture(@NotNull Robot robot, @NotNull Container root);
 }

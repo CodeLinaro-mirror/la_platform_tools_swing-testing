@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
@@ -40,13 +40,13 @@ public class JPopupMenuFixture extends AbstractJComponentFixture<JPopupMenuFixtu
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JPopupMenuFixture(@Nonnull Robot robot, @Nonnull JPopupMenu target) {
+  public JPopupMenuFixture(@NotNull Robot robot, @NotNull JPopupMenu target) {
     super(JPopupMenuFixture.class, robot, target);
     menuItemFinder = new JMenuItemFinder(robot, target);
   }
 
   @Override
-  protected @Nonnull JPopupMenuDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JPopupMenuDriver createDriver(@NotNull Robot robot) {
     return new JPopupMenuDriver(robot);
   }
 
@@ -58,7 +58,7 @@ public class JPopupMenuFixture extends AbstractJComponentFixture<JPopupMenuFixtu
    * @throws ComponentLookupException if a {@code JMenuItem} having a matching name could not be found.
    * @throws ComponentLookupException if more than one {@code JMenuItem} having a matching name is found.
    */
-  public @Nonnull JMenuItemFixture menuItem(@Nullable String name) {
+  public @NotNull JMenuItemFixture menuItem(@Nullable String name) {
     return new JMenuItemFixture(robot(), driver().menuItem(target(), name));
   }
 
@@ -72,7 +72,7 @@ public class JPopupMenuFixture extends AbstractJComponentFixture<JPopupMenuFixtu
    * @throws ComponentLookupException if more than one {@code JMenuItem} that matches the given search criteria is
    *           found.
    */
-  public @Nonnull JMenuItemFixture menuItem(@Nonnull GenericTypeMatcher<? extends JMenuItem> matcher) {
+  public @NotNull JMenuItemFixture menuItem(@NotNull GenericTypeMatcher<? extends JMenuItem> matcher) {
     return new JMenuItemFixture(robot(), driver().menuItem(target(), matcher));
   }
 
@@ -94,14 +94,14 @@ public class JPopupMenuFixture extends AbstractJComponentFixture<JPopupMenuFixtu
    * @throws ComponentLookupException if a {@code JMenuItem} under the given path could not be found.
    * @throws AssertionError if the {@code Component} found under the given path is not a {@code JMenuItem}.
    */
-  public @Nonnull JMenuItemFixture menuItemWithPath(@Nonnull String... path) {
+  public @NotNull JMenuItemFixture menuItemWithPath(@NotNull String... path) {
     return new JMenuItemFixture(robot(), menuItemFinder.menuItemWithPath(path));
   }
 
   /**
    * @return a {@code String} array representing the contents of this fixture's {@code JPopupMenu}.
    */
-  public @Nonnull String[] menuLabels() {
+  public @NotNull String[] menuLabels() {
     return driver().menuLabelsOf(target());
   }
 }

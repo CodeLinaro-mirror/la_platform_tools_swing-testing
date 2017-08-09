@@ -19,7 +19,7 @@ import static org.fest.util.Lists.newArrayList;
 
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.test.data.BooleanProvider;
 import org.junit.Test;
@@ -37,7 +37,7 @@ public class AbstractComponentMatcher_constructorWithRequireShowing_Test {
   private final boolean requireShowing;
 
   @Parameters
-  public static @Nonnull Collection<Object[]> booleans() {
+  public static @NotNull Collection<Object[]> booleans() {
     return newArrayList(BooleanProvider.booleans());
   }
 

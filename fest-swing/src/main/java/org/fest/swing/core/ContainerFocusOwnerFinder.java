@@ -18,8 +18,8 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -38,7 +38,7 @@ class ContainerFocusOwnerFinder {
   }
 
   @RunsInCurrentThread
-  private @Nullable Component focusOwnerOf(@Nonnull Window w) {
+  private @Nullable Component focusOwnerOf(@NotNull Window w) {
     if (!w.isShowing()) {
       return null;
     }

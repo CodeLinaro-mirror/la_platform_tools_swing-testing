@@ -20,8 +20,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import static org.fest.util.Preconditions.checkNotNullOrEmpty;
 import static org.fest.util.Strings.quote;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Matches text to a group of {@code String} values. Matching is perform by equality or by regular expression matching.
@@ -38,7 +38,7 @@ public class StringTextMatcher implements TextMatcher {
    * @throws NullPointerException if the array of values is {@code null}.
    * @throws IllegalArgumentException if the array of values is empty.
    */
-  public StringTextMatcher(@Nonnull String... values) {
+  public StringTextMatcher(@NotNull String... values) {
     this.values = checkNotNullOrEmpty(values);
   }
 
@@ -63,7 +63,7 @@ public class StringTextMatcher implements TextMatcher {
    * @return "value" if this matcher contains only one value, or "values" if this matcher contains more than one value.
    */
   @Override
-  public @Nonnull String description() {
+  public @NotNull String description() {
     return onlyOneValue() ? "value" : "values";
   }
 
@@ -71,7 +71,7 @@ public class StringTextMatcher implements TextMatcher {
    * @return the {@code String} values in this matcher, formatted as a single {@code String}.
    */
   @Override
-  public @Nonnull String formattedValues() {
+  public @NotNull String formattedValues() {
     String s = onlyOneValue() ? quote(values[0]) : format(values);
     return checkNotNull(s);
   }

@@ -24,7 +24,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JPopupMenu;
 import javax.swing.JTextField;
 
@@ -80,7 +80,7 @@ public abstract class BasicRobot_TestCase extends EDTSafeTestCase {
     private final JTextField textField = new JTextField(10);
 
     @RunsInEDT
-    static @Nonnull MyWindow createAndShow(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createAndShow(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -90,21 +90,21 @@ public abstract class BasicRobot_TestCase extends EDTSafeTestCase {
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       addComponents(textField);
     }
 
-    @Nonnull JTextField textField() {
+    @NotNull JTextField textField() {
       return checkNotNull(textField);
     }
   }
 
-  @Nonnull BasicRobot robot() {
+  @NotNull BasicRobot robot() {
     return checkNotNull(robot);
   }
 
-  @Nonnull MyWindow window() {
+  @NotNull MyWindow window() {
     return checkNotNull(window);
   }
 }

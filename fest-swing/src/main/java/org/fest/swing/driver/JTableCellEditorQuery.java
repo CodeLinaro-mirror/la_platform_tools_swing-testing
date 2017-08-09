@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
 
@@ -41,7 +41,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
  */
 final class JTableCellEditorQuery {
   @RunsInCurrentThread
-  static @Nullable Component cellEditorIn(final @Nonnull JTable table, final int row, final int column) {
+  static @Nullable Component cellEditorIn(final @NotNull JTable table, final int row, final int column) {
     TableCellEditor cellEditor = table.getCellEditor(row, column);
     return cellEditor.getTableCellEditorComponent(table, table.getValueAt(row, column), false, row, column);
   }

@@ -18,8 +18,8 @@ import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.core.Robot;
 import org.fest.swing.driver.ComponentDriver;
@@ -52,7 +52,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ComponentLookupException if a {@code Window} having a matching type could not be found.
    * @throws ComponentLookupException if more than one {@code Window} having a matching type is found.
    */
-  public AbstractWindowFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull Class<? extends C> type) {
+  public AbstractWindowFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull Class<? extends C> type) {
     super(selfType, robot, type);
   }
 
@@ -68,8 +68,8 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ComponentLookupException if a {@code Window} having a matching name could not be found.
    * @throws ComponentLookupException if more than one {@code Window} having a matching name is found.
    */
-  public AbstractWindowFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nullable String name,
-      @Nonnull Class<? extends C> type) {
+  public AbstractWindowFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @Nullable String name,
+      @NotNull Class<? extends C> type) {
     super(selfType, robot, name, type);
   }
 
@@ -82,7 +82,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws NullPointerException if the given robot is {@code null}.
    * @throws NullPointerException if the given target {@code Window} is {@code null}.
    */
-  public AbstractWindowFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull C target) {
+  public AbstractWindowFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull C target) {
     super(selfType, robot, target);
   }
 
@@ -95,7 +95,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ActionFailedException if the given {@code Window} is not showing on the screen.
    */
   @Override
-  public final @Nonnull S moveTo(@Nonnull Point p) {
+  public final @NotNull S moveTo(@NotNull Point p) {
     driver().moveTo(target(), p);
     return myself();
   }
@@ -106,7 +106,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @return this fixture.
    */
   @Override
-  public final @Nonnull S moveToFront() {
+  public final @NotNull S moveToFront() {
     driver().moveToFront(target());
     return myself();
   }
@@ -118,7 +118,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @return this fixture.
    */
   @Override
-  public final @Nonnull S moveToBack() {
+  public final @NotNull S moveToBack() {
     driver().moveToBack(target());
     return myself();
   }
@@ -131,7 +131,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws AssertionError if the size of this fixture's {@code Window} is not equal to the given size.
    */
   @Override
-  public final @Nonnull S requireSize(@Nonnull Dimension size) {
+  public final @NotNull S requireSize(@NotNull Dimension size) {
     driver().requireSize(target(), size);
     return myself();
   }
@@ -145,7 +145,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ActionFailedException if the {@code Window} is not resizable.
    */
   @Override
-  public final @Nonnull S resizeHeightTo(int height) {
+  public final @NotNull S resizeHeightTo(int height) {
     driver().resizeHeightTo(target(), height);
     return myself();
   }
@@ -158,7 +158,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ActionFailedException if the {@code Window} is not resizable.
    */
   @Override
-  public final @Nonnull S resizeTo(@Nonnull Dimension size) {
+  public final @NotNull S resizeTo(@NotNull Dimension size) {
     driver().resizeTo(target(), size);
     return myself();
   }
@@ -171,7 +171,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ActionFailedException if the {@code Window} is not resizable.
    */
   @Override
-  public final @Nonnull S resizeWidthTo(int width) {
+  public final @NotNull S resizeWidthTo(int width) {
     driver().resizeWidthTo(target(), width);
     return myself();
   }
@@ -181,7 +181,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    *
    * @return this fixture.
    */
-  public final @Nonnull S show() {
+  public final @NotNull S show() {
     driver().show(target());
     return myself();
   }
@@ -192,7 +192,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @param size the size to resize this fixture's {@code Window} to.
    * @return this fixture.
    */
-  public final @Nonnull S show(@Nonnull Dimension size) {
+  public final @NotNull S show(@NotNull Dimension size) {
     driver().show(target(), size);
     return myself();
   }
@@ -206,7 +206,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public final @Nonnull JPopupMenuFixture showPopupMenu() {
+  public final @NotNull JPopupMenuFixture showPopupMenu() {
     return new JPopupMenuFixture(robot(), driver().invokePopupMenu(target()));
   }
 
@@ -220,7 +220,7 @@ public abstract class AbstractWindowFixture<S, C extends Window, D extends Windo
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public final @Nonnull JPopupMenuFixture showPopupMenuAt(@Nonnull Point p) {
+  public final @NotNull JPopupMenuFixture showPopupMenuAt(@NotNull Point p) {
     return new JPopupMenuFixture(robot(), driver().invokePopupMenu(target(), p));
   }
 

@@ -17,8 +17,8 @@ package org.fest.swing.fixture;
 import java.awt.BorderLayout;
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JToolBar;
 
 import org.fest.swing.core.Robot;
@@ -42,11 +42,11 @@ public class JToolBarFixture extends AbstractSwingContainerFixture<JToolBarFixtu
 
     private final String value;
 
-    UnfloatConstraint(@Nonnull String value) {
+    UnfloatConstraint(@NotNull String value) {
       this.value = value;
     }
 
-    public @Nonnull String value() {
+    public @NotNull String value() {
       return value;
     }
   }
@@ -59,7 +59,7 @@ public class JToolBarFixture extends AbstractSwingContainerFixture<JToolBarFixtu
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JToolBarFixture(@Nonnull Robot robot, @Nonnull JToolBar target) {
+  public JToolBarFixture(@NotNull Robot robot, @NotNull JToolBar target) {
     super(JToolBarFixture.class, robot, target);
   }
 
@@ -72,12 +72,12 @@ public class JToolBarFixture extends AbstractSwingContainerFixture<JToolBarFixtu
    * @throws ComponentLookupException if a matching {@code JToolBar} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JToolBar} is found.
    */
-  public JToolBarFixture(@Nonnull Robot robot, @Nullable String toolbarName) {
+  public JToolBarFixture(@NotNull Robot robot, @Nullable String toolbarName) {
     super(JToolBarFixture.class, robot, toolbarName, JToolBar.class);
   }
 
   @Override
-  protected @Nonnull JToolBarDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JToolBarDriver createDriver(@NotNull Robot robot) {
     return new JToolBarDriver(robot);
   }
 
@@ -89,7 +89,7 @@ public class JToolBarFixture extends AbstractSwingContainerFixture<JToolBarFixtu
    * @throws ActionFailedException if the {@code JToolBar} is not floatable.
    * @throws ActionFailedException if the {@code JToolBar} cannot be dragged.
    */
-  public @Nonnull JToolBarFixture floatTo(@Nonnull Point point) {
+  public @NotNull JToolBarFixture floatTo(@NotNull Point point) {
     driver().floatTo(target(), point.x, point.y);
     return this;
   }
@@ -100,7 +100,7 @@ public class JToolBarFixture extends AbstractSwingContainerFixture<JToolBarFixtu
    * @return this fixture.
    * @throws ActionFailedException if the dock container cannot be found.
    */
-  public @Nonnull JToolBarFixture unfloat() {
+  public @NotNull JToolBarFixture unfloat() {
     driver().unfloat(target());
     return this;
   }
@@ -112,7 +112,7 @@ public class JToolBarFixture extends AbstractSwingContainerFixture<JToolBarFixtu
    * @return this fixture.
    * @throws ActionFailedException if the dock container cannot be found.
    */
-  public @Nonnull JToolBarFixture unfloat(@Nonnull UnfloatConstraint constraint) {
+  public @NotNull JToolBarFixture unfloat(@NotNull UnfloatConstraint constraint) {
     driver().unfloat(target(), constraint.value());
     return this;
   }

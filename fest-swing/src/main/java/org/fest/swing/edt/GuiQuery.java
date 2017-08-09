@@ -18,8 +18,8 @@ import static javax.swing.SwingUtilities.isEventDispatchThread;
 import static org.fest.swing.exception.ActionFailedException.actionFailure;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 
 import org.fest.swing.exception.ActionFailedException;
@@ -35,14 +35,14 @@ public abstract class GuiQuery<T> extends GuiAction {
   private T result;
 
   /** Returns the result from {@code supplier} on the dispatch thread, or throws {@link NullPointerException} if that is {@code null}. */
-  @Nonnull
-  public static <T> T getNonNull(@Nonnull Supplier<T> supplier) {
+  @NotNull
+  public static <T> T getNonNull(@NotNull Supplier<T> supplier) {
     return checkNotNull(get(supplier));
   }
 
   /** Returns the result from {@code supplier} on the dispatch thread. */
   @Nullable
-  public static <T> T get(@Nonnull Supplier<T> supplier) {
+  public static <T> T get(@NotNull Supplier<T> supplier) {
     return GuiActionRunner.execute(new GuiQuery<T>() {
       @Nullable
       @Override

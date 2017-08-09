@@ -19,7 +19,7 @@ import java.awt.Toolkit;
 import java.awt.event.AWTEventListener;
 import java.lang.ref.WeakReference;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.util.VisibleForTesting;
 
@@ -49,14 +49,14 @@ public final class WeakEventListener implements AWTEventListener {
    * @param eventMask the event mask to use to attach the {@code WeakEventListener} to the toolkit.
    * @return the created {@code WeakEventListener}.
    */
-  public static @Nonnull WeakEventListener attachAsWeakEventListener(@Nonnull Toolkit toolkit,
-      @Nonnull AWTEventListener listener, long eventMask) {
+  public static @NotNull WeakEventListener attachAsWeakEventListener(@NotNull Toolkit toolkit,
+      @NotNull AWTEventListener listener, long eventMask) {
     WeakEventListener l = new WeakEventListener(toolkit, listener);
     toolkit.addAWTEventListener(l, eventMask);
     return l;
   }
 
-  private WeakEventListener(@Nonnull Toolkit toolkit, @Nonnull AWTEventListener listener) {
+  private WeakEventListener(@NotNull Toolkit toolkit, @NotNull AWTEventListener listener) {
     listenerReference = new WeakReference<AWTEventListener>(listener);
     this.toolkit = toolkit;
   }
@@ -64,7 +64,7 @@ public final class WeakEventListener implements AWTEventListener {
   /**
    * @return the underlying listener.
    */
-  public @Nonnull AWTEventListener underlyingListener() {
+  public @NotNull AWTEventListener underlyingListener() {
     return listenerReference.get();
   }
 

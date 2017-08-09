@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.AbstractButton;
 
 import org.fest.swing.core.Robot;
@@ -45,7 +45,7 @@ public abstract class AbstractButtonFixture<S, T extends AbstractButton> extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public AbstractButtonFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull T target) {
+  public AbstractButtonFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull T target) {
     super(selfType, robot, target);
   }
 
@@ -61,13 +61,13 @@ public abstract class AbstractButtonFixture<S, T extends AbstractButton> extends
    * @throws ComponentLookupException if a matching {@code AbstractButton} could not be found.
    * @throws ComponentLookupException if more than one matching {@code AbstractButton} is found.
    */
-  public AbstractButtonFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nullable String buttonName,
-      @Nonnull Class<? extends T> type) {
+  public AbstractButtonFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @Nullable String buttonName,
+      @NotNull Class<? extends T> type) {
     super(selfType, robot, buttonName, type);
   }
 
   @Override
-  protected @Nonnull AbstractButtonDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull AbstractButtonDriver createDriver(@NotNull Robot robot) {
     return new AbstractButtonDriver(robot);
   }
 
@@ -87,7 +87,7 @@ public abstract class AbstractButtonFixture<S, T extends AbstractButton> extends
    * @throws AssertionError if the text of the target {@code AbstractButton} does not match the given one.
    */
   @Override
-  public final @Nonnull S requireText(@Nullable String expected) {
+  public final @NotNull S requireText(@Nullable String expected) {
     driver().requireText(target(), expected);
     return myself();
   }
@@ -102,7 +102,7 @@ public abstract class AbstractButtonFixture<S, T extends AbstractButton> extends
    *           pattern.
    */
   @Override
-  public final @Nonnull S requireText(@Nonnull Pattern pattern) {
+  public final @NotNull S requireText(@NotNull Pattern pattern) {
     driver().requireText(target(), pattern);
     return myself();
   }

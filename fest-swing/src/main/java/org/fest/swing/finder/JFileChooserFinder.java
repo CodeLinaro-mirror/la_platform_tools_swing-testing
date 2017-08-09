@@ -17,9 +17,8 @@ package org.fest.swing.finder;
 import java.awt.Component;
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JFileChooser;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -98,7 +97,7 @@ public class JFileChooserFinder extends ComponentFinderTemplate<JFileChooser> {
    *
    * @param matcher specifies the search criteria to use when looking up a {@code JFileChooser}.
    */
-  protected JFileChooserFinder(@Nonnull GenericTypeMatcher<? extends JFileChooser> matcher) {
+  protected JFileChooserFinder(@NotNull GenericTypeMatcher<? extends JFileChooser> matcher) {
     super(matcher);
   }
 
@@ -107,7 +106,7 @@ public class JFileChooserFinder extends ComponentFinderTemplate<JFileChooser> {
    *
    * @return the created finder.
    */
-  public static @Nonnull JFileChooserFinder findFileChooser() {
+  public static @NotNull JFileChooserFinder findFileChooser() {
     return new JFileChooserFinder();
   }
 
@@ -117,7 +116,7 @@ public class JFileChooserFinder extends ComponentFinderTemplate<JFileChooser> {
    * @param name the name of the file chooser to find.
    * @return the created finder.
    */
-  public static @Nonnull JFileChooserFinder findFileChooser(@Nullable String name) {
+  public static @NotNull JFileChooserFinder findFileChooser(@Nullable String name) {
     return new JFileChooserFinder(name);
   }
 
@@ -127,8 +126,8 @@ public class JFileChooserFinder extends ComponentFinderTemplate<JFileChooser> {
    * @param matcher the given matcher.
    * @return the created finder.
    */
-  public static @Nonnull JFileChooserFinder findFileChooser(
-      @Nonnull GenericTypeMatcher<? extends JFileChooser> matcher) {
+  public static @NotNull JFileChooserFinder findFileChooser(
+      @NotNull GenericTypeMatcher<? extends JFileChooser> matcher) {
     return new JFileChooserFinder(matcher);
   }
 
@@ -140,7 +139,7 @@ public class JFileChooserFinder extends ComponentFinderTemplate<JFileChooser> {
    * @throws org.fest.swing.exception.WaitTimedOutError if a {@code JFileChooser} could not be found.
    */
   @Override
-  public @Nonnull JFileChooserFixture using(@Nonnull Robot robot) {
+  public @NotNull JFileChooserFixture using(@NotNull Robot robot) {
     return new JFileChooserFixture(robot, findComponentWith(robot));
   }
 
@@ -152,7 +151,7 @@ public class JFileChooserFinder extends ComponentFinderTemplate<JFileChooser> {
    * @throws IllegalArgumentException if the timeout is a negative number.
    */
   @Override
-  public @Nonnull JFileChooserFinder withTimeout(@Nonnegative long timeout) {
+  public @NotNull JFileChooserFinder withTimeout(long timeout) {
     super.withTimeout(timeout);
     return this;
   }
@@ -167,7 +166,7 @@ public class JFileChooserFinder extends ComponentFinderTemplate<JFileChooser> {
    * @throws IllegalArgumentException if the timeout is a negative number.
    */
   @Override
-  public @Nonnull JFileChooserFinder withTimeout(@Nonnegative long timeout, @Nonnull TimeUnit unit) {
+  public @NotNull JFileChooserFinder withTimeout(long timeout, @NotNull TimeUnit unit) {
     super.withTimeout(timeout, unit);
     return this;
   }

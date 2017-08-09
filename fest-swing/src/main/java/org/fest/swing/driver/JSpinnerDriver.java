@@ -30,8 +30,8 @@ import java.awt.Component;
 import java.text.ParseException;
 import java.util.List;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JSpinner;
 import javax.swing.text.JTextComponent;
 
@@ -67,7 +67,7 @@ public class JSpinnerDriver extends JComponentDriver {
    *
    * @param robot the robot to use to simulate user input.
    */
-  public JSpinnerDriver(@Nonnull Robot robot) {
+  public JSpinnerDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -81,14 +81,14 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JSpinner} is not showing on the screen.
    */
   @RunsInEDT
-  public void increment(@Nonnull JSpinner spinner, int times) {
+  public void increment(@NotNull JSpinner spinner, int times) {
     checkIsPositive(times, "increment the value");
     validateAndIncrementValue(spinner, times);
     robot.waitForIdle();
   }
 
   @RunsInEDT
-  private static void validateAndIncrementValue(final @Nonnull JSpinner spinner, final int times) {
+  private static void validateAndIncrementValue(final @NotNull JSpinner spinner, final int times) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -99,7 +99,7 @@ public class JSpinnerDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static void incrementValue(@Nonnull JSpinner spinner, int times) {
+  private static void incrementValue(@NotNull JSpinner spinner, int times) {
     for (int i = 0; i < times; i++) {
       Object newValue = spinner.getNextValue();
       if (newValue == null) {
@@ -117,13 +117,13 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JSpinner} is not showing on the screen.
    */
   @RunsInEDT
-  public void increment(@Nonnull JSpinner spinner) {
+  public void increment(@NotNull JSpinner spinner) {
     validateAndIncrementValue(spinner);
     robot.waitForIdle();
   }
 
   @RunsInEDT
-  private static void validateAndIncrementValue(final @Nonnull JSpinner spinner) {
+  private static void validateAndIncrementValue(final @NotNull JSpinner spinner) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -146,13 +146,13 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JSpinner} is not showing on the screen.
    */
   @RunsInEDT
-  public void decrement(@Nonnull JSpinner spinner, int times) {
+  public void decrement(@NotNull JSpinner spinner, int times) {
     checkIsPositive(times, "decrement the value");
     validateAndDecrementValue(spinner, times);
     robot.waitForIdle();
   }
 
-  private void checkIsPositive(int times, @Nonnull String action) {
+  private void checkIsPositive(int times, @NotNull String action) {
     if (times > 0) {
       return;
     }
@@ -161,7 +161,7 @@ public class JSpinnerDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static void validateAndDecrementValue(final @Nonnull JSpinner spinner, final int times) {
+  private static void validateAndDecrementValue(final @NotNull JSpinner spinner, final int times) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -172,7 +172,7 @@ public class JSpinnerDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static void decrementValue(@Nonnull JSpinner spinner, int times) {
+  private static void decrementValue(@NotNull JSpinner spinner, int times) {
     for (int i = 0; i < times; i++) {
       Object newValue = spinner.getPreviousValue();
       if (newValue == null) {
@@ -190,13 +190,13 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JSpinner} is not showing on the screen.
    */
   @RunsInEDT
-  public void decrement(@Nonnull JSpinner spinner) {
+  public void decrement(@NotNull JSpinner spinner) {
     validateAndDecrementValue(spinner);
     robot.waitForIdle();
   }
 
   @RunsInEDT
-  private static void validateAndDecrementValue(final @Nonnull JSpinner spinner) {
+  private static void validateAndDecrementValue(final @NotNull JSpinner spinner) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -219,7 +219,7 @@ public class JSpinnerDriver extends JComponentDriver {
    * @since 1.2
    */
   @RunsInEDT
-  public @Nullable String textOf(@Nonnull JSpinner spinner) {
+  public @Nullable String textOf(@NotNull JSpinner spinner) {
     JTextComponent editor = findEditor(spinner);
     if (editor != null) {
       return JTextComponentTextQuery.textOf(editor);
@@ -241,14 +241,14 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws UnexpectedException if entering the text in the {@code JSpinner}'s editor fails.
    */
   @RunsInEDT
-  public void enterTextAndCommit(@Nonnull JSpinner spinner, String text) {
+  public void enterTextAndCommit(@NotNull JSpinner spinner, String text) {
     enterText(spinner, text);
     commit(spinner);
     robot.waitForIdle();
   }
 
   @RunsInEDT
-  private static void commit(final @Nonnull JSpinner spinner) {
+  private static void commit(final @NotNull JSpinner spinner) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() throws ParseException {
@@ -271,7 +271,7 @@ public class JSpinnerDriver extends JComponentDriver {
    * @see #enterTextAndCommit(JSpinner, String)
    */
   @RunsInEDT
-  public void enterText(@Nonnull JSpinner spinner, @Nonnull String text) {
+  public void enterText(@NotNull JSpinner spinner, @NotNull String text) {
     checkInEdtEnabledAndShowing(spinner);
     JTextComponent editor = findEditor(spinner);
     robot.waitForIdle();
@@ -285,7 +285,7 @@ public class JSpinnerDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private @Nullable JTextComponent findEditor(@Nonnull JSpinner spinner) {
+  private @Nullable JTextComponent findEditor(@NotNull JSpinner spinner) {
     ComponentFinder finder = robot.finder();
     List<Component> found = newArrayList(finder.findAll(spinner, EDITOR_MATCHER));
     if (found.size() != 1) {
@@ -299,7 +299,7 @@ public class JSpinnerDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static void checkEditorNotNull(final @Nonnull JSpinner spinner, final @Nullable JTextComponent editor) {
+  private static void checkEditorNotNull(final @NotNull JSpinner spinner, final @Nullable JTextComponent editor) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -320,7 +320,7 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws IllegalArgumentException if the given {@code JSpinner} does not support the given value.
    */
   @RunsInEDT
-  public void selectValue(@Nonnull JSpinner spinner, @Nonnull Object value) {
+  public void selectValue(@NotNull JSpinner spinner, @NotNull Object value) {
     try {
       setValue(spinner, value);
     } catch (IllegalArgumentException e) {
@@ -338,7 +338,7 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws ComponentLookupException if the given {@code JSpinner} does not have a {@code JTextComponent} as editor.
    */
   @RunsInEDT
-  public JTextComponent editor(@Nonnull JSpinner spinner) {
+  public JTextComponent editor(@NotNull JSpinner spinner) {
     return (JTextComponent) robot.finder().find(spinner, EDITOR_MATCHER);
   }
 
@@ -350,7 +350,7 @@ public class JSpinnerDriver extends JComponentDriver {
    * @throws AssertionError if the value of the {@code JSpinner} is not equal to the given one.
    */
   @RunsInEDT
-  public void requireValue(@Nonnull JSpinner spinner, Object value) {
+  public void requireValue(@NotNull JSpinner spinner, Object value) {
     assertThat(valueOf(spinner)).as(propertyName(spinner, VALUE_PROPERTY)).isEqualTo(value);
   }
 }

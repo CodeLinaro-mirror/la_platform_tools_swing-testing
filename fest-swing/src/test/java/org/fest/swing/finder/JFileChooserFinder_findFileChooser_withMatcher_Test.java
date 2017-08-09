@@ -17,7 +17,7 @@ package org.fest.swing.finder;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.fest.assertions.Assertions.assertThat;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFileChooser;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -72,7 +72,7 @@ public class JFileChooserFinder_findFileChooser_withMatcher_Test extends JFileCh
     }
 
     @Override
-    protected boolean isMatching(@Nonnull JFileChooser fileChooser) {
+    protected boolean isMatching(@NotNull JFileChooser fileChooser) {
       return "fileChooser".equals(fileChooser.getName());
     }
   }

@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.text.JTextComponent;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JTextComponentSelectAllTask {
   @RunsInEDT
-  static void selectAllText(final @Nonnull JTextComponent textBox) {
+  static void selectAllText(final @NotNull JTextComponent textBox) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

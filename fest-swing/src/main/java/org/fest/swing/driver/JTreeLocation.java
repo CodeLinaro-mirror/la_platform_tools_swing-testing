@@ -19,7 +19,7 @@ import static org.fest.util.Arrays.format;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
 
@@ -55,7 +55,7 @@ public final class JTreeLocation {
    * @since 1.2
    */
   @RunsInCurrentThread
-  public @Nonnull Pair<Rectangle, Point> rowBoundsAndCoordinates(@Nonnull JTree tree, int row) {
+  public @NotNull Pair<Rectangle, Point> rowBoundsAndCoordinates(@NotNull JTree tree, int row) {
     Rectangle rowBounds = tree.getRowBounds(checkRowInBounds(tree, row));
     if (rowBounds != null) {
       return Pair.of(rowBounds, pointAt(rowBounds));
@@ -81,7 +81,7 @@ public final class JTreeLocation {
    * @throws LocationUnavailableException if a tree path for the given row cannot be found.
    */
   @RunsInCurrentThread
-  public @Nonnull TreePath pathFor(@Nonnull JTree tree, int row) {
+  public @NotNull TreePath pathFor(@NotNull JTree tree, int row) {
     TreePath path = tree.getPathForRow(checkRowInBounds(tree, row));
     if (path != null) {
       return path;
@@ -106,7 +106,7 @@ public final class JTreeLocation {
    *           visible rows in the {@code JTree}.
    */
   @RunsInCurrentThread
-  public int checkRowInBounds(@Nonnull JTree tree, int row) {
+  public int checkRowInBounds(@NotNull JTree tree, int row) {
     int rowCount = tree.getRowCount();
     if (row >= 0 && row < rowCount) {
       return row;
@@ -132,7 +132,7 @@ public final class JTreeLocation {
    * @since 1.2
    */
   @RunsInCurrentThread
-  public @Nonnull Pair<Rectangle, Point> pathBoundsAndCoordinates(@Nonnull JTree tree, @Nonnull TreePath path) {
+  public @NotNull Pair<Rectangle, Point> pathBoundsAndCoordinates(@NotNull JTree tree, @NotNull TreePath path) {
     Rectangle pathBounds = tree.getPathBounds(path);
     if (pathBounds != null) {
       return Pair.of(pathBounds, pointAt(pathBounds));
@@ -140,7 +140,7 @@ public final class JTreeLocation {
     throw new LocationUnavailableException(String.format("The tree path %s is not visible", format(path.getPath())));
   }
 
-  private @Nonnull Point pointAt(@Nonnull Rectangle cellBounds) {
+  private @NotNull Point pointAt(@NotNull Rectangle cellBounds) {
     return new Point(cellBounds.x, cellBounds.y + cellBounds.height / 2);
   }
 }

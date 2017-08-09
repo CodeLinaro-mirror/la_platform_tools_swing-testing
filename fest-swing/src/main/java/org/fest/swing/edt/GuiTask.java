@@ -18,7 +18,7 @@ import static javax.swing.SwingUtilities.isEventDispatchThread;
 
 import org.fest.swing.exception.ActionFailedException;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Task that should be executed in the event dispatch thread (EDT.)
@@ -29,7 +29,7 @@ public abstract class GuiTask extends GuiAction {
   /**
    * Runs exectutable {@code executable} in the event dispatch thread (EDT).
    */
-  public static void execute(@Nonnull GuiTask.Executable executable) {
+  public static void execute(@NotNull GuiTask.Executable executable) {
     GuiActionRunner.execute(new GuiTask() {
       @Override
       protected void executeInEDT() throws Throwable {

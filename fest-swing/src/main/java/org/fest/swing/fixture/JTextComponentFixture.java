@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.text.JTextComponent;
 
 import org.fest.swing.core.Robot;
@@ -41,7 +41,7 @@ public class JTextComponentFixture extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JTextComponentFixture(@Nonnull Robot robot, @Nonnull JTextComponent target) {
+  public JTextComponentFixture(@NotNull Robot robot, @NotNull JTextComponent target) {
     super(JTextComponentFixture.class, robot, target);
   }
 
@@ -54,12 +54,12 @@ public class JTextComponentFixture extends
    * @throws ComponentLookupException if a matching {@code JTextComponent} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JTextComponent} is found.
    */
-  public JTextComponentFixture(@Nonnull Robot robot, @Nullable String textComponentName) {
+  public JTextComponentFixture(@NotNull Robot robot, @Nullable String textComponentName) {
     super(JTextComponentFixture.class, robot, textComponentName, JTextComponent.class);
   }
 
   @Override
-  protected @Nonnull JTextComponentDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JTextComponentDriver createDriver(@NotNull Robot robot) {
     return new JTextComponentDriver(robot);
   }
 
@@ -83,7 +83,7 @@ public class JTextComponentFixture extends
    * @throws ActionFailedException if the selecting the text in the given range fails.
    */
   @Override
-  public @Nonnull JTextComponentFixture select(@Nonnull String text) {
+  public @NotNull JTextComponentFixture select(@NotNull String text) {
     driver().selectText(target(), text);
     return this;
   }
@@ -99,7 +99,7 @@ public class JTextComponentFixture extends
    * @throws ActionFailedException if the selecting the text in the given range fails.
    */
   @Override
-  public @Nonnull JTextComponentFixture selectText(int start, int end) {
+  public @NotNull JTextComponentFixture selectText(int start, int end) {
     driver().selectText(target(), start, end);
     return this;
   }
@@ -112,7 +112,7 @@ public class JTextComponentFixture extends
    * @throws IllegalStateException if this fixture's {@code JTextComponent} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTextComponentFixture selectAll() {
+  public @NotNull JTextComponentFixture selectAll() {
     driver().selectAll(target());
     return this;
   }
@@ -125,7 +125,7 @@ public class JTextComponentFixture extends
    * @throws IllegalStateException if this fixture's {@code JTextComponent} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTextComponentFixture deleteText() {
+  public @NotNull JTextComponentFixture deleteText() {
     driver().deleteText(target());
     return this;
   }
@@ -139,7 +139,7 @@ public class JTextComponentFixture extends
    * @throws IllegalStateException if this fixture's {@code JTextComponent} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTextComponentFixture enterText(@Nonnull String text) {
+  public @NotNull JTextComponentFixture enterText(@NotNull String text) {
     driver().enterText(target(), text);
     return this;
   }
@@ -156,7 +156,7 @@ public class JTextComponentFixture extends
    * @throws IllegalStateException if this fixture's {@code JTextComponent} is disabled.
    * @throws IllegalStateException if this fixture's {@code JTextComponent} is not showing on the screen.
    */
-  public @Nonnull JTextComponentFixture setText(@Nullable String text) {
+  public @NotNull JTextComponentFixture setText(@Nullable String text) {
     driver().setText(target(), text);
     return this;
   }
@@ -169,7 +169,7 @@ public class JTextComponentFixture extends
    * @throws AssertionError if the text of this fixture's {@code JTextComponent} is not equal to the given one.
    */
   @Override
-  public @Nonnull JTextComponentFixture requireText(@Nullable String expected) {
+  public @NotNull JTextComponentFixture requireText(@Nullable String expected) {
     driver().requireText(target(), expected);
     return this;
   }
@@ -184,7 +184,7 @@ public class JTextComponentFixture extends
    * @since 1.2
    */
   @Override
-  public @Nonnull JTextComponentFixture requireText(@Nonnull Pattern pattern) {
+  public @NotNull JTextComponentFixture requireText(@NotNull Pattern pattern) {
     driver().requireText(target(), pattern);
     return this;
   }
@@ -196,7 +196,7 @@ public class JTextComponentFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JTextComponentFixture requireEditable() {
+  public @NotNull JTextComponentFixture requireEditable() {
     driver().requireEditable(target());
     return this;
   }
@@ -208,7 +208,7 @@ public class JTextComponentFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JTextComponentFixture requireNotEditable() {
+  public @NotNull JTextComponentFixture requireNotEditable() {
     driver().requireNotEditable(target());
     return this;
   }
@@ -219,7 +219,7 @@ public class JTextComponentFixture extends
    * @return this fixture.
    * @throws AssertionError if the target text component is not empty.
    */
-  public @Nonnull JTextComponentFixture requireEmpty() {
+  public @NotNull JTextComponentFixture requireEmpty() {
     driver().requireEmpty(target());
     return this;
   }

@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -31,17 +31,17 @@ import org.fest.swing.edt.GuiTask;
  */
 public final class ComponentSetVisibleTask {
   @RunsInEDT
-  public static void show(@Nonnull Component c) {
+  public static void show(@NotNull Component c) {
     setVisible(c, true);
   }
 
   @RunsInEDT
-  public static void hide(@Nonnull Component c) {
+  public static void hide(@NotNull Component c) {
     setVisible(c, false);
   }
 
   @RunsInEDT
-  public static void setVisible(final @Nonnull Component c, final boolean visible) {
+  public static void setVisible(final @NotNull Component c, final boolean visible) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

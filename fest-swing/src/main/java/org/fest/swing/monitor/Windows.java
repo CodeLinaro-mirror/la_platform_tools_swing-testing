@@ -22,10 +22,9 @@ import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import javax.annotation.Nonnull;
-import javax.annotation.concurrent.GuardedBy;
-import javax.annotation.concurrent.ThreadSafe;
-
+import net.jcip.annotations.GuardedBy;
+import net.jcip.annotations.ThreadSafe;
+import org.jetbrains.annotations.NotNull;
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.util.VisibleForTesting;
 
@@ -89,7 +88,7 @@ class Windows {
    * @param w the given window.
    */
   @RunsInCurrentThread
-  void markExisting(@Nonnull Window w) {
+  void markExisting(@NotNull Window w) {
     synchronized (lock) {
       open.put(w, true);
       if (!w.isShowing()) {
@@ -103,7 +102,7 @@ class Windows {
    * 
    * @param w the given window.
    */
-  void markAsHidden(@Nonnull Window w) {
+  void markAsHidden(@NotNull Window w) {
     synchronized (lock) {
       hidden.put(w, true);
       removeWindowFrom(w, pending);
@@ -115,7 +114,7 @@ class Windows {
    * 
    * @param w the given window.
    */
-  void markAsShowing(final @Nonnull Window w) {
+  void markAsShowing(final @NotNull Window w) {
     synchronized (lock) {
       TimerTask task = new TimerTask() {
         @Override
@@ -133,7 +132,7 @@ class Windows {
    * 
    * @param w the given window.
    */
-  void markAsReady(@Nonnull Window w) {
+  void markAsReady(@NotNull Window w) {
     synchronized (lock) {
       if (!pending.containsKey(w)) {
         return;
@@ -148,7 +147,7 @@ class Windows {
    * 
    * @param w the given window.
    */
-  void markAsClosed(@Nonnull Window w) {
+  void markAsClosed(@NotNull Window w) {
     synchronized (lock) {
       removeWindowFrom(w, open, hidden, pending);
       closed.put(w, true);
@@ -167,7 +166,7 @@ class Windows {
    * @param c the given {@code Component}.
    * @return {@code true} if the given {@code Component} is a closed {@code Window}, {@code false} otherwise.
    */
-  boolean isClosed(@Nonnull Component c) {
+  boolean isClosed(@NotNull Component c) {
     synchronized (lock) {
       return closed.containsKey(c);
     }
@@ -179,7 +178,7 @@ class Windows {
    * @param w the given {@code Window}.
    * @return {@code true} if the given {@code Window} is ready to receive OS-level event input, {@code false} otherwise.
    */
-  boolean isReady(@Nonnull Window w) {
+  boolean isReady(@NotNull Window w) {
     synchronized (lock) {
       return open.containsKey(w) && !hidden.containsKey(w);
     }
@@ -191,7 +190,7 @@ class Windows {
    * @param w the given {@code Window}.
    * @return {@code true} if the given {@code Window} is hidden, {@code false} otherwise.
    */
-  boolean isHidden(@Nonnull Window w) {
+  boolean isHidden(@NotNull Window w) {
     synchronized (lock) {
       return hidden.containsKey(w);
     }
@@ -204,7 +203,7 @@ class Windows {
    * @return {@code true} if the given {@code Window} is showing but not not ready to receive OS-level event input,
    *         {@code false} otherwise.
    */
-  boolean isShowingButNotReady(@Nonnull Window w) {
+  boolean isShowingButNotReady(@NotNull Window w) {
     synchronized (lock) {
       return pending.containsKey(w);
     }

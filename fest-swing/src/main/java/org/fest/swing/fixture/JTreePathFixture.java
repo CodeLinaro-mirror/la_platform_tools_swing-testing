@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.core.MouseButton;
 import org.fest.swing.core.MouseClickInfo;
@@ -40,7 +40,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @param tree handles the {@code JTree} containing the node with the given path.
    * @param path the given path.
    */
-  protected JTreePathFixture(@Nonnull JTreeFixture tree, @Nonnull String path) {
+  protected JTreePathFixture(@NotNull JTreeFixture tree, @NotNull String path) {
     this.tree = tree;
     this.path = path;
   }
@@ -55,7 +55,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @since 1.2
    */
   @Override
-  public @Nonnull JTreePathFixture expand() {
+  public @NotNull JTreePathFixture expand() {
     tree.expandPath(path());
     return this;
   }
@@ -70,7 +70,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @since 1.2
    */
   @Override
-  public @Nonnull JTreePathFixture collapse() {
+  public @NotNull JTreePathFixture collapse() {
     tree.collapsePath(path());
     return this;
   }
@@ -84,7 +84,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws IllegalStateException if this fixture's {@code JTree} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTreePathFixture select() {
+  public @NotNull JTreePathFixture select() {
     tree.selectPath(path());
     return this;
   }
@@ -97,7 +97,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTreePathFixture click() {
+  public @NotNull JTreePathFixture click() {
     tree.clickPath(path());
     return this;
   }
@@ -112,7 +112,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTreePathFixture click(@Nonnull MouseButton button) {
+  public @NotNull JTreePathFixture click(@NotNull MouseButton button) {
     tree.clickPath(path(), button);
     return this;
   }
@@ -127,7 +127,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTreePathFixture click(@Nonnull MouseClickInfo mouseClickInfo) {
+  public @NotNull JTreePathFixture click(@NotNull MouseClickInfo mouseClickInfo) {
     tree.clickPath(path(), mouseClickInfo);
     return this;
   }
@@ -140,7 +140,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTreePathFixture doubleClick() {
+  public @NotNull JTreePathFixture doubleClick() {
     tree.doubleClickPath(path());
     return this;
   }
@@ -153,7 +153,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTreePathFixture rightClick() {
+  public @NotNull JTreePathFixture rightClick() {
     tree.rightClickPath(path());
     return this;
   }
@@ -166,7 +166,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws IllegalStateException if the {@code JTree} is not showing on the screen.
    */
   @Override
-  public @Nonnull JTreePathFixture drag() {
+  public @NotNull JTreePathFixture drag() {
     tree.drag(path());
     return this;
   }
@@ -180,7 +180,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws ActionFailedException if there is no drag action in effect.
    */
   @Override
-  public @Nonnull JTreePathFixture drop() {
+  public @NotNull JTreePathFixture drop() {
     tree.drop(path());
     return this;
   }
@@ -194,7 +194,7 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public @Nonnull JPopupMenuFixture showPopupMenu() {
+  public @NotNull JPopupMenuFixture showPopupMenu() {
     return tree.showPopupMenuAt(path());
   }
 
@@ -209,12 +209,12 @@ public class JTreePathFixture implements JTreeNodeFixture<JTreePathFixture> {
   /**
    * @return the path of this fixture's node.
    */
-  public @Nonnull String path() {
+  public @NotNull String path() {
     return path;
   }
 
   @VisibleForTesting
-  @Nonnull JTreeFixture treeFixture() {
+  @NotNull JTreeFixture treeFixture() {
     return tree;
   }
 }

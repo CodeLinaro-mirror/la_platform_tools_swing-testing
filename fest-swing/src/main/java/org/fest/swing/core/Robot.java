@@ -20,8 +20,8 @@ import java.awt.Point;
 import java.awt.Window;
 import java.awt.event.InputEvent;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JPopupMenu;
 
 import org.fest.swing.exception.ActionFailedException;
@@ -39,17 +39,17 @@ public interface Robot {
   /**
    * @return the {@code ComponentHierarchy} being used by this robot.
    */
-  @Nonnull ComponentHierarchy hierarchy();
+  @NotNull ComponentHierarchy hierarchy();
 
   /**
    * @return the {@code ComponentFinder} being used by this robot.
    */
-  @Nonnull ComponentFinder finder();
+  @NotNull ComponentFinder finder();
 
   /**
    * @return the {@code ComponentPrinter} being used by this robot.
    */
-  @Nonnull ComponentPrinter printer();
+  @NotNull ComponentPrinter printer();
 
   /**
    * Safely display an AWT or Swing {@code Window} with proper EDT synchronization. This method blocks until the
@@ -57,7 +57,7 @@ public interface Robot {
    * 
    * @param w the window to display.
    */
-  void showWindow(@Nonnull Window w);
+  void showWindow(@NotNull Window w);
 
   /**
    * Safely display an AWT or Swing {@code Window} with proper EDT synchronization. This method blocks until the
@@ -66,7 +66,7 @@ public interface Robot {
    * @param w the window to display.
    * @param size the size of the window to display.
    */
-  void showWindow(@Nonnull Window w, @Nonnull Dimension size);
+  void showWindow(@NotNull Window w, @NotNull Dimension size);
 
   /**
    * <p>
@@ -85,14 +85,14 @@ public interface Robot {
    *          resized.
    * @param pack flag that indicates if the window should be packed or not. By packed we mean calling {@code w.pack()}.
    */
-  void showWindow(@Nonnull Window w, @Nullable Dimension size, boolean pack);
+  void showWindow(@NotNull Window w, @Nullable Dimension size, boolean pack);
 
   /**
    * Simulates a user closing the given AWT or Swing {@code Window}.
    * 
    * @param w the {@code Window} to close.
    */
-  void close(@Nonnull Window w);
+  void close(@NotNull Window w);
 
   /**
    * Gives input focus to the given AWT or Swing {@code Component}. Note that the {@code Component} may not yet have
@@ -100,14 +100,14 @@ public interface Robot {
    * 
    * @param c the {@code Component} to give focus to.
    */
-  void focus(@Nonnull Component c);
+  void focus(@NotNull Component c);
 
   /**
    * Gives input focus to the given AWT or Swing {@code Component} and waits until the {@code Component} has focus.
    * 
    * @param c the {@code Component} to give focus to.
    */
-  void focusAndWaitForFocusGain(@Nonnull Component c);
+  void focusAndWaitForFocusGain(@NotNull Component c);
 
   /**
    * Cleans up any used resources (keyboard, mouse, open windows and {@link ScreenLock}) used by this {@code Robot}.
@@ -135,7 +135,7 @@ public interface Robot {
    * @param c the {@code Component} to click on.
    * @throws ActionFailedException if the {@code Component} to click is out of the boundaries of the screen.
    */
-  void click(@Nonnull Component c);
+  void click(@NotNull Component c);
 
   /**
    * Simulates a user right-clicking the given AWT or Swing {@code Component}.
@@ -143,7 +143,7 @@ public interface Robot {
    * @param c the {@code Component} to click on.
    * @throws ActionFailedException if the {@code Component} to click is out of the boundaries of the screen.
    */
-  void rightClick(@Nonnull Component c);
+  void rightClick(@NotNull Component c);
 
   /**
    * Simulates a user clicking once the given AWT or Swing {@code Component} using the given mouse button.
@@ -152,7 +152,7 @@ public interface Robot {
    * @param button the mouse button to use.
    * @throws ActionFailedException if the {@code Component} to click is out of the boundaries of the screen.
    */
-  void click(@Nonnull Component c, @Nonnull MouseButton button);
+  void click(@NotNull Component c, @NotNull MouseButton button);
 
   /**
    * Simulates a user double-clicking the given AWT or Swing {@code Component}.
@@ -160,7 +160,7 @@ public interface Robot {
    * @param c the {@code Component} to click on.
    * @throws ActionFailedException if the {@code Component} to click is out of the boundaries of the screen.
    */
-  void doubleClick(@Nonnull Component c);
+  void doubleClick(@NotNull Component c);
 
   /**
    * Simulates a user clicking the given mouse button, the given times on the given AWT or Swing {@code Component}.
@@ -170,7 +170,7 @@ public interface Robot {
    * @param times the number of times to click the given mouse button.
    * @throws ActionFailedException if the {@code Component} to click is out of the boundaries of the screen.
    */
-  void click(@Nonnull Component c, @Nonnull MouseButton button, int times);
+  void click(@NotNull Component c, @NotNull MouseButton button, int times);
 
   /**
    * Simulates a user clicking at the given position on the given AWT or Swing {@code Component}.
@@ -179,7 +179,7 @@ public interface Robot {
    * @param where the given coordinates, relative to the given {@code Component}.
    * @throws ActionFailedException if the {@code Component} to click is out of the boundaries of the screen.
    */
-  void click(@Nonnull Component c, @Nonnull Point where);
+  void click(@NotNull Component c, @NotNull Point where);
 
   /**
    * Simulates a user clicking the given mouse button, the given times at the given position on the given AWT or Swing
@@ -191,7 +191,7 @@ public interface Robot {
    * @param times the number of times to click the given mouse button.
    * @throws ActionFailedException if the {@code Component} to click is out of the boundaries of the screen.
    */
-  void click(@Nonnull Component c, @Nonnull Point where, @Nonnull MouseButton button, int times);
+  void click(@NotNull Component c, @NotNull Point where, @NotNull MouseButton button, int times);
 
   /**
    * Simulates a user clicking the given mouse button, the given times at the given absolute coordinates.
@@ -200,14 +200,14 @@ public interface Robot {
    * @param button the mouse button to click.
    * @param times the number of times to click the given mouse button.
    */
-  void click(@Nonnull Point where, @Nonnull MouseButton button, int times);
+  void click(@NotNull Point where, @NotNull MouseButton button, int times);
 
   /**
    * Simulates a user pressing a mouse button.
    * 
    * @param button the mouse button to press.
    */
-  void pressMouse(@Nonnull MouseButton button);
+  void pressMouse(@NotNull MouseButton button);
 
   /**
    * Simulates a user pressing the left mouse button on the given AWT or Swing {@code Component}.
@@ -215,7 +215,7 @@ public interface Robot {
    * @param c the {@code Component} to click on.
    * @param where the given coordinates, relative to the given {@code Component}.
    */
-  void pressMouse(@Nonnull Component c, @Nonnull Point where);
+  void pressMouse(@NotNull Component c, @NotNull Point where);
 
   /**
    * Simulates a user pressing the given mouse button on the given AWT or Swing {@code Component}.
@@ -224,7 +224,7 @@ public interface Robot {
    * @param where the given coordinates, relative to the given {@code Component}.
    * @param button the mouse button to press.
    */
-  void pressMouse(@Nonnull Component c, @Nonnull Point where, @Nonnull MouseButton button);
+  void pressMouse(@NotNull Component c, @NotNull Point where, @NotNull MouseButton button);
 
   /**
    * Simulates a user pressing the given mouse button on the given coordinates.
@@ -233,14 +233,14 @@ public interface Robot {
    * @param button the mouse button to press.
    * @since 1.1
    */
-  void pressMouse(@Nonnull Point where, @Nonnull MouseButton button);
+  void pressMouse(@NotNull Point where, @NotNull MouseButton button);
 
   /**
    * Simulates a user moving the mouse pointer to the center of the given AWT or Swing {@code Component}.
    * 
    * @param c the given {@code Component}.
    */
-  void moveMouse(@Nonnull Component c);
+  void moveMouse(@NotNull Component c);
 
   /**
    * Simulates a user moving the mouse pointer to the given coordinates relative to the given AWT or Swing
@@ -250,7 +250,7 @@ public interface Robot {
    * @param p the given coordinates, relative to the given {@code Component}.
    * @throws ActionFailedException if the given {@code Component} is not showing and ready for input.
    */
-  void moveMouse(@Nonnull Component c, @Nonnull Point p);
+  void moveMouse(@NotNull Component c, @NotNull Point p);
 
   /**
    * Simulates a user moving the mouse pointer to the given coordinates relative to the given AWT or Swing
@@ -261,7 +261,7 @@ public interface Robot {
    * @param y Y coordinate, relative to the given {@code Component}.
    * @throws ActionFailedException if the given {@code Component} is not showing and ready for input.
    */
-  void moveMouse(@Nonnull Component c, int x, int y);
+  void moveMouse(@NotNull Component c, int x, int y);
 
   /**
    * Simulates a user moving the mouse pointer to the given coordinates.
@@ -269,7 +269,7 @@ public interface Robot {
    * @param p the given coordinates.
    * @since 1.1
    */
-  void moveMouse(@Nonnull Point p);
+  void moveMouse(@NotNull Point p);
 
   /**
    * Simulates a user moving the mouse pointer to the given coordinates.
@@ -285,7 +285,7 @@ public interface Robot {
    * 
    * @param button the mouse button to release.
    */
-  void releaseMouse(@Nonnull MouseButton button);
+  void releaseMouse(@NotNull MouseButton button);
 
   /**
    * Releases any mouse button(s) used by the robot.
@@ -300,7 +300,7 @@ public interface Robot {
    * @param amount number of "notches" to move the mouse wheel. Negative values indicate movement up/away from the user,
    *          while positive values indicate movement down/towards the user.
    */
-  void rotateMouseWheel(@Nonnull Component c, int amount);
+  void rotateMouseWheel(@NotNull Component c, int amount);
 
   /**
    * Rotates the scroll wheel on wheel-equipped mice.
@@ -315,7 +315,7 @@ public interface Robot {
    * 
    * @param c the given {@code Component}.
    */
-  void jitter(@Nonnull Component c);
+  void jitter(@NotNull Component c);
 
   /**
    * Makes the mouse pointer show small quick jumpy movements on the given AWT or Swing {@code Component} at the given
@@ -324,7 +324,7 @@ public interface Robot {
    * @param c the given {@code Component}.
    * @param where the given point.
    */
-  void jitter(@Nonnull Component c, @Nonnull Point where);
+  void jitter(@NotNull Component c, @NotNull Point where);
 
   /**
    * Simulates a user entering the given text. Note that this method the key strokes to the AWT or Swing
@@ -332,7 +332,7 @@ public interface Robot {
    * 
    * @param text the text to enter.
    */
-  void enterText(@Nonnull String text);
+  void enterText(@NotNull String text);
 
   /**
    * Simulates a user entering the given text to the specified {@code Component}.
@@ -340,7 +340,7 @@ public interface Robot {
    * @param text the text to enter.
    * @param c the given {@code Component}.
    */
-  void enterText(@Nonnull String text, @Nonnull Component c);
+  void enterText(@NotNull String text, @NotNull Component c);
 
   /**
    * Types the given character. Note that this method sends the key strokes to the AWT or Swing {@code Component} that
@@ -356,7 +356,7 @@ public interface Robot {
    * @param character the character to type.
    * @param c the given {@code Component}.
    */
-  void type(char character, @Nonnull Component c);
+  void type(char character, @NotNull Component c);
 
   /**
    * Type the given key code with the given modifiers. Modifiers is a mask from the available
@@ -366,7 +366,7 @@ public interface Robot {
    * @param modifiers the given modifiers.
    * @throws IllegalArgumentException if the given code is not a valid key code.
    */
-  void pressAndReleaseKey(int keyCode, @Nonnull int... modifiers);
+  void pressAndReleaseKey(int keyCode, @NotNull int... modifiers);
 
   /**
    * Simulates a user pressing and releasing the given keys. This method does not affect the current focus.
@@ -375,7 +375,7 @@ public interface Robot {
    * @see java.awt.event.KeyEvent
    * @throws IllegalArgumentException if any of the given codes is not a valid key code.
    */
-  void pressAndReleaseKeys(@Nonnull int... keyCodes);
+  void pressAndReleaseKeys(@NotNull int... keyCodes);
 
   /**
    * Simulates a user pressing given key. This method does not affect the current focus.
@@ -437,7 +437,7 @@ public interface Robot {
    * @return {@code true} if the given {@code Component} is ready for input, {@code false} otherwise.
    * @throws ActionFailedException if the given {@code Component} does not have a {@code Window} ancestor.
    */
-  boolean isReadyForInput(@Nonnull Component c);
+  boolean isReadyForInput(@NotNull Component c);
 
   /**
    * Shows a {@code JPopupMenu}.
@@ -446,7 +446,7 @@ public interface Robot {
    * @return the displayed {@code JPopupMenu}.
    * @throws ComponentLookupException if a {@code JPopupMenu} cannot be found.
    */
-  @Nonnull JPopupMenu showPopupMenu(@Nonnull Component invoker);
+  @NotNull JPopupMenu showPopupMenu(@NotNull Component invoker);
 
   /**
    * Shows a {@code JPopupMenu} at the given coordinates.
@@ -456,7 +456,7 @@ public interface Robot {
    * @return the displayed {@code JPopupMenu}.
    * @throws ComponentLookupException if a {@code JPopupMenu} cannot be found.
    */
-  @Nonnull JPopupMenu showPopupMenu(@Nonnull Component invoker, @Nonnull Point location);
+  @NotNull JPopupMenu showPopupMenu(@NotNull Component invoker, @NotNull Point location);
 
   /**
    * @return the currently active {@code JPopupMenu} or {@code null}, if no pop-up is currently showing.
@@ -473,7 +473,7 @@ public interface Robot {
   /**
    * @return the configuration settings for this {@code Robot}.
    */
-  @Nonnull Settings settings();
+  @NotNull Settings settings();
 
   /**
    * Indicates whether this {@code Robot} is active. Being "active" means that {@link #cleanUp()} has not been called

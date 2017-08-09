@@ -21,7 +21,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JSlider;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -54,7 +54,7 @@ public class JSliderDriver extends JComponentDriver {
    * 
    * @param robot the robot to use to simulate user input.
    */
-  public JSliderDriver(@Nonnull Robot robot) {
+  public JSliderDriver(@NotNull Robot robot) {
     super(robot);
     location = new JSliderLocation();
   }
@@ -67,13 +67,13 @@ public class JSliderDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JSlider} is not showing on the screen.
    */
   @RunsInEDT
-  public void slideToMaximum(@Nonnull JSlider slider) {
+  public void slideToMaximum(@NotNull JSlider slider) {
     slide(slider, findSlideToMaximumInfo(slider, location()));
   }
 
   @RunsInEDT
-  private static @Nonnull Pair<Integer, GenericRange<Point>> findSlideToMaximumInfo(final @Nonnull JSlider slider,
-      final @Nonnull JSliderLocation location) {
+  private static @NotNull Pair<Integer, GenericRange<Point>> findSlideToMaximumInfo(final @NotNull JSlider slider,
+      final @NotNull JSliderLocation location) {
     Pair<Integer, GenericRange<Point>> result = execute(new GuiQuery<Pair<Integer, GenericRange<Point>>>() {
       @Override
       protected Pair<Integer, GenericRange<Point>> executeInEDT() {
@@ -94,13 +94,13 @@ public class JSliderDriver extends JComponentDriver {
    * @throws IllegalStateException if the {@code JSlider} is not showing on the screen.
    */
   @RunsInEDT
-  public void slideToMinimum(@Nonnull JSlider slider) {
+  public void slideToMinimum(@NotNull JSlider slider) {
     slide(slider, findSlideToMinimumInfo(slider, location()));
   }
 
   @RunsInEDT
-  private static @Nonnull Pair<Integer, GenericRange<Point>> findSlideToMinimumInfo(final @Nonnull JSlider slider,
-      final @Nonnull JSliderLocation location) {
+  private static @NotNull Pair<Integer, GenericRange<Point>> findSlideToMinimumInfo(final @NotNull JSlider slider,
+      final @NotNull JSliderLocation location) {
     Pair<Integer, GenericRange<Point>> result = execute(new GuiQuery<Pair<Integer, GenericRange<Point>>>() {
       @Override
       protected Pair<Integer, GenericRange<Point>> executeInEDT() {
@@ -114,7 +114,7 @@ public class JSliderDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private void slide(@Nonnull JSlider slider, @Nonnull Pair<Integer, GenericRange<Point>> slideInfo) {
+  private void slide(@NotNull JSlider slider, @NotNull Pair<Integer, GenericRange<Point>> slideInfo) {
     slide(slider, slideInfo.first, checkNotNull(slideInfo.second));
   }
 
@@ -128,13 +128,13 @@ public class JSliderDriver extends JComponentDriver {
    * @throws IllegalArgumentException if the given position is not within the {@code JSlider} bounds.
    */
   @RunsInEDT
-  public void slide(@Nonnull JSlider slider, int value) {
+  public void slide(@NotNull JSlider slider, int value) {
     GenericRange<Point> slideInfo = findSlideInfo(slider, location(), value);
     slide(slider, value, slideInfo);
   }
 
   @RunsInEDT
-  private void slide(@Nonnull JSlider slider, int value, @Nonnull GenericRange<Point> fromAndTo) {
+  private void slide(@NotNull JSlider slider, int value, @NotNull GenericRange<Point> fromAndTo) {
     moveMouseIgnoringAnyError(slider, fromAndTo.from());
     moveMouseIgnoringAnyError(slider, fromAndTo.to());
     setValue(slider, value);
@@ -142,8 +142,8 @@ public class JSliderDriver extends JComponentDriver {
   }
 
   @RunsInEDT
-  private static @Nonnull GenericRange<Point> findSlideInfo(final @Nonnull JSlider slider,
-      final @Nonnull JSliderLocation location, final int value) {
+  private static @NotNull GenericRange<Point> findSlideInfo(final @NotNull JSlider slider,
+      final @NotNull JSliderLocation location, final int value) {
     GenericRange<Point> result = execute(new GuiQuery<GenericRange<Point>>() {
       @Override
       protected GenericRange<Point> executeInEDT() {
@@ -156,7 +156,7 @@ public class JSliderDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static void checkValueInBounds(@Nonnull JSlider slider, int value) {
+  private static void checkValueInBounds(@NotNull JSlider slider, int value) {
     int min = slider.getMinimum();
     int max = slider.getMaximum();
     if (value >= min && value <= max) {
@@ -167,13 +167,13 @@ public class JSliderDriver extends JComponentDriver {
   }
 
   @RunsInCurrentThread
-  private static GenericRange<Point> slideInfo(@Nonnull JSlider slider, JSliderLocation location, int value) {
+  private static GenericRange<Point> slideInfo(@NotNull JSlider slider, JSliderLocation location, int value) {
     Point from = location.pointAt(slider, slider.getValue());
     Point to = location.pointAt(slider, value);
     return new GenericRange<Point>(from, to);
   }
 
-  private @Nonnull JSliderLocation location() {
+  private @NotNull JSliderLocation location() {
     return location;
   }
 }

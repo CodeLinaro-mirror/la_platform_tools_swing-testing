@@ -22,7 +22,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.BorderLayout;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JLabel;
 import javax.swing.JToolBar;
 
@@ -88,7 +88,7 @@ public class AbstractContainerFixture_toolBar_Test extends RobotBasedTestCase {
     robot.showWindow(window);
     JToolBarFixture toolBar = fixture.toolBar(new GenericTypeMatcher<JToolBar>(JToolBar.class) {
       @Override
-      protected boolean isMatching(@Nonnull JToolBar t) {
+      protected boolean isMatching(@NotNull JToolBar t) {
         return "myToolBar".equals(t.getName());
       }
     });
@@ -105,7 +105,7 @@ public class AbstractContainerFixture_toolBar_Test extends RobotBasedTestCase {
   private static class MyWindow extends TestWindow {
     final JToolBar toolBar = new JToolBar();
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -115,7 +115,7 @@ public class AbstractContainerFixture_toolBar_Test extends RobotBasedTestCase {
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       toolBar.setName("myToolBar");
       setLayout(new BorderLayout());

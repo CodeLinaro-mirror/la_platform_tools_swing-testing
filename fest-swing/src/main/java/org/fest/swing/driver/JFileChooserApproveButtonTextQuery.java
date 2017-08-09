@@ -16,8 +16,8 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JFileChooser;
 import javax.swing.plaf.FileChooserUI;
 
@@ -38,7 +38,7 @@ import org.fest.util.Strings;
 final class JFileChooserApproveButtonTextQuery {
   @RunsInEDT
   static @Nullable
-  String approveButtonTextFrom(final @Nonnull JFileChooser fileChooser) {
+  String approveButtonTextFrom(final @NotNull JFileChooser fileChooser) {
     return execute(new GuiQuery<String>() {
       @Override
       protected @Nullable

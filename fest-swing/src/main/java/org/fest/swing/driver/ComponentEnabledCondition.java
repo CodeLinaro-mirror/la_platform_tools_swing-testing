@@ -21,7 +21,7 @@ import static org.fest.util.Strings.concat;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.assertions.Description;
 import org.fest.swing.annotation.RunsInEDT;
@@ -36,19 +36,19 @@ import org.fest.swing.timing.Condition;
 class ComponentEnabledCondition extends Condition {
   private Component c;
 
-  static @Nonnull ComponentEnabledCondition untilIsEnabled(@Nonnull Component c) {
+  static @NotNull ComponentEnabledCondition untilIsEnabled(@NotNull Component c) {
     return new ComponentEnabledCondition(c);
   }
 
-  private ComponentEnabledCondition(@Nonnull Component c) {
+  private ComponentEnabledCondition(@NotNull Component c) {
     super(description(c));
     this.c = c;
   }
 
-  private static @Nonnull Description description(final @Nonnull Component c) {
+  private static @NotNull Description description(final @NotNull Component c) {
     return new GuiLazyLoadingDescription() {
       @Override
-      protected @Nonnull String loadDescription() {
+      protected @NotNull String loadDescription() {
         return concat(format(c), " to be enabled");
       }
     };

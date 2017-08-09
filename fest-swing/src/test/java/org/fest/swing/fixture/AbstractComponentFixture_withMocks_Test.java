@@ -28,7 +28,7 @@ import static org.mockito.Mockito.when;
 import java.awt.Component;
 import java.awt.Font;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.core.KeyPressInfo;
 import org.fest.swing.core.MouseClickInfo;
@@ -185,7 +185,7 @@ public class AbstractComponentFixture_withMocks_Test {
     }
 
     @Override
-    protected @Nonnull ComponentDriver createDriver(@Nonnull Robot robot) {
+    protected @NotNull ComponentDriver createDriver(@NotNull Robot robot) {
       return mock(ComponentDriver.class);
     }
   }

@@ -21,7 +21,7 @@ import static org.fest.util.Lists.newArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.KeyStroke;
 
 /**
@@ -35,7 +35,7 @@ import javax.swing.KeyStroke;
 class ParsedKeyStrokeMappingProvider implements KeyStrokeMappingProvider {
   private final List<KeyStrokeMapping> mappings = newArrayList();
 
-  ParsedKeyStrokeMappingProvider(@Nonnull List<KeyStrokeMapping> mappings) {
+  ParsedKeyStrokeMappingProvider(@NotNull List<KeyStrokeMapping> mappings) {
     this.mappings.addAll(defaultMappings());
     this.mappings.addAll(mappings);
   }
@@ -54,7 +54,7 @@ class ParsedKeyStrokeMappingProvider implements KeyStrokeMappingProvider {
    * @return the mapping of characters and {@code KeyStroke}s.
    */
   @Override
-  public @Nonnull Collection<KeyStrokeMapping> keyStrokeMappings() {
+  public @NotNull Collection<KeyStrokeMapping> keyStrokeMappings() {
     return unmodifiableList(mappings);
   }
 }

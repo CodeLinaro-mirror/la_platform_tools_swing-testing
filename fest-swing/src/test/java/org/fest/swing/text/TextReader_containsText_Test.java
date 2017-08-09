@@ -19,7 +19,7 @@ import static org.fest.swing.test.builder.JLabels.label;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JButton;
 
 import org.fest.swing.test.core.EDTSafeTestCase;
@@ -72,7 +72,7 @@ public class TextReader_containsText_Test extends EDTSafeTestCase {
     }
 
     @Override
-    protected boolean checkContainsText(@Nonnull JButton button, @Nonnull String text) {
+    protected boolean checkContainsText(@NotNull JButton button, @NotNull String text) {
       return button.getText().contains(text);
     }
   }

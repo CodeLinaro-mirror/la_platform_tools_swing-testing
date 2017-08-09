@@ -17,8 +17,8 @@ package org.fest.swing.driver;
 import static org.fest.swing.driver.JListItemPreconditions.checkIndexInBounds;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JList;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,8 +32,8 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JListItemValueQuery {
   @RunsInEDT
-  static @Nullable String itemValue(final @Nonnull JList list, final int index,
-      final @Nonnull JListCellReader cellReader) {
+  static @Nullable String itemValue(final @NotNull JList list, final int index,
+      final @NotNull JListCellReader cellReader) {
     return execute(new GuiQuery<String>() {
       @Override
       protected String executeInEDT() {

@@ -20,7 +20,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Container;
 import java.awt.Insets;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -40,8 +40,8 @@ public final class ContainerInsetsQuery {
    * @see Container#getInsets()
    */
   @RunsInEDT
-  public static @Nonnull
-  Insets insetsOf(final @Nonnull Container container) {
+  public static @NotNull
+  Insets insetsOf(final @NotNull Container container) {
     Insets result = execute(new GuiQuery<Insets>() {
       @Override
       protected Insets executeInEDT() {

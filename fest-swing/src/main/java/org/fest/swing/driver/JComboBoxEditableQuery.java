@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.util.Preconditions;
  */
 final class JComboBoxEditableQuery {
   @RunsInEDT
-  static boolean isEditable(final @Nonnull JComboBox comboBox) {
+  static boolean isEditable(final @NotNull JComboBox comboBox) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {

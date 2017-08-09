@@ -21,7 +21,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JMenu;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -41,7 +41,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
 final class JMenuChildrenFinder implements ChildrenFinderStrategy {
   @RunsInCurrentThread
   @Override
-  public @Nonnull Collection<Component> nonExplicitChildrenOf(@Nonnull Container c) {
+  public @NotNull Collection<Component> nonExplicitChildrenOf(@NotNull Container c) {
     if (!(c instanceof JMenu)) {
       return emptyList();
     }

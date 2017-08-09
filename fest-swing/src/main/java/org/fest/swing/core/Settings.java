@@ -21,7 +21,7 @@ import static org.fest.swing.util.Platform.isOSX;
 import static org.fest.swing.util.Platform.isWindows;
 import static org.fest.swing.util.Platform.isX11;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.util.VisibleForTesting;
 
@@ -57,7 +57,7 @@ public class Settings {
     idleTimeout(10000);
   }
 
-  void attachTo(@Nonnull java.awt.Robot newRobot) {
+  void attachTo(@NotNull java.awt.Robot newRobot) {
     robot = newRobot;
     if (delayBetweenEvents < 0) {
       delayBetweenEvents = this.robot.getAutoDelay();
@@ -67,7 +67,7 @@ public class Settings {
   }
 
   @VisibleForTesting
-  @Nonnull java.awt.Robot robot() {
+  @NotNull java.awt.Robot robot() {
     return robot;
   }
 
@@ -224,7 +224,7 @@ public class Settings {
    * @return the scope of AWT or Swing {@code Component} lookups. This setting only affects the classes in the package
    *         {@code org.fest.swing.fixture}. The default value is {@link ComponentLookupScope#DEFAULT}.
    */
-  public @Nonnull ComponentLookupScope componentLookupScope() {
+  public @NotNull ComponentLookupScope componentLookupScope() {
     return componentLookupScope;
   }
 
@@ -234,7 +234,7 @@ public class Settings {
    *
    * @param scope the new value for the scope.
    */
-  public void componentLookupScope(@Nonnull ComponentLookupScope scope) {
+  public void componentLookupScope(@NotNull ComponentLookupScope scope) {
     componentLookupScope = scope;
   }
 

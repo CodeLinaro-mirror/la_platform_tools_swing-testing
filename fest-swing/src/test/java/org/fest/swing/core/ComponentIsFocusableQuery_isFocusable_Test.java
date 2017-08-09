@@ -22,7 +22,7 @@ import static org.mockito.Mockito.when;
 import java.awt.Component;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.test.core.EDTSafeTestCase;
 import org.fest.swing.test.data.BooleanProvider;
@@ -43,7 +43,7 @@ public class ComponentIsFocusableQuery_isFocusable_Test extends EDTSafeTestCase 
   private Component component;
 
   @Parameters
-  public static @Nonnull Collection<Object[]> isFocusable() {
+  public static @NotNull Collection<Object[]> isFocusable() {
     return newArrayList(BooleanProvider.booleans());
   }
 

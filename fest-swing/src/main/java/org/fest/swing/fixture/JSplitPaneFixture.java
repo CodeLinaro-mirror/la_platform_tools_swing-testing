@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JSplitPane;
 
 import org.fest.swing.core.Robot;
@@ -38,7 +38,7 @@ public class JSplitPaneFixture extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JSplitPaneFixture(@Nonnull Robot robot, @Nonnull JSplitPane target) {
+  public JSplitPaneFixture(@NotNull Robot robot, @NotNull JSplitPane target) {
     super(JSplitPaneFixture.class, robot, target);
   }
 
@@ -50,12 +50,12 @@ public class JSplitPaneFixture extends
    * @throws ComponentLookupException if a matching {@code JSplitPane} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JSplitPane} is found.
    */
-  public JSplitPaneFixture(@Nonnull Robot robot, @Nullable String spinnerName) {
+  public JSplitPaneFixture(@NotNull Robot robot, @Nullable String spinnerName) {
     super(JSplitPaneFixture.class, robot, spinnerName, JSplitPane.class);
   }
 
   @Override
-  protected @Nonnull JSplitPaneDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JSplitPaneDriver createDriver(@NotNull Robot robot) {
     return new JSplitPaneDriver(robot);
   }
 
@@ -73,7 +73,7 @@ public class JSplitPaneFixture extends
    * @throws IllegalStateException if this fixture's {@code JSplitPane} is disabled.
    * @throws IllegalStateException if this fixture's {@code JSplitPane} is not showing on the screen.
    */
-  public @Nonnull JSplitPaneFixture moveDividerTo(int location) {
+  public @NotNull JSplitPaneFixture moveDividerTo(int location) {
     driver().moveDividerTo(target(), location);
     return this;
   }

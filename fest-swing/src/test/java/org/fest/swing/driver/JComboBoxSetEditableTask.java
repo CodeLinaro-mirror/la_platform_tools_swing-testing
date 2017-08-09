@@ -2,7 +2,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JComboBox;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -16,7 +16,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JComboBoxSetEditableTask {
   @RunsInEDT
-  static void setEditable(final @Nonnull JComboBox comboBox, final boolean editable) {
+  static void setEditable(final @NotNull JComboBox comboBox, final boolean editable) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

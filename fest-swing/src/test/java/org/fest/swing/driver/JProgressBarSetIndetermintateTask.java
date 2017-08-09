@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -30,7 +30,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class JProgressBarSetIndetermintateTask {
   @RunsInEDT
-  static void setIntedeterminate(final @Nonnull JProgressBar progressBar, final boolean indeterminate) {
+  static void setIntedeterminate(final @NotNull JProgressBar progressBar, final boolean indeterminate) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

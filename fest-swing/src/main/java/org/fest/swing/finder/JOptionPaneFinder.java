@@ -17,9 +17,8 @@ package org.fest.swing.finder;
 import java.awt.Component;
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -82,7 +81,7 @@ public class JOptionPaneFinder extends ComponentFinderTemplate<JOptionPane> {
    * 
    * @param matcher specifies the search criteria to use when looking up a {@code JOptionPane}.
    */
-  protected JOptionPaneFinder(@Nonnull GenericTypeMatcher<? extends JOptionPane> matcher) {
+  protected JOptionPaneFinder(@NotNull GenericTypeMatcher<? extends JOptionPane> matcher) {
     super(matcher);
   }
 
@@ -91,7 +90,7 @@ public class JOptionPaneFinder extends ComponentFinderTemplate<JOptionPane> {
    * 
    * @return the created finder.
    */
-  public static @Nonnull JOptionPaneFinder findOptionPane() {
+  public static @NotNull JOptionPaneFinder findOptionPane() {
     return new JOptionPaneFinder();
   }
 
@@ -101,7 +100,7 @@ public class JOptionPaneFinder extends ComponentFinderTemplate<JOptionPane> {
    * @param matcher the given matcher.
    * @return the created finder.
    */
-  public static @Nonnull JOptionPaneFinder findOptionPane(@Nonnull GenericTypeMatcher<? extends JOptionPane> matcher) {
+  public static @NotNull JOptionPaneFinder findOptionPane(@NotNull GenericTypeMatcher<? extends JOptionPane> matcher) {
     return new JOptionPaneFinder(matcher);
   }
 
@@ -113,7 +112,7 @@ public class JOptionPaneFinder extends ComponentFinderTemplate<JOptionPane> {
    * @throws org.fest.swing.exception.WaitTimedOutError if a {@code JOptionPane} could not be found.
    */
   @Override
-  public @Nonnull JOptionPaneFixture using(@Nonnull Robot robot) {
+  public @NotNull JOptionPaneFixture using(@NotNull Robot robot) {
     return new JOptionPaneFixture(robot, findComponentWith(robot));
   }
 
@@ -124,7 +123,7 @@ public class JOptionPaneFinder extends ComponentFinderTemplate<JOptionPane> {
    * @return this finder.
    */
   @Override
-  public @Nonnull JOptionPaneFinder withTimeout(@Nonnegative long timeout) {
+  public @NotNull JOptionPaneFinder withTimeout(long timeout) {
     super.withTimeout(timeout);
     return this;
   }
@@ -137,7 +136,7 @@ public class JOptionPaneFinder extends ComponentFinderTemplate<JOptionPane> {
    * @return this finder.
    */
   @Override
-  public @Nonnull JOptionPaneFinder withTimeout(@Nonnegative long timeout, @Nonnull TimeUnit unit) {
+  public @NotNull JOptionPaneFinder withTimeout(long timeout, @NotNull TimeUnit unit) {
     super.withTimeout(timeout, unit);
     return this;
   }

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.test.data;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * A provider of {@code boolean} values.
@@ -22,7 +22,7 @@ import javax.annotation.Nonnull;
  * @author Yvonne Wang
  */
 public class BooleanProvider {
-  public static @Nonnull Object[][] booleans() {
+  public static @NotNull Object[][] booleans() {
     return new Object[][] { { true }, { false } };
   }
 }

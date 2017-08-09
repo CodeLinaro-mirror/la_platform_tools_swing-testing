@@ -16,8 +16,8 @@ package org.fest.swing.fixture;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.core.Robot;
@@ -44,7 +44,7 @@ public class JProgressBarFixture extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JProgressBarFixture(@Nonnull Robot robot, @Nonnull JProgressBar target) {
+  public JProgressBarFixture(@NotNull Robot robot, @NotNull JProgressBar target) {
     super(JProgressBarFixture.class, robot, target);
   }
 
@@ -57,12 +57,12 @@ public class JProgressBarFixture extends
    * @throws ComponentLookupException if a matching {@code JProgressBar} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JProgressBar} is found.
    */
-  public JProgressBarFixture(@Nonnull Robot robot, @Nonnull String labelName) {
+  public JProgressBarFixture(@NotNull Robot robot, @NotNull String labelName) {
     super(JProgressBarFixture.class, robot, labelName, JProgressBar.class);
   }
 
   @Override
-  protected @Nonnull JProgressBarDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JProgressBarDriver createDriver(@NotNull Robot robot) {
     return new JProgressBarDriver(robot);
   }
 
@@ -74,7 +74,7 @@ public class JProgressBarFixture extends
    * @return this fixture.
    * @throws AssertionError if the value of this fixture's {@code JProgressBar} is not equal to the given one.
    */
-  public @Nonnull JProgressBarFixture requireValue(int value) {
+  public @NotNull JProgressBarFixture requireValue(int value) {
     driver().requireValue(target(), value);
     return this;
   }
@@ -85,7 +85,7 @@ public class JProgressBarFixture extends
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code JProgressBar} is not in determinate mode.
    */
-  public @Nonnull JProgressBarFixture requireDeterminate() {
+  public @NotNull JProgressBarFixture requireDeterminate() {
     driver().requireDeterminate(target());
     return this;
   }
@@ -96,7 +96,7 @@ public class JProgressBarFixture extends
    * @return this fixture.
    * @throws AssertionError if this fixture's {@code JProgressBar} is not in indeterminate mode.
    */
-  public @Nonnull JProgressBarFixture requireIndeterminate() {
+  public @NotNull JProgressBarFixture requireIndeterminate() {
     driver().requireIndeterminate(target());
     return this;
   }
@@ -117,7 +117,7 @@ public class JProgressBarFixture extends
    * @throws AssertionError if the text of this fixture's {@code JProgressBar} is not equal to the given one.
    */
   @Override
-  public @Nonnull JProgressBarFixture requireText(@Nullable String expected) {
+  public @NotNull JProgressBarFixture requireText(@Nullable String expected) {
     driver().requireText(target(), expected);
     return this;
   }
@@ -132,7 +132,7 @@ public class JProgressBarFixture extends
    * @throws NullPointerException if the given regular expression pattern is {@code null}.
    */
   @Override
-  public @Nonnull JProgressBarFixture requireText(@Nonnull Pattern pattern) {
+  public @NotNull JProgressBarFixture requireText(@NotNull Pattern pattern) {
     driver().requireText(target(), pattern);
     return this;
   }
@@ -147,7 +147,7 @@ public class JProgressBarFixture extends
    * @throws WaitTimedOutError if the value of the {@code JProgressBar} does not reach the expected value within 30
    *           seconds.
    */
-  public @Nonnull JProgressBarFixture waitUntilValueIs(int value) {
+  public @NotNull JProgressBarFixture waitUntilValueIs(int value) {
     driver().waitUntilValueIs(target(), value);
     return this;
   }
@@ -164,7 +164,7 @@ public class JProgressBarFixture extends
    * @throws WaitTimedOutError if the value of the {@code JProgressBar} does not reach the expected value within the
    *           specified timeout.
    */
-  public @Nonnull JProgressBarFixture waitUntilValueIs(int value, @Nonnull Timeout timeout) {
+  public @NotNull JProgressBarFixture waitUntilValueIs(int value, @NotNull Timeout timeout) {
     driver().waitUntilValueIs(target(), value, timeout);
     return this;
   }
@@ -175,7 +175,7 @@ public class JProgressBarFixture extends
    * @return this fixture.
    * @throws WaitTimedOutError if the {@code JProgressBar} does not reach determinate mode within 30 seconds.
    */
-  public @Nonnull JProgressBarFixture waitUntilIsDeterminate() {
+  public @NotNull JProgressBarFixture waitUntilIsDeterminate() {
     driver().waitUntilIsDeterminate(target());
     return this;
   }
@@ -188,7 +188,7 @@ public class JProgressBarFixture extends
    * @throws NullPointerException if the given timeout is {@code null}.
    * @throws WaitTimedOutError if the {@code JProgressBar} does not reach determinate mode within the specified timeout.
    */
-  public @Nonnull JProgressBarFixture waitUntilIsDeterminate(@Nonnull Timeout timeout) {
+  public @NotNull JProgressBarFixture waitUntilIsDeterminate(@NotNull Timeout timeout) {
     driver().waitUntilIsDeterminate(target(), timeout);
     return this;
   }

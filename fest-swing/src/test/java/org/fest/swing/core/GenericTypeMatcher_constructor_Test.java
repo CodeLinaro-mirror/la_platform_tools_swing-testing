@@ -14,7 +14,7 @@
  */
 package org.fest.swing.core;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JButton;
 
 import org.junit.Test;
@@ -29,7 +29,7 @@ public class GenericTypeMatcher_constructor_Test {
   public void should_throw_error_if_supported_type_is_null() {
     new GenericTypeMatcher<JButton>(null) {
       @Override
-      protected boolean isMatching(@Nonnull JButton component) {
+      protected boolean isMatching(@NotNull JButton component) {
         return true;
       }
     };

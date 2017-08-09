@@ -5,7 +5,7 @@ import static org.fest.swing.driver.JTreeAddRootIfInvisibleTask.addRootIfInvisib
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTree;
 import javax.swing.tree.TreePath;
 
@@ -23,11 +23,11 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTreeMatchingPathQuery {
   @RunsInEDT
-  static @Nonnull TreePath verifyJTreeIsReadyAndFindMatchingPath(final @Nonnull JTree tree, final @Nonnull String path,
-      final @Nonnull JTreePathFinder pathFinder) {
+  static @NotNull TreePath verifyJTreeIsReadyAndFindMatchingPath(final @NotNull JTree tree, final @NotNull String path,
+      final @NotNull JTreePathFinder pathFinder) {
     TreePath result = execute(new GuiQuery<TreePath>() {
       @Override
-      protected @Nonnull TreePath executeInEDT() {
+      protected @NotNull TreePath executeInEDT() {
         checkEnabledAndShowing(tree);
         return matchingPathWithRootIfInvisible(tree, path, pathFinder);
       }
@@ -36,11 +36,11 @@ final class JTreeMatchingPathQuery {
   }
 
   @RunsInEDT
-  static @Nonnull TreePath matchingPathFor(final @Nonnull JTree tree, final @Nonnull String path,
-      final @Nonnull JTreePathFinder pathFinder) {
+  static @NotNull TreePath matchingPathFor(final @NotNull JTree tree, final @NotNull String path,
+      final @NotNull JTreePathFinder pathFinder) {
     TreePath result = execute(new GuiQuery<TreePath>() {
       @Override
-      protected @Nonnull TreePath executeInEDT() {
+      protected @NotNull TreePath executeInEDT() {
         return matchingPathWithRootIfInvisible(tree, path, pathFinder);
       }
     });
@@ -48,8 +48,8 @@ final class JTreeMatchingPathQuery {
   }
 
   @RunsInCurrentThread
-  static @Nonnull TreePath matchingPathWithRootIfInvisible(@Nonnull JTree tree, @Nonnull String path,
-      @Nonnull JTreePathFinder pathFinder) {
+  static @NotNull TreePath matchingPathWithRootIfInvisible(@NotNull JTree tree, @NotNull String path,
+      @NotNull JTreePathFinder pathFinder) {
     TreePath matchingPath = pathFinder.findMatchingPath(tree, path);
     return addRootIfInvisible(tree, matchingPath);
   }

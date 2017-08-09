@@ -21,10 +21,10 @@ import static org.fest.util.Throwables.appendStackTraceInCurentThreadToThrowable
 
 import java.util.concurrent.CountDownLatch;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.concurrent.GuardedBy;
-import javax.annotation.concurrent.ThreadSafe;
+import net.jcip.annotations.GuardedBy;
+import net.jcip.annotations.ThreadSafe;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.exception.UnexpectedException;
 
@@ -69,7 +69,7 @@ public class GuiActionRunner {
    *           event dispatch thread (EDT.) Unchecked exceptions are re-thrown without any wrapping.
    * @see #executeInEDT()
    */
-  public static @Nullable <T> T execute(@Nonnull GuiQuery<T> query) {
+  public static @Nullable <T> T execute(@NotNull GuiQuery<T> query) {
     if (!executeInEDT()) {
       return executeInCurrentThread(query);
     }
@@ -77,7 +77,7 @@ public class GuiActionRunner {
     return resultOf(query);
   }
 
-  private static @Nullable <T> T executeInCurrentThread(@Nonnull GuiQuery<T> query) {
+  private static @Nullable <T> T executeInCurrentThread(@NotNull GuiQuery<T> query) {
     try {
       return query.executeInEDT();
     } catch (Throwable e) {
@@ -93,7 +93,7 @@ public class GuiActionRunner {
    *           event dispatch thread (EDT.) Unchecked exceptions are re-thrown without any wrapping.
    * @see #executeInEDT()
    */
-  public static void execute(@Nonnull GuiTask task) {
+  public static void execute(@NotNull GuiTask task) {
     if (!executeInEDT()) {
       executeInCurrentThread(task);
       return;
@@ -102,7 +102,7 @@ public class GuiActionRunner {
     rethrowCaughtExceptionIn(task);
   }
 
-  private static void executeInCurrentThread(@Nonnull GuiTask task) {
+  private static void executeInCurrentThread(@NotNull GuiTask task) {
     try {
       task.executeInEDT();
     } catch (Throwable e) {
@@ -110,7 +110,7 @@ public class GuiActionRunner {
     }
   }
 
-  private static void run(@Nonnull final GuiAction action) {
+  private static void run(@NotNull final GuiAction action) {
     if (isEventDispatchThread()) {
       action.run();
       return;
@@ -125,7 +125,7 @@ public class GuiActionRunner {
     }
   }
 
-  private static @Nullable <T> T resultOf(@Nonnull GuiQuery<T> query) {
+  private static @Nullable <T> T resultOf(@NotNull GuiQuery<T> query) {
     T result = query.result();
     query.clearResult();
     rethrowCaughtExceptionIn(query);
@@ -139,7 +139,7 @@ public class GuiActionRunner {
    * @throws UnexpectedException wrapping any <b>checked</b> exception thrown when executing the given query in the
    *           event dispatch thread (EDT.) Unchecked exceptions are re-thrown without any wrapping.
    */
-  private static void rethrowCaughtExceptionIn(@Nonnull GuiAction action) {
+  private static void rethrowCaughtExceptionIn(@NotNull GuiAction action) {
     Throwable caughtException = action.catchedException();
     action.clearCaughtException();
     if (caughtException == null) {

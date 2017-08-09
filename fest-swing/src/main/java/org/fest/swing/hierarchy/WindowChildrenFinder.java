@@ -23,7 +23,7 @@ import java.awt.Container;
 import java.awt.Window;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -35,7 +35,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
 final class WindowChildrenFinder implements ChildrenFinderStrategy {
   @RunsInCurrentThread
   @Override
-  public @Nonnull Collection<Component> nonExplicitChildrenOf(@Nonnull Container c) {
+  public @NotNull Collection<Component> nonExplicitChildrenOf(@NotNull Container c) {
     if (!(c instanceof Window)) {
       return emptyList();
     }
@@ -43,7 +43,7 @@ final class WindowChildrenFinder implements ChildrenFinderStrategy {
   }
 
   @RunsInCurrentThread
-  private @Nonnull Collection<Component> ownedWindows(@Nonnull Window w) {
+  private @NotNull Collection<Component> ownedWindows(@NotNull Window w) {
     Component[] windows = w.getOwnedWindows();
     if (isNullOrEmpty(windows)) {
       return emptyList();

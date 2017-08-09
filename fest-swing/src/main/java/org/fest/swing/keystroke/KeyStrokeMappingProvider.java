@@ -16,7 +16,7 @@ package org.fest.swing.keystroke;
 
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Provides a mapping between characters and {@code KeyStroke}s.
@@ -30,5 +30,5 @@ public interface KeyStrokeMappingProvider {
   /**
    * @return the {@code KeyStrokeMapping}s to be used by {@link KeyStrokeMap}.
    */
-  @Nonnull Collection<KeyStrokeMapping> keyStrokeMappings();
+  @NotNull Collection<KeyStrokeMapping> keyStrokeMappings();
 }

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.security;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Installs/uninstalls a {@link NoExitSecurityManager}.
@@ -27,7 +27,7 @@ public class NoExitSecurityManagerInstaller {
    *
    * @return this installer.
    */
-  public static @Nonnull NoExitSecurityManagerInstaller installNoExitSecurityManager() {
+  public static @NotNull NoExitSecurityManagerInstaller installNoExitSecurityManager() {
     return new NoExitSecurityManagerInstaller(new NoExitSecurityManager());
   }
 
@@ -38,13 +38,13 @@ public class NoExitSecurityManagerInstaller {
    * @return this installer.
    * @throws NullPointerException if the given hook is {@code null}.
    */
-  public static @Nonnull NoExitSecurityManagerInstaller installNoExitSecurityManager(@Nonnull ExitCallHook hook) {
+  public static @NotNull NoExitSecurityManagerInstaller installNoExitSecurityManager(@NotNull ExitCallHook hook) {
     return new NoExitSecurityManagerInstaller(new NoExitSecurityManager(hook));
   }
 
   private final SecurityManager oldManager;
 
-  private NoExitSecurityManagerInstaller(@Nonnull NoExitSecurityManager newManager) {
+  private NoExitSecurityManagerInstaller(@NotNull NoExitSecurityManager newManager) {
     oldManager = System.getSecurityManager();
     System.setSecurityManager(newManager);
   }

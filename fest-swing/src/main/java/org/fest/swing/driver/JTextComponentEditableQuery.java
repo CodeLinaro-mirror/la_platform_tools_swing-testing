@@ -17,8 +17,8 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.text.JTextComponent;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiQuery;
  */
 final class JTextComponentEditableQuery {
   @RunsInEDT
-  static boolean isEditable(final @Nonnull JTextComponent textBox) {
+  static boolean isEditable(final @NotNull JTextComponent textBox) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected @Nullable Boolean executeInEDT() {

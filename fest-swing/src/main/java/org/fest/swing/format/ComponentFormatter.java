@@ -16,7 +16,7 @@ package org.fest.swing.format;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -33,12 +33,12 @@ public interface ComponentFormatter {
    * @return a {@code String} representation of the given {@code Component}.
    */
   @RunsInCurrentThread
-  @Nonnull String format(@Nonnull Component c);
+  @NotNull String format(@NotNull Component c);
 
   /**
    * Returns the type of AWT or Swing {@code Component} this formatter supports.
    *
    * @return the type of {@code Component} this formatter supports.
    */
-  @Nonnull Class<? extends Component> targetType();
+  @NotNull Class<? extends Component> targetType();
 }

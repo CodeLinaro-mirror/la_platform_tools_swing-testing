@@ -23,7 +23,7 @@ import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JPopupMenu;
 
 import org.fest.swing.core.Robot;
@@ -137,7 +137,7 @@ public class AbstractWindowFixture_withMocks_Test {
     }
 
     @Override
-    protected @Nonnull WindowDriver createDriver(@Nonnull Robot robot) {
+    protected @NotNull WindowDriver createDriver(@NotNull Robot robot) {
       return mock(WindowDriver.class);
     }
   }

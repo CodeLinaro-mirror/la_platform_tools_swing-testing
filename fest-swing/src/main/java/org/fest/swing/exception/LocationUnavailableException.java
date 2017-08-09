@@ -14,7 +14,7 @@
  */
 package org.fest.swing.exception;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Error raised when the location of an AWT or Swing {@code Component} cannot be provided.
@@ -27,7 +27,7 @@ public class LocationUnavailableException extends RuntimeException {
    *
    * @param message the detail message.
    */
-  public LocationUnavailableException(@Nonnull String message) {
+  public LocationUnavailableException(@NotNull String message) {
     super(message);
   }
 
@@ -37,7 +37,7 @@ public class LocationUnavailableException extends RuntimeException {
    * @param message the detail message.
    * @param cause the cause of the error.
    */
-  public LocationUnavailableException(@Nonnull String message, @Nonnull Throwable cause) {
+  public LocationUnavailableException(@NotNull String message, @NotNull Throwable cause) {
     super(message, cause);
   }
 }

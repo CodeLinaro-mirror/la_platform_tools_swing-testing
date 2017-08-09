@@ -27,7 +27,7 @@ import static org.fest.util.Strings.quote;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JOptionPane;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -64,7 +64,7 @@ public class JOptionPaneFormatter extends ComponentFormatterTemplate {
    */
   @RunsInCurrentThread
   @Override
-  protected @Nonnull String doFormat(@Nonnull Component c) {
+  protected @NotNull String doFormat(@NotNull Component c) {
     JOptionPane optionPane = (JOptionPane)c;
     String format = "%s[message=%s, messageType=%s, optionType=%s, enabled=%b, visible=%b, showing=%b]";
     return String.format(format, optionPane.getClass().getName(), quote(optionPane.getMessage()),
@@ -76,7 +76,7 @@ public class JOptionPaneFormatter extends ComponentFormatterTemplate {
    * @return {@code JOptionPane.class}.
    */
   @Override
-  public @Nonnull Class<? extends Component> targetType() {
+  public @NotNull Class<? extends Component> targetType() {
     return JOptionPane.class;
   }
 }

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.core;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * <p>
@@ -40,7 +40,7 @@ public class SimpleFallbackExceptionHandler {
    * 
    * @param t the given exception.
    */
-  public void handle(@Nonnull Throwable t) {
+  public void handle(@NotNull Throwable t) {
     t.printStackTrace();
   }
 }

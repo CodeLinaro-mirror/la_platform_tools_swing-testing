@@ -16,8 +16,8 @@ package org.fest.swing.query;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.AbstractButton;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -41,7 +41,7 @@ public final class AbstractButtonTextQuery {
    * @return the text of the given Swing {@code AbstractButton}.
    */
   @RunsInEDT
-  public static @Nullable String textOf(final @Nonnull AbstractButton button) {
+  public static @Nullable String textOf(final @NotNull AbstractButton button) {
     return execute(new GuiQuery<String>() {
       @Override
       protected @Nullable String executeInEDT() {

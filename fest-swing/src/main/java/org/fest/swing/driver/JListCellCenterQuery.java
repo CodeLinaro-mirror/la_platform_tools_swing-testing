@@ -20,7 +20,7 @@ import static org.fest.swing.awt.AWT.centerOfVisibleRect;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JList;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -36,7 +36,7 @@ final class JListCellCenterQuery {
    * JScrollPane.) In this case, we return the center of visible rectangle of the JList (issue FEST-65.)
    */
   @RunsInCurrentThread
-  static @Nonnull Point cellCenter(@Nonnull JList list, @Nonnull Rectangle cellBounds) {
+  static @NotNull Point cellCenter(@NotNull JList list, @NotNull Rectangle cellBounds) {
     Point cellCenter = centerOf(cellBounds);
     int listVisibleWidth = list.getVisibleRect().width;
     if (cellCenter.x < listVisibleWidth) {

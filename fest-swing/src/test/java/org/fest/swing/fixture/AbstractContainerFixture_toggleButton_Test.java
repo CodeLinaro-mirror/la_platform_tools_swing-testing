@@ -19,7 +19,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JToggleButton;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -84,7 +84,7 @@ public class AbstractContainerFixture_toggleButton_Test extends RobotBasedTestCa
     robot.showWindow(window);
     JToggleButtonFixture button = fixture.toggleButton(new GenericTypeMatcher<JToggleButton>(JToggleButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JToggleButton b) {
+      protected boolean isMatching(@NotNull JToggleButton b) {
         return "Click Me".equals(b.getText());
       }
     });
@@ -101,7 +101,7 @@ public class AbstractContainerFixture_toggleButton_Test extends RobotBasedTestCa
   private static class MyWindow extends TestWindow {
     final JToggleButton toggleButton = new JToggleButton("Click Me");
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -111,7 +111,7 @@ public class AbstractContainerFixture_toggleButton_Test extends RobotBasedTestCa
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       toggleButton.setName("clickMeButton");
       addComponents(toggleButton);

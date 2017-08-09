@@ -22,8 +22,8 @@ import static org.fest.util.Strings.quote;
 import java.awt.Component;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.core.GenericTypeMatcher;
 
@@ -55,7 +55,7 @@ public abstract class NamedComponentMatcherTemplate<T extends Component> extends
    * @param supportedType the type supported by this matcher.
    * @throws NullPointerException if the given type is {@code null}.
    */
-  protected NamedComponentMatcherTemplate(@Nonnull Class<T> supportedType) {
+  protected NamedComponentMatcherTemplate(@NotNull Class<T> supportedType) {
     super(supportedType);
     this.name = ANY;
   }
@@ -67,7 +67,7 @@ public abstract class NamedComponentMatcherTemplate<T extends Component> extends
    * @param name the name to match.
    * @throws NullPointerException if the given type is {@code null}.
    */
-  protected NamedComponentMatcherTemplate(@Nonnull Class<T> supportedType, @Nullable Object name) {
+  protected NamedComponentMatcherTemplate(@NotNull Class<T> supportedType, @Nullable Object name) {
     super(supportedType);
     this.name = name;
   }
@@ -149,7 +149,7 @@ public abstract class NamedComponentMatcherTemplate<T extends Component> extends
     return name;
   }
 
-  protected static final @Nonnull Object anyValue() {
+  protected static final @NotNull Object anyValue() {
     return ANY;
   }
 }

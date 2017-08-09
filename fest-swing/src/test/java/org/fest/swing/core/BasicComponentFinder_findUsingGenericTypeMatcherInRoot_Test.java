@@ -17,7 +17,7 @@ package org.fest.swing.core;
 import static org.fest.assertions.Assertions.assertThat;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JButton;
 import javax.swing.JTree;
 
@@ -38,7 +38,7 @@ public class BasicComponentFinder_findUsingGenericTypeMatcherInRoot_Test extends
     windowTwo = MyWindow.createNew(getClass());
     JButton foundButton = finder.find(window, new GenericTypeMatcher<JButton>(JButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JButton button) {
+      protected boolean isMatching(@NotNull JButton button) {
         return "A Button".equals(button.getText());
       }
     });
@@ -49,7 +49,7 @@ public class BasicComponentFinder_findUsingGenericTypeMatcherInRoot_Test extends
   public void should_throw_error_if_GenericTypeMatcher_matches_wrong_type() {
     finder.find(window, new GenericTypeMatcher<JTree>(JTree.class) {
       @Override
-      protected boolean isMatching(@Nonnull JTree component) {
+      protected boolean isMatching(@NotNull JTree component) {
         return true;
       }
     });

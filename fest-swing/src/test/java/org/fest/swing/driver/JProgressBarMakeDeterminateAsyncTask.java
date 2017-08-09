@@ -23,7 +23,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.core.Robot;
@@ -37,8 +37,8 @@ import org.fest.swing.core.Robot;
 class JProgressBarMakeDeterminateAsyncTask {
   private static Logger logger = Logger.getAnonymousLogger();
 
-  static @Nonnull
-  TaskBuilder makeDeterminate(@Nonnull JProgressBar progressBar) {
+  static @NotNull
+  TaskBuilder makeDeterminate(@NotNull JProgressBar progressBar) {
     return new TaskBuilder(progressBar);
   }
 
@@ -50,14 +50,14 @@ class JProgressBarMakeDeterminateAsyncTask {
   private final JProgressBar progressBar;
   private final long periodInMs;
 
-  private JProgressBarMakeDeterminateAsyncTask(@Nonnull Robot robot, @Nonnull JProgressBar progressBar, long periodInMs) {
+  private JProgressBarMakeDeterminateAsyncTask(@NotNull Robot robot, @NotNull JProgressBar progressBar, long periodInMs) {
     this.robot = robot;
     this.progressBar = progressBar;
     this.periodInMs = periodInMs;
     task = createInnerTask();
   }
 
-  private @Nonnull
+  private @NotNull
   Runnable createInnerTask() {
     return new Runnable() {
       @Override
@@ -93,18 +93,18 @@ class JProgressBarMakeDeterminateAsyncTask {
     private final JProgressBar progressBar;
     private long periodInMs = 1000;
 
-    TaskBuilder(@Nonnull JProgressBar progressBar) {
+    TaskBuilder(@NotNull JProgressBar progressBar) {
       this.progressBar = progressBar;
     }
 
-    @Nonnull
-    TaskBuilder after(long duration, @Nonnull TimeUnit timeUnit) {
+    @NotNull
+    TaskBuilder after(long duration, @NotNull TimeUnit timeUnit) {
       periodInMs = timeUnit.toMillis(duration);
       return this;
     }
 
-    @Nonnull
-    JProgressBarMakeDeterminateAsyncTask createTask(@Nonnull Robot robot) {
+    @NotNull
+    JProgressBarMakeDeterminateAsyncTask createTask(@NotNull Robot robot) {
       return new JProgressBarMakeDeterminateAsyncTask(robot, progressBar, periodInMs);
     }
   }

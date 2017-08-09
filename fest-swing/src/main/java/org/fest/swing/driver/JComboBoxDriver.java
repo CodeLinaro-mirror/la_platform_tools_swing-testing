@@ -37,8 +37,8 @@ import static org.fest.util.Strings.quote;
 import java.awt.Component;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.ComboBoxEditor;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -89,7 +89,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * 
    * @param robot the robot to use to simulate user input.
    */
-  public JComboBoxDriver(@Nonnull Robot robot) {
+  public JComboBoxDriver(@NotNull Robot robot) {
     super(robot);
     listDriver = new JListDriver(robot);
     dropDownListFinder = new JComboBoxDropDownListFinder(robot);
@@ -106,7 +106,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @see #replaceCellReader(JComboBoxCellReader)
    */
   @RunsInEDT
-  public @Nonnull String[] contentsOf(@Nonnull JComboBox comboBox) {
+  public @NotNull String[] contentsOf(@NotNull JComboBox comboBox) {
     return contents(comboBox, cellReader());
   }
 
@@ -122,7 +122,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @see #replaceCellReader(JComboBoxCellReader)
    */
   @RunsInEDT
-  public void selectItem(@Nonnull JComboBox comboBox, @Nullable String value) {
+  public void selectItem(@NotNull JComboBox comboBox, @Nullable String value) {
     selectItem(comboBox, new StringTextMatcher(value));
   }
 
@@ -140,12 +140,12 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @since 1.2
    */
   @RunsInEDT
-  public void selectItem(@Nonnull JComboBox comboBox, @Nonnull Pattern pattern) {
+  public void selectItem(@NotNull JComboBox comboBox, @NotNull Pattern pattern) {
     selectItem(comboBox, new PatternTextMatcher(pattern));
   }
 
   @RunsInEDT
-  private void selectItem(@Nonnull JComboBox comboBox, @Nonnull TextMatcher matcher) {
+  private void selectItem(@NotNull JComboBox comboBox, @NotNull TextMatcher matcher) {
     int index = matchingItemIndex(comboBox, matcher, cellReader());
     if (index < 0) {
       String format = "Unable to find item matching %s among the JComboBox contents: ";
@@ -165,7 +165,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @see #replaceCellReader(JComboBoxCellReader)
    */
   @RunsInEDT
-  public void requireSelection(@Nonnull JComboBox comboBox, @Nullable String value) {
+  public void requireSelection(@NotNull JComboBox comboBox, @Nullable String value) {
     String selection = requiredSelectionOf(comboBox);
     verifyThat(selection).as(selectedIndexProperty(comboBox)).isEqualOrMatches(value);
   }
@@ -182,13 +182,13 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireSelection(@Nonnull JComboBox comboBox, @Nonnull Pattern pattern) {
+  public void requireSelection(@NotNull JComboBox comboBox, @NotNull Pattern pattern) {
     String selection = requiredSelectionOf(comboBox);
     verifyThat(selection).as(selectedIndexProperty(comboBox)).matches(pattern);
   }
 
   @RunsInEDT
-  private @Nullable String requiredSelectionOf(@Nonnull JComboBox comboBox) throws AssertionError {
+  private @Nullable String requiredSelectionOf(@NotNull JComboBox comboBox) throws AssertionError {
     Pair<Boolean, String> selection = selection(comboBox, cellReader());
     boolean hasSelection = selection.first;
     if (!hasSelection) {
@@ -206,7 +206,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireSelection(@Nonnull JComboBox comboBox, int index) {
+  public void requireSelection(@NotNull JComboBox comboBox, int index) {
     int selectedIndex = selectedIndexOf(comboBox);
     if (selectedIndex == -1) {
       failNoSelection(comboBox);
@@ -214,7 +214,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
     assertThat(selectedIndex).as(selectedIndexProperty(comboBox)).isEqualTo(index);
   }
 
-  private @Nonnull AssertionError failNoSelection(@Nonnull JComboBox comboBox) {
+  private @NotNull AssertionError failNoSelection(@NotNull JComboBox comboBox) {
     throw fail(String.format("[%s] No selection", selectedIndexProperty(comboBox).value()));
   }
 
@@ -225,7 +225,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @throws AssertionError if the {@code JComboBox} has a selection.
    */
   @RunsInEDT
-  public void requireNoSelection(@Nonnull JComboBox comboBox) {
+  public void requireNoSelection(@NotNull JComboBox comboBox) {
     Pair<Boolean, String> selection = selection(comboBox, cellReader());
     boolean hasSelection = selection.first;
     if (!hasSelection) {
@@ -246,13 +246,13 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    *           {@code JComboBox}.
    * @see #replaceCellReader(JComboBoxCellReader)
    */
-  public @Nullable String value(@Nonnull JComboBox comboBox, int index) {
+  public @Nullable String value(@NotNull JComboBox comboBox, int index) {
     return valueAsText(comboBox, index, cellReader());
   }
 
   @RunsInEDT
-  private static @Nullable String valueAsText(final @Nonnull JComboBox comboBox, final int index,
-      final @Nonnull JComboBoxCellReader cellReader) {
+  private static @Nullable String valueAsText(final @NotNull JComboBox comboBox, final int index,
+      final @NotNull JComboBoxCellReader cellReader) {
     return execute(new GuiQuery<String>() {
       @Override
       protected @Nullable String executeInEDT() {
@@ -262,7 +262,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
     });
   }
 
-  private @Nonnull Description selectedIndexProperty(@Nonnull JComboBox comboBox) {
+  private @NotNull Description selectedIndexProperty(@NotNull JComboBox comboBox) {
     return propertyName(comboBox, SELECTED_INDEX_PROPERTY);
   }
 
@@ -273,7 +273,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @param comboBox the target {@code JComboBox}.
    * @since 1.2
    */
-  public void clearSelection(@Nonnull JComboBox comboBox) {
+  public void clearSelection(@NotNull JComboBox comboBox) {
     setSelectedIndex(comboBox, -1);
     robot.waitForIdle();
   }
@@ -289,7 +289,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    *           {@code JComboBox}.
    */
   @RunsInEDT
-  public void selectItem(final @Nonnull JComboBox comboBox, int index) {
+  public void selectItem(final @NotNull JComboBox comboBox, int index) {
     validateCanSelectItem(comboBox, index);
     showDropDownList(comboBox);
     selectItemAtIndex(comboBox, index);
@@ -297,7 +297,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
   }
 
   @RunsInEDT
-  private static void validateCanSelectItem(final @Nonnull JComboBox comboBox, final int index) {
+  private static void validateCanSelectItem(final @NotNull JComboBox comboBox, final int index) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -309,13 +309,13 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
 
   @VisibleForTesting
   @RunsInEDT
-  void showDropDownList(@Nonnull JComboBox comboBox) {
+  void showDropDownList(@NotNull JComboBox comboBox) {
     // Location of pop-up button activator is LAF-dependent
     dropDownVisibleThroughUIDelegate(comboBox, true);
   }
 
   @RunsInEDT
-  private void selectItemAtIndex(@Nonnull final JComboBox comboBox, final int index) {
+  private void selectItemAtIndex(@NotNull final JComboBox comboBox, final int index) {
     JList dropDownList = dropDownListFinder.findDropDownList();
     if (dropDownList != null) {
       listDriver.selectItem(dropDownList, index);
@@ -326,12 +326,12 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
   }
 
   @RunsInEDT
-  private void hideDropDownListIfVisible(@Nonnull JComboBox comboBox) {
+  private void hideDropDownListIfVisible(@NotNull JComboBox comboBox) {
     dropDownVisibleThroughUIDelegate(comboBox, false);
   }
 
   @RunsInEDT
-  private void dropDownVisibleThroughUIDelegate(@Nonnull final JComboBox comboBox, final boolean visible) {
+  private void dropDownVisibleThroughUIDelegate(@NotNull final JComboBox comboBox, final boolean visible) {
     execute(new GuiTask() {
       @Override protected void executeInEDT() {
         comboBox.setPopupVisible(visible);
@@ -351,7 +351,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @throws IllegalStateException if the {@code JComboBox} is not editable.
    */
   @RunsInEDT
-  public void replaceText(@Nonnull JComboBox comboBox, @Nonnull String text) {
+  public void replaceText(@NotNull JComboBox comboBox, @NotNull String text) {
     selectAllText(comboBox);
     enterText(comboBox, text);
   }
@@ -366,7 +366,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @throws IllegalStateException if the {@code JComboBox} is not editable.
    */
   @RunsInEDT
-  public void selectAllText(@Nonnull JComboBox comboBox) {
+  public void selectAllText(@NotNull JComboBox comboBox) {
     Component editor = accessibleEditorOf(comboBox);
     if (!(editor instanceof JComponent)) {
       return;
@@ -376,7 +376,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
   }
 
   @RunsInEDT
-  private static @Nullable Component accessibleEditorOf(final @Nonnull JComboBox comboBox) {
+  private static @Nullable Component accessibleEditorOf(final @NotNull JComboBox comboBox) {
     return execute(new GuiQuery<Component>() {
       @Override
       protected @Nullable Component executeInEDT() {
@@ -398,7 +398,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @throws ActionFailedException if the {@code JComboBox} does not have an editor.
    */
   @RunsInEDT
-  public void enterText(final @Nonnull JComboBox comboBox, @Nonnull String text) {
+  public void enterText(final @NotNull JComboBox comboBox, @NotNull String text) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {
@@ -427,7 +427,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    */
   @Override
   @RunsInEDT
-  public void pressAndReleaseKeys(@Nonnull JComboBox comboBox, @Nonnull int... keyCodes) {
+  public void pressAndReleaseKeys(@NotNull JComboBox comboBox, @NotNull int... keyCodes) {
     checkNotNull(keyCodes);
     checkInEdtEnabledAndShowing(comboBox);
     Component target = editorIfEditable(comboBox);
@@ -452,7 +452,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
   }
 
   @RunsInCurrentThread
-  private static void checkAccessibleEditor(@Nonnull JComboBox comboBox) {
+  private static void checkAccessibleEditor(@NotNull JComboBox comboBox) {
     checkEnabledAndShowing(comboBox);
     if (!comboBox.isEditable()) {
       String msg = String.format("Expecting component %s to be editable", format(comboBox));
@@ -461,7 +461,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
   }
 
   @RunsInEDT
-  private static @Nullable Component editorComponentOf(final @Nonnull JComboBox comboBox) {
+  private static @Nullable Component editorComponentOf(final @NotNull JComboBox comboBox) {
     return execute(new GuiQuery<Component>() {
       @Override
       protected @Nullable Component executeInEDT() {
@@ -471,7 +471,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
   }
 
   @RunsInCurrentThread
-  private static @Nullable Component editorComponent(@Nonnull JComboBox comboBox) {
+  private static @Nullable Component editorComponent(@NotNull JComboBox comboBox) {
     ComboBoxEditor editor = comboBox.getEditor();
     if (editor == null) {
       return null;
@@ -486,7 +486,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @throws ComponentLookupException if the {@code JList} in the pop-up could not be found.
    */
   @RunsInEDT
-  public @Nonnull JList dropDownList() {
+  public @NotNull JList dropDownList() {
     JList list = dropDownListFinder.findDropDownList();
     if (list == null) {
       throw new ComponentLookupException("Unable to find the pop-up list for the JComboBox");
@@ -501,7 +501,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @throws AssertionError if the {@code JComboBox} is not editable.
    */
   @RunsInEDT
-  public void requireEditable(final @Nonnull JComboBox comboBox) {
+  public void requireEditable(final @NotNull JComboBox comboBox) {
     checkEditable(comboBox, true);
   }
 
@@ -512,17 +512,17 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @throws AssertionError if the {@code JComboBox} is editable.
    */
   @RunsInEDT
-  public void requireNotEditable(@Nonnull JComboBox comboBox) {
+  public void requireNotEditable(@NotNull JComboBox comboBox) {
     checkEditable(comboBox, false);
   }
 
   @RunsInEDT
-  private void checkEditable(@Nonnull JComboBox comboBox, boolean expected) {
+  private void checkEditable(@NotNull JComboBox comboBox, boolean expected) {
     assertThat(isEditable(comboBox)).as(editableProperty(comboBox)).isEqualTo(expected);
   }
 
   @RunsInEDT
-  private static Description editableProperty(@Nonnull JComboBox comboBox) {
+  private static Description editableProperty(@NotNull JComboBox comboBox) {
     return propertyName(comboBox, EDITABLE_PROPERTY);
   }
 
@@ -533,7 +533,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @param newCellReader the new {@code JComboBoxCellValueReader} to use.
    * @throws NullPointerException if {@code newCellReader} is {@code null}.
    */
-  public void replaceCellReader(@Nonnull JComboBoxCellReader newCellReader) {
+  public void replaceCellReader(@NotNull JComboBoxCellReader newCellReader) {
     cellReader = checkNotNull(newCellReader);
   }
 
@@ -546,7 +546,7 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    * @since 1.2
    */
   @RunsInEDT
-  public void requireItemCount(@Nonnull JComboBox comboBox, int expected) {
+  public void requireItemCount(@NotNull JComboBox comboBox, int expected) {
     int actual = itemCountIn(comboBox);
     assertThat(actual).as(propertyName(comboBox, "itemCount")).isEqualTo(expected);
   }
@@ -560,11 +560,11 @@ public class JComboBoxDriver extends JComponentDriver<JComboBox> {
    *         does not have any selection.
    * @since 1.3
    */
-  public @Nullable String selectedItemOf(@Nonnull JComboBox comboBox) {
+  public @Nullable String selectedItemOf(@NotNull JComboBox comboBox) {
     return selection(comboBox, cellReader()).second;
   }
 
-  private @Nonnull JComboBoxCellReader cellReader() {
+  private @NotNull JComboBoxCellReader cellReader() {
     return cellReader;
   }
 }

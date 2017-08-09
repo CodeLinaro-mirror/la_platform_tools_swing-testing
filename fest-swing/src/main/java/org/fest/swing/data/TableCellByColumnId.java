@@ -22,8 +22,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import static org.fest.util.Strings.concat;
 import static org.fest.util.Strings.quote;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -88,12 +88,12 @@ public class TableCellByColumnId implements TableCellFinder {
      * @param columnId the name of the column in the table cell to find.
      * @return the created finder.
      */
-    public TableCellByColumnId columnId(@Nonnull Object columnId) {
+    public TableCellByColumnId columnId(@NotNull Object columnId) {
       return new TableCellByColumnId(row, columnId);
     }
   }
 
-  protected TableCellByColumnId(int row, @Nonnull Object columnId) {
+  protected TableCellByColumnId(int row, @NotNull Object columnId) {
     this.row = row;
     this.columnId = columnId;
   }
@@ -108,13 +108,13 @@ public class TableCellByColumnId implements TableCellFinder {
    */
   @RunsInEDT
   @Override
-  public @Nonnull TableCell findCell(@Nonnull JTable table, @Nonnull JTableCellReader cellReader) {
+  public @NotNull TableCell findCell(@NotNull JTable table, @NotNull JTableCellReader cellReader) {
     return findCell(table, row, columnId);
   }
 
   @RunsInEDT
-  private static @Nonnull TableCell findCell(final @Nonnull JTable table, final int row,
-      final @Nonnull Object columnId) {
+  private static @NotNull TableCell findCell(final @NotNull JTable table, final int row,
+      final @NotNull Object columnId) {
     TableCell result = execute(new GuiQuery<TableCell>() {
       @Override
       protected @Nullable TableCell executeInEDT() {

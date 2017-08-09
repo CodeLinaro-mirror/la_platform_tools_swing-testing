@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -35,7 +35,7 @@ import org.fest.swing.edt.GuiTask;
  */
 class ActivateWindowTask {
   @RunsInEDT
-  static void activateWindow(final @Nonnull Window w) {
+  static void activateWindow(final @NotNull Window w) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

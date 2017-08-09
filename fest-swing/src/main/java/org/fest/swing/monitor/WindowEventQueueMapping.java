@@ -27,7 +27,7 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -40,12 +40,12 @@ import org.fest.swing.annotation.RunsInCurrentThread;
 class WindowEventQueueMapping {
   final Map<EventQueue, Map<Window, Boolean>> queueMap = newWeakHashMap();
 
-  void addQueueFor(@Nonnull Toolkit toolkit) {
+  void addQueueFor(@NotNull Toolkit toolkit) {
     Map<Window, Boolean> map = newWeakHashMap();
     queueMap.put(toolkit.getSystemEventQueue(), map);
   }
 
-  void addQueueFor(@Nonnull Component component) {
+  void addQueueFor(@NotNull Component component) {
     EventQueue queue = component.getToolkit().getSystemEventQueue();
     Map<Window, Boolean> windowMapping = queueMap.get(queue);
     if (windowMapping == null) {
@@ -57,14 +57,14 @@ class WindowEventQueueMapping {
     windowMapping.put((Window)component, TRUE);
   }
 
-  private @Nonnull Map<Window, Boolean> createWindowMapping(EventQueue queue) {
+  private @NotNull Map<Window, Boolean> createWindowMapping(EventQueue queue) {
     Map<Window, Boolean> windowMapping = newWeakHashMap();
     queueMap.put(queue, windowMapping);
     return windowMapping;
   }
 
   @RunsInCurrentThread
-  void removeMappingFor(@Nonnull Component component) {
+  void removeMappingFor(@NotNull Component component) {
     EventQueue queue = component.getToolkit().getSystemEventQueue();
     removeComponent(component, queue);
     for (EventQueue q : queueMap.keySet()) {
@@ -72,14 +72,14 @@ class WindowEventQueueMapping {
     }
   }
 
-  private void removeComponent(@Nonnull Component component, @Nonnull EventQueue queue) {
+  private void removeComponent(@NotNull Component component, @NotNull EventQueue queue) {
     Map<Window, Boolean> windowMapping = queueMap.get(queue);
     if (windowMapping != null) {
       windowMapping.remove(component);
     }
   }
 
-  @Nonnull Collection<Window> windows() {
+  @NotNull Collection<Window> windows() {
     Set<Window> rootWindows = newHashSet();
     for (EventQueue queue : queueMap.keySet()) {
       rootWindows.addAll(queueMap.get(queue).keySet());
@@ -87,7 +87,7 @@ class WindowEventQueueMapping {
     return rootWindows;
   }
 
-  @Nonnull Collection<EventQueue> eventQueues() {
+  @NotNull Collection<EventQueue> eventQueues() {
     return queueMap.keySet();
   }
 }

@@ -19,8 +19,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.edt.GuiQuery;
 
@@ -42,7 +42,7 @@ public final class ComponentEnabledQuery {
    * @return {@code true} if the given {@code Component} is enabled, {@code false} otherwise.
    * @see Component#isEnabled()
    */
-  public static boolean isEnabled(final @Nonnull Component component) {
+  public static boolean isEnabled(final @NotNull Component component) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected @Nullable Boolean executeInEDT() {

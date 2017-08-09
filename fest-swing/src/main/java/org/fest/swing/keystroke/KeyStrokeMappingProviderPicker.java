@@ -19,7 +19,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.util.Locale;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.util.OSFamily;
 import org.fest.util.VisibleForTesting;
@@ -37,11 +37,11 @@ class KeyStrokeMappingProviderPicker {
   }
 
   @VisibleForTesting
-  KeyStrokeMappingProviderPicker(@Nonnull KeyStrokeMappingProviderFactory factory) {
+  KeyStrokeMappingProviderPicker(@NotNull KeyStrokeMappingProviderFactory factory) {
     this.factory = factory;
   }
 
-  KeyStrokeMappingProvider providerFor(@Nonnull OSFamily osFamily, @Nonnull Locale locale) {
+  KeyStrokeMappingProvider providerFor(@NotNull OSFamily osFamily, @NotNull Locale locale) {
     for (String name : generateNamesFrom(osFamily, locale)) {
       String typeName = checkNotNull(name);
       KeyStrokeMappingProvider provider = factory.createProvider(typeName);

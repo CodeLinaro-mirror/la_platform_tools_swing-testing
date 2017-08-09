@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.edt.GuiQuery;
@@ -29,7 +29,7 @@ import org.fest.swing.edt.GuiQuery;
  * @author Yvonne Wang
  */
 final class JTableSelectedRowCountQuery {
-  static int selectedRowCountOf(final @Nonnull JTable table) {
+  static int selectedRowCountOf(final @NotNull JTable table) {
     Integer result = execute(new GuiQuery<Integer>() {
       @Override
       protected Integer executeInEDT() {

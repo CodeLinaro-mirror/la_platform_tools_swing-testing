@@ -16,7 +16,7 @@ package org.fest.swing.core;
 
 import java.awt.Component;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Finds the current focus owner.

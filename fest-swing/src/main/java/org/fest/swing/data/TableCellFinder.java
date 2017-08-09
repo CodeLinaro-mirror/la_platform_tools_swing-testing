@@ -14,7 +14,7 @@
  */
 package org.fest.swing.data;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -37,5 +37,5 @@ public interface TableCellFinder {
    * @throws ActionFailedException if a matching cell could not be found.
    */
   @RunsInEDT
-  @Nonnull TableCell findCell(@Nonnull JTable table, @Nonnull JTableCellReader cellReader);
+  @NotNull TableCell findCell(@NotNull JTable table, @NotNull JTableCellReader cellReader);
 }

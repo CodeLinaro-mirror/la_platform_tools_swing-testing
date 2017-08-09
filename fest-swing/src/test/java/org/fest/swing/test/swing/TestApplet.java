@@ -19,10 +19,10 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.FlowLayout;
 
-import javax.annotation.concurrent.GuardedBy;
 import javax.swing.JApplet;
 import javax.swing.JButton;
 
+import net.jcip.annotations.GuardedBy;
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
 

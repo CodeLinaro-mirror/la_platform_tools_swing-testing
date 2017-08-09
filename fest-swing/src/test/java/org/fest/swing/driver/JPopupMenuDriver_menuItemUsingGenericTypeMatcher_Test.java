@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.assertions.Assertions.assertThat;
 import static org.fest.swing.driver.AbstractButtonTextQuery.textOf;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JMenuItem;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -34,7 +34,7 @@ public class JPopupMenuDriver_menuItemUsingGenericTypeMatcher_Test extends JPopu
   public void should_find_JMenuItems_with_GenericTypeMatcher() {
     JMenuItem found = driver.menuItem(popupMenu, new GenericTypeMatcher<JMenuItem>(JMenuItem.class) {
       @Override
-      protected boolean isMatching(@Nonnull JMenuItem menuItem) {
+      protected boolean isMatching(@NotNull JMenuItem menuItem) {
         return "Second".equals(textOf(menuItem));
       }
     });

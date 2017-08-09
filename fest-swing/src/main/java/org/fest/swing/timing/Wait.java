@@ -15,14 +15,14 @@
  */
 package org.fest.swing.timing;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import java.util.concurrent.TimeUnit;
 
 /** A fluent API to wait, up to a time limit, for a {@link Wait.Objective} to be met. */
 public final class Wait {
   private final Timeout myTimeout;
 
-  private Wait(@Nonnull Timeout timeout) {
+  private Wait(@NotNull Timeout timeout) {
     myTimeout = timeout;
   }
 
@@ -32,19 +32,19 @@ public final class Wait {
   }
 
   /** Takes a {@code description} that, if the time limit expires, is appended to "Timed out waiting for ". */
-  public WithDescription expecting(@Nonnull String description) {
+  public WithDescription expecting(@NotNull String description) {
     return new WithDescription(description);
   }
 
   public final class WithDescription {
     private final String myDescription;
 
-    private WithDescription(@Nonnull String description) {
+    private WithDescription(@NotNull String description) {
       myDescription = description;
     }
 
     /** Waits until {@code objective} is met or the time limit set by {@link #seconds} expires. */
-    public void until(@Nonnull final Objective objective) {
+    public void until(@NotNull final Objective objective) {
       Condition condition = new Condition(myDescription) {
         @Override
         public boolean test() {

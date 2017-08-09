@@ -27,7 +27,7 @@ import static org.fest.util.Lists.newArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Utility methods related to {@link KeyStrokeMapping}s.
@@ -37,7 +37,7 @@ import javax.annotation.Nonnull;
  * @since 1.2
  */
 final class KeyStrokeMappings {
-  static @Nonnull Collection<KeyStrokeMapping> defaultMappings() {
+  static @NotNull Collection<KeyStrokeMapping> defaultMappings() {
     List<KeyStrokeMapping> mappings = newArrayList();
     mappings.add(mapping('\b', VK_BACK_SPACE, NO_MASK));
     mappings.add(mapping('', VK_DELETE, NO_MASK));

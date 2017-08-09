@@ -14,7 +14,7 @@
  */
 package org.fest.swing.driver;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -33,7 +33,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
  */
 final class JTableSingleRowCellSelectedQuery {
   @RunsInCurrentThread
-  static boolean isCellSelected(final @Nonnull JTable table, final int row, final int column) {
+  static boolean isCellSelected(final @NotNull JTable table, final int row, final int column) {
     return table.isRowSelected(row) && table.isColumnSelected(column) && table.getSelectedRowCount() == 1;
   }
 

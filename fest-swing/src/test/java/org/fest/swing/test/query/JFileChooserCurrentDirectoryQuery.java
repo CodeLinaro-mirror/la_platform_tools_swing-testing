@@ -19,7 +19,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.io.File;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFileChooser;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -40,8 +40,8 @@ public final class JFileChooserCurrentDirectoryQuery {
    * @return the current directory of the given {@code JFileChooser}.
    */
   @RunsInEDT
-  public static @Nonnull
-  File currentDirectoryOf(final @Nonnull JFileChooser fileChooser) {
+  public static @NotNull
+  File currentDirectoryOf(final @NotNull JFileChooser fileChooser) {
     File result = execute(new GuiQuery<File>() {
       @Override
       protected File executeInEDT() {

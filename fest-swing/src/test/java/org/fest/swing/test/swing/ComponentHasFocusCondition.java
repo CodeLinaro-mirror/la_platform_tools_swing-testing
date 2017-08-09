@@ -20,7 +20,7 @@ import static org.fest.util.Strings.concat;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.timing.Condition;
 
@@ -32,12 +32,12 @@ import org.fest.swing.timing.Condition;
 public class ComponentHasFocusCondition extends Condition {
   private Component component;
 
-  public static @Nonnull
-  ComponentHasFocusCondition untilFocused(@Nonnull Component component) {
+  public static @NotNull
+  ComponentHasFocusCondition untilFocused(@NotNull Component component) {
     return new ComponentHasFocusCondition(component);
   }
 
-  private ComponentHasFocusCondition(@Nonnull Component component) {
+  private ComponentHasFocusCondition(@NotNull Component component) {
     super(concat(format(component), " has focus"));
     this.component = component;
   }

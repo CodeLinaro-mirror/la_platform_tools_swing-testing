@@ -21,7 +21,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Dimension;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -89,7 +89,7 @@ public class AbstractContainerFixture_menuItem_Test extends RobotBasedTestCase {
     robot.showWindow(window);
     JMenuItemFixture menuItem = fixture.menuItem(new GenericTypeMatcher<JMenuItem>(JMenuItem.class) {
       @Override
-      protected boolean isMatching(@Nonnull JMenuItem m) {
+      protected boolean isMatching(@NotNull JMenuItem m) {
         return "New".equals(m.getText());
       }
     });
@@ -108,7 +108,7 @@ public class AbstractContainerFixture_menuItem_Test extends RobotBasedTestCase {
     final JMenuItem menuNew = new JMenuItem("New");
 
     @RunsInEDT
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -118,7 +118,7 @@ public class AbstractContainerFixture_menuItem_Test extends RobotBasedTestCase {
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       setJMenuBar(new JMenuBar());
       menuFile.add(menuNew);

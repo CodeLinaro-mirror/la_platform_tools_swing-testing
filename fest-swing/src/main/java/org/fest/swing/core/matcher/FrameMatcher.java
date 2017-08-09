@@ -17,8 +17,8 @@ package org.fest.swing.core.matcher;
 import java.awt.Frame;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -79,7 +79,7 @@ public final class FrameMatcher extends NamedComponentMatcherTemplate<Frame> {
    * @param title the title to match. It can be a regular expression.
    * @return the created matcher.
    */
-  public static FrameMatcher withTitle(@Nonnull String title) {
+  public static FrameMatcher withTitle(@NotNull String title) {
     return new FrameMatcher(anyValue(), title);
   }
 
@@ -106,7 +106,7 @@ public final class FrameMatcher extends NamedComponentMatcherTemplate<Frame> {
    * @return the created matcher.
    * @since 1.2
    */
-  public static @Nonnull FrameMatcher withTitle(@Nonnull Pattern pattern) {
+  public static @NotNull FrameMatcher withTitle(@NotNull Pattern pattern) {
     return new FrameMatcher(anyValue(), pattern);
   }
 
@@ -115,7 +115,7 @@ public final class FrameMatcher extends NamedComponentMatcherTemplate<Frame> {
    * 
    * @return the created matcher.
    */
-  public static @Nonnull FrameMatcher any() {
+  public static @NotNull FrameMatcher any() {
     return new FrameMatcher(anyValue(), anyValue());
   }
 
@@ -131,7 +131,7 @@ public final class FrameMatcher extends NamedComponentMatcherTemplate<Frame> {
    * @param newTitle the new title to match. It can be a regular expression.
    * @return this matcher.
    */
-  public @Nonnull FrameMatcher andTitle(@Nonnull String newTitle) {
+  public @NotNull FrameMatcher andTitle(@NotNull String newTitle) {
     title = newTitle;
     return this;
   }
@@ -144,7 +144,7 @@ public final class FrameMatcher extends NamedComponentMatcherTemplate<Frame> {
    * @return this matcher.
    * @since 1.2
    */
-  public @Nonnull FrameMatcher andTitle(@Nonnull Pattern titlePattern) {
+  public @NotNull FrameMatcher andTitle(@NotNull Pattern titlePattern) {
     title = titlePattern;
     return this;
   }
@@ -154,7 +154,7 @@ public final class FrameMatcher extends NamedComponentMatcherTemplate<Frame> {
    * 
    * @return this matcher.
    */
-  public @Nonnull FrameMatcher andShowing() {
+  public @NotNull FrameMatcher andShowing() {
     requireShowing(true);
     return this;
   }
@@ -175,7 +175,7 @@ public final class FrameMatcher extends NamedComponentMatcherTemplate<Frame> {
    */
   @RunsInCurrentThread
   @Override
-  protected boolean isMatching(@Nonnull Frame frame) {
+  protected boolean isMatching(@NotNull Frame frame) {
     return isNameMatching(frame.getName()) && arePropertyValuesMatching(title, frame.getTitle());
   }
 

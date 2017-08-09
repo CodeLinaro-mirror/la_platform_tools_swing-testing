@@ -21,8 +21,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 import java.awt.Component;
 import java.awt.Font;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 
@@ -55,7 +55,7 @@ public class BasicJTableCellReader_fontAt_Test extends BasicJTableCellReader_Tes
   }
 
   @RunsInEDT
-  private static @Nonnull Font fontOf(final @Nonnull Component component) {
+  private static @NotNull Font fontOf(final @NotNull Component component) {
     Font result = execute(new GuiQuery<Font>() {
       @Override
       protected @Nullable Font executeInEDT() {

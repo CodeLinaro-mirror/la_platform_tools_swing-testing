@@ -16,7 +16,7 @@ package org.fest.swing.driver;
 
 import static org.fest.swing.util.Strings.isDefaultToString;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Converts a value from a model into a {@code String}.

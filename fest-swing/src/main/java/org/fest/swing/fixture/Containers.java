@@ -19,7 +19,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Container;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JFrame;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -51,7 +51,7 @@ public final class Containers {
    * @see #frameFor(Container)
    */
   @RunsInEDT
-  public static @Nonnull FrameFixture showInFrame(@Nonnull Robot robot, @Nonnull Container contentPane) {
+  public static @NotNull FrameFixture showInFrame(@NotNull Robot robot, @NotNull Container contentPane) {
     FrameFixture frameFixture = frameFixtureFor(robot, contentPane);
     frameFixture.show();
     return frameFixture;
@@ -72,7 +72,7 @@ public final class Containers {
    * @see #frameFor(Container)
    */
   @RunsInEDT
-  public static @Nonnull FrameFixture frameFixtureFor(@Nonnull Robot robot, @Nonnull Container contentPane) {
+  public static @NotNull FrameFixture frameFixtureFor(@NotNull Robot robot, @NotNull Container contentPane) {
     return new FrameFixture(robot, frameFor(contentPane));
   }
 
@@ -84,7 +84,7 @@ public final class Containers {
    * @return the created {@code JFrame}.
    */
   @RunsInEDT
-  public static @Nonnull JFrame frameFor(final @Nonnull Container contentPane) {
+  public static @NotNull JFrame frameFor(final @NotNull Container contentPane) {
     JFrame result = execute(new GuiQuery<JFrame>() {
       @Override
       protected JFrame executeInEDT() throws Throwable {

@@ -19,7 +19,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.swing.test.core.NeverMatchingComponentMatcher.neverMatches;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JRadioButton;
 
 import org.fest.swing.core.GenericTypeMatcher;
@@ -84,7 +84,7 @@ public class AbstractContainerFixture_radioButton_Test extends RobotBasedTestCas
     robot.showWindow(window);
     JRadioButtonFixture radioButton = fixture.radioButton(new GenericTypeMatcher<JRadioButton>(JRadioButton.class) {
       @Override
-      protected boolean isMatching(@Nonnull JRadioButton r) {
+      protected boolean isMatching(@NotNull JRadioButton r) {
         return "Select Me".equals(r.getText());
       }
     });
@@ -101,7 +101,7 @@ public class AbstractContainerFixture_radioButton_Test extends RobotBasedTestCas
   private static class MyWindow extends TestWindow {
     final JRadioButton radioButton = new JRadioButton("Select Me");
 
-    static @Nonnull MyWindow createNew(final @Nonnull Class<?> testClass) {
+    static @NotNull MyWindow createNew(final @NotNull Class<?> testClass) {
       MyWindow result = execute(new GuiQuery<MyWindow>() {
         @Override
         protected MyWindow executeInEDT() {
@@ -111,7 +111,7 @@ public class AbstractContainerFixture_radioButton_Test extends RobotBasedTestCas
       return checkNotNull(result);
     }
 
-    private MyWindow(@Nonnull Class<?> testClass) {
+    private MyWindow(@NotNull Class<?> testClass) {
       super(testClass);
       radioButton.setName("selectMeRadioButton");
       addComponents(radioButton);

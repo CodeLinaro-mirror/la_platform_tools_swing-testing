@@ -17,8 +17,8 @@ package org.fest.swing.fixture;
 import java.awt.Point;
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JPanel;
 
 import org.fest.swing.core.Robot;
@@ -42,7 +42,7 @@ public class JPanelFixture extends AbstractContainerFixture<JPanelFixture, JPane
    * @throws ComponentLookupException if a matching {@code JPanel} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JPanel} is found.
    */
-  public JPanelFixture(@Nonnull Robot robot, @Nonnull String panelName) {
+  public JPanelFixture(@NotNull Robot robot, @NotNull String panelName) {
     super(JPanelFixture.class, robot, panelName, JPanel.class);
   }
 
@@ -54,12 +54,12 @@ public class JPanelFixture extends AbstractContainerFixture<JPanelFixture, JPane
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JPanelFixture(@Nonnull Robot robot, @Nonnull JPanel target) {
+  public JPanelFixture(@NotNull Robot robot, @NotNull JPanel target) {
     super(JPanelFixture.class, robot, target);
   }
 
   @Override
-  protected @Nonnull JComponentDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull JComponentDriver createDriver(@NotNull Robot robot) {
     return new JComponentDriver(robot);
   }
 
@@ -72,7 +72,7 @@ public class JPanelFixture extends AbstractContainerFixture<JPanelFixture, JPane
    * @since 1.2
    */
   @Override
-  public @Nonnull JPanelFixture requireToolTip(@Nullable String expected) {
+  public @NotNull JPanelFixture requireToolTip(@Nullable String expected) {
     driver().requireToolTip(target(), expected);
     return this;
   }
@@ -87,7 +87,7 @@ public class JPanelFixture extends AbstractContainerFixture<JPanelFixture, JPane
    * @since 1.2
    */
   @Override
-  public @Nonnull JPanelFixture requireToolTip(@Nonnull Pattern pattern) {
+  public @NotNull JPanelFixture requireToolTip(@NotNull Pattern pattern) {
     driver().requireToolTip(target(), pattern);
     return this;
   }
@@ -101,7 +101,7 @@ public class JPanelFixture extends AbstractContainerFixture<JPanelFixture, JPane
    * @since 1.2
    */
   @Override
-  public @Nullable Object clientProperty(@Nonnull Object key) {
+  public @Nullable Object clientProperty(@NotNull Object key) {
     return driver().clientProperty(target(), key);
   }
 
@@ -114,7 +114,7 @@ public class JPanelFixture extends AbstractContainerFixture<JPanelFixture, JPane
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public @Nonnull JPopupMenuFixture showPopupMenu() {
+  public @NotNull JPopupMenuFixture showPopupMenu() {
     return new JPopupMenuFixture(robot(), driver().invokePopupMenu(target()));
   }
 
@@ -128,7 +128,7 @@ public class JPanelFixture extends AbstractContainerFixture<JPanelFixture, JPane
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public @Nonnull JPopupMenuFixture showPopupMenuAt(@Nonnull Point p) {
+  public @NotNull JPopupMenuFixture showPopupMenuAt(@NotNull Point p) {
     return new JPopupMenuFixture(robot(), driver().invokePopupMenu(target(), p));
   }
 }

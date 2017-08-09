@@ -14,7 +14,7 @@
  */
 package org.fest.swing.driver;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -34,7 +34,7 @@ import org.fest.swing.annotation.RunsInCurrentThread;
  */
 final class JTableHasSelectionQuery {
   @RunsInCurrentThread
-  static boolean hasSelection(@Nonnull JTable table) {
+  static boolean hasSelection(@NotNull JTable table) {
     return table.getSelectedRowCount() > 0 || table.getSelectedColumnCount() > 0;
   }
 

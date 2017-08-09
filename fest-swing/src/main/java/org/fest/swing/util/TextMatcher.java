@@ -14,8 +14,8 @@
  */
 package org.fest.swing.util;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Matches a given text to one or more values.
@@ -34,10 +34,10 @@ public interface TextMatcher {
   /**
    * @return the description of the type of value this matcher supports.
    */
-  @Nonnull String description();
+  @NotNull String description();
 
   /**
    * @return the values in this matcher, formatted as a {@code String}.
    */
-  @Nonnull String formattedValues();
+  @NotNull String formattedValues();
 }

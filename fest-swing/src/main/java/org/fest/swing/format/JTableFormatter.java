@@ -18,7 +18,7 @@ import static org.fest.util.Strings.quote;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTable;
 
 /**
@@ -35,7 +35,7 @@ public class JTableFormatter extends ComponentFormatterTemplate {
    * @return the {@code String} representation of the given {@code JTable}.
    */
   @Override
-  protected @Nonnull String doFormat(@Nonnull Component c) {
+  protected @NotNull String doFormat(@NotNull Component c) {
     JTable table = (JTable) c;
     String format = "%s[name=%s, rowCount=%d, columnCount=%d, enabled=%b, visible=%b, showing=%b]";
     return String.format(format, table.getClass().getName(), quote(table.getName()), table.getRowCount(),
@@ -46,7 +46,7 @@ public class JTableFormatter extends ComponentFormatterTemplate {
    * @return {@code JTable.class}.
    */
   @Override
-  public @Nonnull Class<? extends Component> targetType() {
+  public @NotNull Class<? extends Component> targetType() {
     return JTable.class;
   }
 }

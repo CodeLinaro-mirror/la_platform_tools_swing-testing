@@ -19,7 +19,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import java.awt.Component;
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -31,7 +31,7 @@ import org.fest.swing.edt.GuiTask;
  */
 final class ComponentMoveTask {
   @RunsInEDT
-  static void moveComponent(final @Nonnull Component c, final @Nonnull Point location) {
+  static void moveComponent(final @NotNull Component c, final @NotNull Point location) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

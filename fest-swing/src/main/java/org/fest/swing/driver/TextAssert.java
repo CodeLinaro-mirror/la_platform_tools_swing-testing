@@ -20,8 +20,8 @@ import static org.fest.util.Strings.quote;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.assertions.Assert;
 import org.fest.assertions.AssertExtension;
@@ -35,11 +35,11 @@ import org.fest.assertions.Description;
 class TextAssert extends Assert implements AssertExtension {
   private final String actual;
 
-  static @Nonnull TextAssert assertThat(@Nullable String s) {
+  static @NotNull TextAssert assertThat(@Nullable String s) {
     return new TextAssert(s);
   }
 
-  static @Nonnull TextAssert verifyThat(@Nullable String s) {
+  static @NotNull TextAssert verifyThat(@Nullable String s) {
     return new TextAssert(s);
   }
 
@@ -47,17 +47,17 @@ class TextAssert extends Assert implements AssertExtension {
     this.actual = actual;
   }
 
-  @Nonnull TextAssert as(@Nullable String description) {
+  @NotNull TextAssert as(@Nullable String description) {
     description(description);
     return this;
   }
 
-  @Nonnull TextAssert as(@Nullable Description description) {
+  @NotNull TextAssert as(@Nullable Description description) {
     description(description);
     return this;
   }
 
-  @Nonnull TextAssert isEqualOrMatches(@Nullable String s) {
+  @NotNull TextAssert isEqualOrMatches(@Nullable String s) {
     if (areEqualOrMatch(s, actual)) {
       return this;
     }
@@ -66,7 +66,7 @@ class TextAssert extends Assert implements AssertExtension {
     throw failure(msg);
   }
 
-  @Nonnull TextAssert matches(@Nonnull Pattern pattern) {
+  @NotNull TextAssert matches(@NotNull Pattern pattern) {
     if (match(pattern, actual)) {
       return this;
     }

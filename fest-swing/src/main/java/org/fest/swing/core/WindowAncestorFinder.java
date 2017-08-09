@@ -19,8 +19,8 @@ import static org.fest.swing.awt.AWT.invokerOf;
 import java.awt.Component;
 import java.awt.Window;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.MenuElement;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
@@ -51,7 +51,7 @@ public final class WindowAncestorFinder {
    *         {@code Window}, or the invoker's {@code Window} if on a pop-up.
    */
   @RunsInCurrentThread
-  public static @Nullable Window windowAncestorOf(@Nonnull Component c) {
+  public static @Nullable Window windowAncestorOf(@NotNull Component c) {
     return findWindowAncestor(c);
   }
 

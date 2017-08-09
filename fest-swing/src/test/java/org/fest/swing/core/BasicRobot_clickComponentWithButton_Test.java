@@ -24,7 +24,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTextField;
 
 import org.fest.swing.test.recorder.ClickRecorder;
@@ -48,7 +48,7 @@ public class BasicRobot_clickComponentWithButton_Test extends BasicRobot_TestCas
     return newArrayList(new Object[][] { { LEFT_BUTTON }, { MIDDLE_BUTTON }, { RIGHT_BUTTON } });
   }
 
-  public BasicRobot_clickComponentWithButton_Test(@Nonnull MouseButton button) {
+  public BasicRobot_clickComponentWithButton_Test(@NotNull MouseButton button) {
     this.button = checkNotNull(button);
   }
 

@@ -19,8 +19,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTree;
 import javax.swing.tree.TreeCellRenderer;
 
@@ -50,7 +50,7 @@ public class BasicJTreeCellReader implements JTreeCellReader {
    * @param reader knows how to read values from the cell renderer component in a {@code JTree}.
    * @throws NullPointerException if {@code reader} is {@code null}.
    */
-  public BasicJTreeCellReader(@Nonnull CellRendererReader reader) {
+  public BasicJTreeCellReader(@NotNull CellRendererReader reader) {
     this.rendererReader = checkNotNull(reader);
   }
 
@@ -70,7 +70,7 @@ public class BasicJTreeCellReader implements JTreeCellReader {
    */
   @Override
   @RunsInCurrentThread
-  public @Nullable String valueAt(@Nonnull JTree tree, @Nullable Object modelValue) {
+  public @Nullable String valueAt(@NotNull JTree tree, @Nullable Object modelValue) {
     TreeCellRenderer r = tree.getCellRenderer();
     Component c = r.getTreeCellRendererComponent(tree, modelValue, false, false, false, 0, false);
     String value = (c != null) ? rendererReader.valueFrom(c) : null;

@@ -14,7 +14,7 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.core.MouseButton;
 import org.fest.swing.core.MouseClickInfo;
@@ -35,7 +35,7 @@ public interface MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the {@code Component} is disabled.
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
-  @Nonnull S click();
+  @NotNull S click();
 
   /**
    * Simulates a user clicking this fixture's {@code Component}.
@@ -45,7 +45,7 @@ public interface MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the {@code Component} is disabled.
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
-  @Nonnull S click(@Nonnull MouseButton button);
+  @NotNull S click(@NotNull MouseButton button);
 
   /**
    * Simulates a user clicking this fixture's {@code Component}.
@@ -56,7 +56,7 @@ public interface MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the {@code Component} is disabled.
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
-  @Nonnull S click(@Nonnull MouseClickInfo mouseClickInfo);
+  @NotNull S click(@NotNull MouseClickInfo mouseClickInfo);
 
   /**
    * Simulates a user double-clicking this fixture's {@code Component}.
@@ -65,7 +65,7 @@ public interface MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the {@code Component} is disabled.
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
-  @Nonnull S doubleClick();
+  @NotNull S doubleClick();
 
   /**
    * Simulates a user right-clicking this fixture's {@code Component}.
@@ -74,5 +74,5 @@ public interface MouseInputSimulationFixture<S> {
    * @throws IllegalStateException if the {@code Component} is disabled.
    * @throws IllegalStateException if the {@code Component} is not showing on the screen.
    */
-  @Nonnull S rightClick();
+  @NotNull S rightClick();
 }

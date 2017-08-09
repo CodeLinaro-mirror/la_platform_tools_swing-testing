@@ -14,7 +14,7 @@
  */
 package org.fest.swing.exception;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Error thrown when a EDT violation is detected. For more details, please read the <a
@@ -29,7 +29,7 @@ public class EdtViolationException extends RuntimeException {
    *
    * @param message the detail message.
    */
-  public EdtViolationException(@Nonnull String message) {
+  public EdtViolationException(@NotNull String message) {
     super(message);
   }
 }

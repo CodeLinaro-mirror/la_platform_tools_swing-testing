@@ -18,8 +18,8 @@ import static org.fest.swing.core.MouseButton.LEFT_BUTTON;
 import static org.fest.swing.core.MouseButton.RIGHT_BUTTON;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.cell.JListCellReader;
 import org.fest.swing.core.MouseButton;
@@ -45,7 +45,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    * @param index index of the list item to be managed by this fixture.
    * @throws NullPointerException if {@code list} is {@code null}.
    */
-  public JListItemFixture(@Nonnull JListFixture list, int index) {
+  public JListItemFixture(@NotNull JListFixture list, int index) {
     this.list = checkNotNull(list);
     this.index = index;
   }
@@ -60,7 +60,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    *           the {@code JList}.
    */
   @Override
-  public final @Nonnull JListItemFixture select() {
+  public final @NotNull JListItemFixture select() {
     list.selectItem(index);
     return this;
   }
@@ -75,7 +75,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    *           the {@code JList}.
    */
   @Override
-  public final @Nonnull JListItemFixture click() {
+  public final @NotNull JListItemFixture click() {
     list.clickItem(index);
     return this;
   }
@@ -92,7 +92,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    *           the {@code JList}.
    */
   @Override
-  public final @Nonnull JListItemFixture click(@Nonnull MouseButton button) {
+  public final @NotNull JListItemFixture click(@NotNull MouseButton button) {
     list.clickItem(index, button, 1);
     return this;
   }
@@ -109,7 +109,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    *           the {@code JList}.
    */
   @Override
-  public final @Nonnull JListItemFixture click(@Nonnull MouseClickInfo mouseClickInfo) {
+  public final @NotNull JListItemFixture click(@NotNull MouseClickInfo mouseClickInfo) {
     list.clickItem(index, mouseClickInfo.button(), mouseClickInfo.times());
     return this;
   }
@@ -124,7 +124,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    *           the {@code JList}.
    */
   @Override
-  public final @Nonnull JListItemFixture doubleClick() {
+  public final @NotNull JListItemFixture doubleClick() {
     list.clickItem(index, LEFT_BUTTON, 2);
     return this;
   }
@@ -139,7 +139,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    *           the {@code JList}.
    */
   @Override
-  public final @Nonnull JListItemFixture rightClick() {
+  public final @NotNull JListItemFixture rightClick() {
     list.clickItem(index, RIGHT_BUTTON, 1);
     return this;
   }
@@ -155,7 +155,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    * @throws ComponentLookupException if a pop-up menu cannot be found.
    */
   @Override
-  public final @Nonnull JPopupMenuFixture showPopupMenu() {
+  public final @NotNull JPopupMenuFixture showPopupMenu() {
     return list.showPopupMenuAt(index);
   }
 
@@ -183,7 +183,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    *           the {@code JList}.
    */
   @Override
-  public final @Nonnull JListItemFixture drag() {
+  public final @NotNull JListItemFixture drag() {
     list.drag(index);
     return this;
   }
@@ -199,7 +199,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
    * @throws ActionFailedException if there is no drag action in effect.
    */
   @Override
-  public final @Nonnull JListItemFixture drop() {
+  public final @NotNull JListItemFixture drop() {
     list.drop(index);
     return this;
   }
@@ -212,7 +212,7 @@ public class JListItemFixture implements ItemFixture<JListItemFixture> {
   }
 
   @VisibleForTesting
-  @Nonnull JListFixture listFixture() {
+  @NotNull JListFixture listFixture() {
     return list;
   }
 }

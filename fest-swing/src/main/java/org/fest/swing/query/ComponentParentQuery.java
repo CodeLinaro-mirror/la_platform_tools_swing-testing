@@ -19,8 +19,8 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 import java.awt.Component;
 import java.awt.Container;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -43,7 +43,7 @@ public final class ComponentParentQuery {
    * @see Component#getParent()
    */
   @RunsInEDT
-  public static @Nullable Container parentOf(final @Nonnull Component component) {
+  public static @Nullable Container parentOf(final @NotNull Component component) {
     return execute(new GuiQuery<Container>() {
       @Override
       protected @Nullable Container executeInEDT() {

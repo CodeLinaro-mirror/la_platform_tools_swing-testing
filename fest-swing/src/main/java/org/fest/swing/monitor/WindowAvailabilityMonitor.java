@@ -27,7 +27,7 @@ import java.awt.Window;
 import java.awt.event.AWTEventListener;
 import java.awt.event.MouseEvent;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 
@@ -41,11 +41,11 @@ final class WindowAvailabilityMonitor implements AWTEventListener {
 
   private final Windows windows;
 
-  WindowAvailabilityMonitor(@Nonnull Windows windows) {
+  WindowAvailabilityMonitor(@NotNull Windows windows) {
     this.windows = windows;
   }
 
-  void attachTo(@Nonnull Toolkit toolkit) {
+  void attachTo(@NotNull Toolkit toolkit) {
     attachAsWeakEventListener(toolkit, this, EVENT_MASK);
   }
 

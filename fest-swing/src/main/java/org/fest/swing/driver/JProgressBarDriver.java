@@ -28,8 +28,8 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.util.regex.Pattern;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -63,7 +63,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    * 
    * @param robot the robot to use to simulate user input.
    */
-  public JProgressBarDriver(@Nonnull Robot robot) {
+  public JProgressBarDriver(@NotNull Robot robot) {
     super(robot);
   }
 
@@ -77,7 +77,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    */
   @RunsInEDT
   @Override
-  public void requireText(@Nonnull JProgressBar progressBar, @Nullable String expected) {
+  public void requireText(@NotNull JProgressBar progressBar, @Nullable String expected) {
     verifyThat(stringOf(progressBar)).as(propertyName(progressBar, TEXT_PROPERTY)).isEqualOrMatches(expected);
   }
 
@@ -92,7 +92,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    */
   @RunsInEDT
   @Override
-  public void requireText(@Nonnull JProgressBar progressBar, @Nonnull Pattern pattern) {
+  public void requireText(@NotNull JProgressBar progressBar, @NotNull Pattern pattern) {
     verifyThat(stringOf(progressBar)).as(propertyName(progressBar, TEXT_PROPERTY)).matches(pattern);
   }
 
@@ -104,7 +104,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    * @throws AssertionError if the value of the {@code JProgressBar} is not equal to the given one.
    */
   @RunsInEDT
-  public void requireValue(@Nonnull JProgressBar progressBar, int value) {
+  public void requireValue(@NotNull JProgressBar progressBar, int value) {
     assertThat(valueOf(progressBar)).as(propertyName(progressBar, "value")).isEqualTo(value);
   }
 
@@ -115,7 +115,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    * @throws AssertionError if the given {@code JProgressBar} is not in indeterminate mode.
    */
   @RunsInEDT
-  public void requireIndeterminate(@Nonnull JProgressBar progressBar) {
+  public void requireIndeterminate(@NotNull JProgressBar progressBar) {
     requireIndeterminate(progressBar, true);
   }
 
@@ -126,12 +126,12 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    * @throws AssertionError if the given {@code JProgressBar} is not in determinate mode.
    */
   @RunsInEDT
-  public void requireDeterminate(@Nonnull JProgressBar progressBar) {
+  public void requireDeterminate(@NotNull JProgressBar progressBar) {
     requireIndeterminate(progressBar, false);
   }
 
   @RunsInEDT
-  private void requireIndeterminate(@Nonnull JProgressBar progressBar, boolean indeterminate) {
+  private void requireIndeterminate(@NotNull JProgressBar progressBar, boolean indeterminate) {
     assertThat(isIndeterminate(progressBar)).as(propertyName(progressBar, "indeterminate")).isEqualTo(indeterminate);
   }
 
@@ -146,7 +146,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    *           seconds.
    */
   @RunsInEDT
-  public void waitUntilValueIs(@Nonnull JProgressBar progressBar, int value) {
+  public void waitUntilValueIs(@NotNull JProgressBar progressBar, int value) {
     waitUntilValueIs(progressBar, value, DEFAULT_TIMEOUT);
   }
 
@@ -163,14 +163,14 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    *           specified timeout.
    */
   @RunsInEDT
-  public void waitUntilValueIs(@Nonnull JProgressBar progressBar, int value, @Nonnull Timeout timeout) {
+  public void waitUntilValueIs(@NotNull JProgressBar progressBar, int value, @NotNull Timeout timeout) {
     checkInBetweenMinAndMax(progressBar, value);
     checkNotNull(timeout);
     waitUntilValueIsEqualToExpected(progressBar, value, timeout);
   }
 
   @RunsInEDT
-  private void checkInBetweenMinAndMax(@Nonnull JProgressBar progressBar, int value) {
+  private void checkInBetweenMinAndMax(@NotNull JProgressBar progressBar, int value) {
     Pair<Integer, Integer> minAndMax = minimumAndMaximumOf(progressBar);
     assertIsInBetweenMinAndMax(value, minAndMax.first, minAndMax.second);
   }
@@ -190,7 +190,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    * @throws WaitTimedOutError if the {@code JProgressBar} does not reach determinate mode within 30 seconds.
    */
   @RunsInEDT
-  public void waitUntilIsDeterminate(@Nonnull JProgressBar progressBar) {
+  public void waitUntilIsDeterminate(@NotNull JProgressBar progressBar) {
     waitUntilIsDeterminate(progressBar, DEFAULT_TIMEOUT);
   }
 
@@ -203,7 +203,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    * @throws WaitTimedOutError if the {@code JProgressBar} does not reach determinate mode within the specified timeout.
    */
   @RunsInEDT
-  public void waitUntilIsDeterminate(@Nonnull JProgressBar progressBar, @Nonnull Timeout timeout) {
+  public void waitUntilIsDeterminate(@NotNull JProgressBar progressBar, @NotNull Timeout timeout) {
     checkNotNull(timeout);
     waitUntilValueIsDeterminate(progressBar, timeout);
   }
@@ -216,7 +216,7 @@ public class JProgressBarDriver extends JComponentDriver implements TextDisplayD
    */
   @Override
   @RunsInEDT
-  public @Nullable String textOf(@Nonnull JProgressBar progressBar) {
+  public @Nullable String textOf(@NotNull JProgressBar progressBar) {
     return stringOf(progressBar);
   }
 }

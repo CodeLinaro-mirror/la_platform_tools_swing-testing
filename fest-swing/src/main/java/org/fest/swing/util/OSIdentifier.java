@@ -21,7 +21,7 @@ import static org.fest.swing.util.OSFamily.UNIX;
 import static org.fest.swing.util.OSFamily.WINDOWS;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.util.VisibleForTesting;
 
@@ -47,7 +47,7 @@ class OSIdentifier {
   }
 
   @VisibleForTesting
-  OSIdentifier(@Nonnull SystemPropertyReader reader) {
+  OSIdentifier(@NotNull SystemPropertyReader reader) {
     String osName = checkNotNull(reader.systemProperty("os.name")).toLowerCase(ENGLISH);
     String mrjVersion = reader.systemProperty("mrj.version");
     isWindows = osName.startsWith("windows");
@@ -62,7 +62,7 @@ class OSIdentifier {
     osFamily = findOSFamily();
   }
 
-  private static boolean containsAny(@Nonnull String target, @Nonnull String... subs) {
+  private static boolean containsAny(@NotNull String target, @NotNull String... subs) {
     for (String sub : subs) {
       if (target.contains(sub)) {
         return true;
@@ -71,7 +71,7 @@ class OSIdentifier {
     return false;
   }
 
-  private @Nonnull OSFamily findOSFamily() {
+  private @NotNull OSFamily findOSFamily() {
     if (isWindows()) {
       return WINDOWS;
     }
@@ -121,7 +121,7 @@ class OSIdentifier {
   }
 
   /* Since 1.2 */
-  @Nonnull OSFamily osFamily() {
+  @NotNull OSFamily osFamily() {
     return osFamily;
   }
 }

@@ -17,7 +17,7 @@ package org.fest.swing.driver;
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.fest.util.Preconditions.checkNotNull;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JProgressBar;
 
 import org.fest.swing.annotation.RunsInEDT;
@@ -32,7 +32,7 @@ import org.fest.swing.util.Pair;
  */
 final class JProgressBarMinimumAndMaximumQuery {
   @RunsInEDT
-  static @Nonnull Pair<Integer, Integer> minimumAndMaximumOf(final @Nonnull JProgressBar progressBar) {
+  static @NotNull Pair<Integer, Integer> minimumAndMaximumOf(final @NotNull JProgressBar progressBar) {
     Pair<Integer, Integer> result = execute(new GuiQuery<Pair<Integer, Integer>>() {
       @Override
       protected Pair<Integer, Integer> executeInEDT() {

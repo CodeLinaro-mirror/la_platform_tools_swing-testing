@@ -18,7 +18,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.util.Collection;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 
@@ -44,5 +44,5 @@ interface ChildrenFinderStrategy {
    * @return a collection containing the non-explicit children found.
    */
   @RunsInCurrentThread
-  @Nonnull Collection<Component> nonExplicitChildrenOf(@Nonnull Container c);
+  @NotNull Collection<Component> nonExplicitChildrenOf(@NotNull Container c);
 }

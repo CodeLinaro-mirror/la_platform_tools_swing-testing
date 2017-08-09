@@ -18,7 +18,7 @@ import static org.fest.swing.edt.GuiActionRunner.execute;
 
 import java.awt.Frame;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiTask;
@@ -30,7 +30,7 @@ import org.fest.swing.edt.GuiTask;
  */
 public final class FrameSetResizableTask {
   @RunsInEDT
-  public static void setResizable(final @Nonnull Frame frame, final boolean resizable) {
+  public static void setResizable(final @NotNull Frame frame, final boolean resizable) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

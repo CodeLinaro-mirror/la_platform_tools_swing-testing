@@ -19,7 +19,7 @@ import static org.fest.util.Preconditions.checkNotNull;
 
 import java.awt.Component;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 import org.fest.swing.annotation.RunsInEDT;
 import org.fest.swing.edt.GuiQuery;
@@ -40,7 +40,7 @@ public final class ComponentHasFocusQuery {
    * @see Component#hasFocus()
    */
   @RunsInEDT
-  public static boolean hasFocus(final @Nonnull Component component) {
+  public static boolean hasFocus(final @NotNull Component component) {
     Boolean result = execute(new GuiQuery<Boolean>() {
       @Override
       protected Boolean executeInEDT() {

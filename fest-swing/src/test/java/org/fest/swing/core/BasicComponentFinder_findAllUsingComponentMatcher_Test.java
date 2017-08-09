@@ -19,7 +19,7 @@ import static org.fest.assertions.Assertions.assertThat;
 import java.awt.Component;
 import java.util.Collection;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JTextField;
 
 import org.junit.Test;

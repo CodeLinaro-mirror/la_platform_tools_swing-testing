@@ -14,8 +14,8 @@
  */
 package org.fest.swing.fixture;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.AbstractButton;
 
 import org.fest.swing.core.Robot;
@@ -40,7 +40,7 @@ public abstract class AbstractTwoStateButtonFixture<S, T extends AbstractButton>
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public AbstractTwoStateButtonFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nonnull T target) {
+  public AbstractTwoStateButtonFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @NotNull T target) {
     super(selfType, robot, target);
   }
 
@@ -56,8 +56,8 @@ public abstract class AbstractTwoStateButtonFixture<S, T extends AbstractButton>
    * @throws ComponentLookupException if a matching {@code AbstractButton} could not be found.
    * @throws ComponentLookupException if more than one matching {@code AbstractButton} is found.
    */
-  public AbstractTwoStateButtonFixture(@Nonnull Class<S> selfType, @Nonnull Robot robot, @Nullable String buttonName,
-      @Nonnull Class<? extends T> type) {
+  public AbstractTwoStateButtonFixture(@NotNull Class<S> selfType, @NotNull Robot robot, @Nullable String buttonName,
+      @NotNull Class<? extends T> type) {
     super(selfType, robot, buttonName, type);
   }
 
@@ -68,7 +68,7 @@ public abstract class AbstractTwoStateButtonFixture<S, T extends AbstractButton>
    * @throws IllegalStateException if this fixture's {@code AbstractButton} is disabled.
    * @throws IllegalStateException if this fixture's {@code AbstractButton} is not showing on the screen.
    */
-  public final @Nonnull S select() {
+  public final @NotNull S select() {
     driver().select(target());
     return myself();
   }
@@ -80,12 +80,12 @@ public abstract class AbstractTwoStateButtonFixture<S, T extends AbstractButton>
    * @throws IllegalStateException if this fixture's {@code AbstractButton} is disabled.
    * @throws IllegalStateException if this fixture's {@code AbstractButton} is not showing on the screen.
    */
-  public final @Nonnull S deselect() {
+  public final @NotNull S deselect() {
     driver().deselect(target());
     return myself();
   }
 
-  public final @Nonnull S setSelected(boolean value) {
+  public final @NotNull S setSelected(boolean value) {
     if (value) {
       driver().select(target());
     }
@@ -101,7 +101,7 @@ public abstract class AbstractTwoStateButtonFixture<S, T extends AbstractButton>
    * @return this fixture.
    * @throws AssertionError if the {@code AbstractButton} managed by this fixture is not selected.
    */
-  public final @Nonnull S requireSelected() {
+  public final @NotNull S requireSelected() {
     driver().requireSelected(target());
     return myself();
   }
@@ -112,7 +112,7 @@ public abstract class AbstractTwoStateButtonFixture<S, T extends AbstractButton>
    * @return this fixture.
    * @throws AssertionError if the {@code AbstractButton} managed by this fixture is selected.
    */
-  public final @Nonnull S requireNotSelected() {
+  public final @NotNull S requireNotSelected() {
     driver().requireNotSelected(target());
     return myself();
   }

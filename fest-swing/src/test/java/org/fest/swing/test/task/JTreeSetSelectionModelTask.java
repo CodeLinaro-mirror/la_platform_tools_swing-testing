@@ -16,7 +16,7 @@ package org.fest.swing.test.task;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 import javax.swing.JTree;
 import javax.swing.tree.TreeSelectionModel;
 
@@ -30,7 +30,7 @@ import org.fest.swing.edt.GuiTask;
  */
 public final class JTreeSetSelectionModelTask {
   @RunsInEDT
-  public static void setSelectionModel(final @Nonnull JTree tree, final @Nonnull TreeSelectionModel selectionModel) {
+  public static void setSelectionModel(final @NotNull JTree tree, final @NotNull TreeSelectionModel selectionModel) {
     execute(new GuiTask() {
       @Override
       protected void executeInEDT() {

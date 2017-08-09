@@ -17,8 +17,8 @@ package org.fest.swing.fixture;
 import java.awt.Dimension;
 import java.awt.Point;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import javax.swing.JInternalFrame;
 
 import org.fest.swing.core.Robot;
@@ -43,7 +43,7 @@ public class JInternalFrameFixture extends
    * @throws ComponentLookupException if a matching {@code JInternalFrame} could not be found.
    * @throws ComponentLookupException if more than one matching {@code JInternalFrame} is found.
    */
-  public JInternalFrameFixture(@Nonnull Robot robot, @Nullable String internalFrameName) {
+  public JInternalFrameFixture(@NotNull Robot robot, @Nullable String internalFrameName) {
     super(JInternalFrameFixture.class, robot, internalFrameName, JInternalFrame.class);
   }
 
@@ -55,13 +55,13 @@ public class JInternalFrameFixture extends
    * @throws NullPointerException if {@code robot} is {@code null}.
    * @throws NullPointerException if {@code target} is {@code null}.
    */
-  public JInternalFrameFixture(@Nonnull Robot robot, @Nonnull JInternalFrame target) {
+  public JInternalFrameFixture(@NotNull Robot robot, @NotNull JInternalFrame target) {
     super(JInternalFrameFixture.class, robot, target);
   }
 
   @Override
-  protected @Nonnull
-  JInternalFrameDriver createDriver(@Nonnull Robot robot) {
+  protected @NotNull
+  JInternalFrameDriver createDriver(@NotNull Robot robot) {
     return new JInternalFrameDriver(robot);
   }
 
@@ -71,7 +71,7 @@ public class JInternalFrameFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JInternalFrameFixture moveToFront() {
+  public @NotNull JInternalFrameFixture moveToFront() {
     driver().moveToFront(target());
     return this;
   }
@@ -82,7 +82,7 @@ public class JInternalFrameFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JInternalFrameFixture moveToBack() {
+  public @NotNull JInternalFrameFixture moveToBack() {
     driver().moveToBack(target());
     return this;
   }
@@ -94,7 +94,7 @@ public class JInternalFrameFixture extends
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @Override
-  public @Nonnull JInternalFrameFixture deiconify() {
+  public @NotNull JInternalFrameFixture deiconify() {
     driver().deiconify(target());
     return this;
   }
@@ -107,7 +107,7 @@ public class JInternalFrameFixture extends
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @Override
-  public @Nonnull JInternalFrameFixture iconify() {
+  public @NotNull JInternalFrameFixture iconify() {
     driver().iconify(target());
     return this;
   }
@@ -120,7 +120,7 @@ public class JInternalFrameFixture extends
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @Override
-  public @Nonnull JInternalFrameFixture maximize() {
+  public @NotNull JInternalFrameFixture maximize() {
     driver().maximize(target());
     return this;
   }
@@ -132,7 +132,7 @@ public class JInternalFrameFixture extends
    * @throws ActionFailedException if the {@code JInternalFrame} vetoes the action.
    */
   @Override
-  public @Nonnull JInternalFrameFixture normalize() {
+  public @NotNull JInternalFrameFixture normalize() {
     driver().normalize(target());
     return this;
   }
@@ -155,7 +155,7 @@ public class JInternalFrameFixture extends
    * @throws AssertionError if the size of this fixture's {@code JInternalFrame} is not equal to the given size.
    */
   @Override
-  public @Nonnull JInternalFrameFixture requireSize(@Nonnull Dimension size) {
+  public @NotNull JInternalFrameFixture requireSize(@NotNull Dimension size) {
     driver().requireSize(target(), size);
     return this;
   }
@@ -167,7 +167,7 @@ public class JInternalFrameFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JInternalFrameFixture resizeWidthTo(int width) {
+  public @NotNull JInternalFrameFixture resizeWidthTo(int width) {
     driver().resizeWidth(target(), width);
     return this;
   }
@@ -179,7 +179,7 @@ public class JInternalFrameFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JInternalFrameFixture resizeHeightTo(int height) {
+  public @NotNull JInternalFrameFixture resizeHeightTo(int height) {
     driver().resizeHeight(target(), height);
     return this;
   }
@@ -191,7 +191,7 @@ public class JInternalFrameFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JInternalFrameFixture resizeTo(@Nonnull Dimension size) {
+  public @NotNull JInternalFrameFixture resizeTo(@NotNull Dimension size) {
     driver().resizeTo(target(), size);
     return this;
   }
@@ -203,7 +203,7 @@ public class JInternalFrameFixture extends
    * @return this fixture.
    */
   @Override
-  public @Nonnull JInternalFrameFixture moveTo(@Nonnull Point p) {
+  public @NotNull JInternalFrameFixture moveTo(@NotNull Point p) {
     driver().move(target(), p);
     return this;
   }
