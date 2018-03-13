@@ -687,16 +687,6 @@ public class BasicRobot implements Robot {
     }
   }
 
-  /** {@inheritDoc} */
-  @RunsInEDT
-  @Override
-  public void enterText(@NotNull String text, @NotNull Component c) {
-    checkNotNull(text);
-    for (char character : text.toCharArray()) {
-      type(character, c);
-    }
-  }
-
   @Override
   public void pasteText(@NotNull String text) {
     Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(text), null);
@@ -721,29 +711,6 @@ public class BasicRobot implements Robot {
       return;
     }
     keyPressAndRelease(keyStroke.getKeyCode(), keyStroke.getModifiers());
-  }
-
-  /** {@inheritDoc} */
-  @RunsInEDT
-  @Override
-  public void type(char character, @NotNull Component c) {
-    checkNotNull(c);
-
-    // Allow any pending robot events to complete; otherwise we might stuff the typed event before previous
-    // robot-generated events are posted.
-    waitForIdle();
-
-    if (character == '\n' || character == '\b' || character == '\t') {
-      long now = currentTimeMillis();
-      eventPoster.postEvent(c, new KeyEvent(c, KEY_PRESSED, now, 0, character, character));
-      eventPoster.postEvent(c, new KeyEvent(c, KEY_RELEASED, now, 0, character, character));
-    }
-    else {
-      eventPoster.postEvent(c, keyEventFor(c, character));
-    }
-
-    // Allow Key events to complete, otherwise text fields getText() may return an old value.
-    waitForIdle();
   }
 
   private KeyEvent keyEventFor(Component c, char character) {

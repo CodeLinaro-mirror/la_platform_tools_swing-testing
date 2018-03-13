@@ -334,14 +334,6 @@ public interface Robot {
   void enterText(@NotNull String text);
 
   /**
-   * Simulates a user entering the given text to the specified {@code Component}.
-   *
-   * @param text the text to enter.
-   * @param c the given {@code Component}.
-   */
-  void enterText(@NotNull String text, @NotNull Component c);
-
-  /**
    * Simulates a user pasting the given text into the focused component.
    *
    * @param text the text to paste.
@@ -362,14 +354,6 @@ public interface Robot {
    * @param character the character to type.
    */
   void type(char character);
-
-  /**
-   * Types the given character to the specified {@code Component}.
-   *
-   * @param character the character to type.
-   * @param c the given {@code Component}.
-   */
-  void type(char character, @NotNull Component c);
 
   /**
    * Type the given key code with the given modifiers. Modifiers is a mask from the available
