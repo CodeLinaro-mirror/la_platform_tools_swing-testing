@@ -57,6 +57,7 @@ import java.awt.EventQueue;
 import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.Window;
+import java.awt.datatransfer.StringSelection;
 import java.awt.event.InvocationEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
@@ -65,10 +66,12 @@ import java.util.List;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
 import javax.swing.KeyStroke;
+import javax.swing.text.DefaultEditorKit;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.swing.annotation.RunsInEDT;
@@ -99,6 +102,9 @@ public class BasicRobot implements Robot {
   private static final int POPUP_DELAY = 10000;
   private static final int POPUP_TIMEOUT = 5000;
   private static final int WINDOW_DELAY = 20000;
+
+  /** Up to this length, {@link #enterText} calls {@link #typeText}; otherwise it calls {@link #pasteText}. */
+  private static final int MAX_CHARS_TO_TYPE = 8;
 
   private static final ComponentMatcher POPUP_MATCHER = new TypeMatcher(JPopupMenu.class, true);
 
@@ -662,7 +668,7 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
-  public void enterText(@NotNull String text) {
+  public void typeText(@NotNull String text) {
     checkNotNull(text);
     for (char character : text.toCharArray()) {
       type(character);
@@ -673,11 +679,28 @@ public class BasicRobot implements Robot {
   /** {@inheritDoc} */
   @RunsInEDT
   @Override
+  public void enterText(@NotNull String text) {
+    if (text.length() <= MAX_CHARS_TO_TYPE) {
+      typeText(text);
+    } else {
+      pasteText(text);
+    }
+  }
+
+  /** {@inheritDoc} */
+  @RunsInEDT
+  @Override
   public void enterText(@NotNull String text, @NotNull Component c) {
     checkNotNull(text);
     for (char character : text.toCharArray()) {
       type(character, c);
     }
+  }
+
+  @Override
+  public void pasteText(@NotNull String text) {
+    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(text), null);
+    pressAndReleaseKey(KeyEvent.VK_V, Toolkit.getDefaultToolkit().getMenuShortcutKeyMask());
   }
 
   /** {@inheritDoc} */

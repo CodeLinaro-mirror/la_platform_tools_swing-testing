@@ -327,9 +327,8 @@ public interface Robot {
   void jitter(@NotNull Component c, @NotNull Point where);
 
   /**
-   * Simulates a user entering the given text. Note that this method the key strokes to the AWT or Swing
-   * {@code Component} that has input focus.
-   * 
+   * Simulates a user typing or pasting the given text into the focused component.
+   *
    * @param text the text to enter.
    */
   void enterText(@NotNull String text);
@@ -341,6 +340,20 @@ public interface Robot {
    * @param c the given {@code Component}.
    */
   void enterText(@NotNull String text, @NotNull Component c);
+
+  /**
+   * Simulates a user pasting the given text into the focused component.
+   *
+   * @param text the text to paste.
+   */
+  void pasteText(@NotNull String text);
+
+  /**
+   * Simulates a user typing the given text into the focused component.
+   *
+   * @param text the text to type.
+   */
+  void typeText(@NotNull String text);
 
   /**
    * Types the given character. Note that this method sends the key strokes to the AWT or Swing {@code Component} that
