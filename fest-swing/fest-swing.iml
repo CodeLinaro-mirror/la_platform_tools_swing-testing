@@ -13,12 +13,10 @@
       <library>
         <CLASSES>
           <root url="jar://$MODULE_DIR$/lib/fest-reflect-2.0-SNAPSHOT.jar!/" />
-          <root url="jar://$MODULE_DIR$/lib/fest-util-1.3.0-SNAPSHOT.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
           <root url="jar://$MODULE_DIR$/lib/src/fest-reflect-2.0-SNAPSHOT-sources.jar!/" />
-          <root url="jar://$MODULE_DIR$/lib/src/fest-util-1.3.0-SNAPSHOT-sources.jar!/" />
         </SOURCES>
       </library>
     </orderEntry>
@@ -26,11 +24,13 @@
       <library>
         <CLASSES>
           <root url="jar://$MODULE_DIR$/lib/fest-assert-1.5.0-SNAPSHOT.jar!/" />
+          <root url="jar://$MODULE_DIR$/lib/fest-util-1.3.0-SNAPSHOT.jar!/" />
           <root url="jar://$MODULE_DIR$/lib/annotations-13.0.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
           <root url="jar://$MODULE_DIR$/lib/src/fest-assert-1.5.0-SNAPSHOT-sources.jar!/" />
+          <root url="jar://$MODULE_DIR$/lib/src/fest-util-1.3.0-SNAPSHOT-sources.jar!/" />
           <root url="jar://$MODULE_DIR$/lib/src/annotations-13.0-sources.jar!/" />
         </SOURCES>
       </library>
