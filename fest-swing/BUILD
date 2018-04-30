@@ -1,11 +1,11 @@
 load("//tools/base/bazel:bazel.bzl", "iml_module")
 
+# managed by go/iml_to_build
 iml_module(
     name = "fest-swing",
     srcs = ["src/main/java"],
     iml_files = ["fest-swing.iml"],
     javacopts = ["-XepAllErrorsAsWarnings"],
-    tags = ["managed"],
     test_resources = ["src/test/resources"],
     test_srcs = ["src/test/java"],
     test_tags = ["manual"],
