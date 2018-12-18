@@ -61,6 +61,7 @@ final class WindowAvailabilityMonitor implements AWTEventListener {
     }
     Component c = (Component) source;
     Window w = c instanceof Window ? (Window) c : getWindowAncestor(c);
+    if (w == null) return;
     windows.markAsReady(w);
   }
 }
