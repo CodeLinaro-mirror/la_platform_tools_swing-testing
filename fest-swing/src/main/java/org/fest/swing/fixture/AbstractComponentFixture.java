@@ -250,7 +250,7 @@ public abstract class AbstractComponentFixture<S, C extends Component, D extends
    * @throws IllegalStateException if this fixture's {@code Component} is not showing on the screen.
    * @see java.awt.event.KeyEvent
    */
-  public final @NotNull S pressAndReleaseKeys(@NotNull int... keyCodes) {
+  public @NotNull S pressAndReleaseKeys(@NotNull int... keyCodes) {
     driver.pressAndReleaseKeys(target(), keyCodes);
     return myself();
   }
