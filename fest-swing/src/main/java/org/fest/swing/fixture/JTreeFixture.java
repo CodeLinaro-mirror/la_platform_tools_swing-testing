@@ -14,20 +14,20 @@
  */
 package org.fest.swing.fixture;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import javax.swing.JPopupMenu;
 import javax.swing.JTree;
-
 import org.fest.swing.cell.JTreeCellReader;
 import org.fest.swing.core.MouseButton;
 import org.fest.swing.core.MouseClickInfo;
 import org.fest.swing.core.Robot;
 import org.fest.swing.driver.BasicJTreeCellReader;
 import org.fest.swing.driver.JTreeDriver;
+import org.fest.swing.edt.GuiQuery;
 import org.fest.swing.exception.ActionFailedException;
 import org.fest.swing.exception.ComponentLookupException;
 import org.fest.swing.exception.LocationUnavailableException;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * <p>
@@ -654,5 +654,12 @@ public class JTreeFixture extends AbstractJPopupMenuInvokerFixture<JTreeFixture,
    */
   public @Nullable String valueAt(@NotNull String path) {
     return driver().nodeValue(target(), path);
+  }
+
+  /**
+   * @return the number of viewable nodes
+   */
+  public int getRowCount() {
+    return GuiQuery.getNonNull(() -> target().getRowCount());
   }
 }
