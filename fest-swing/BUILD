@@ -31,9 +31,7 @@ iml_module(
     srcs = ["src/main/java"],
     bundled_deps = [
         "//tools/swing-testing/fest-swing/lib:unb.fest-reflect-2.0-SNAPSHOT",
-        "//tools/swing-testing/fest-swing/lib:unb.annotations-13.0",
-        "//tools/swing-testing/fest-swing/lib:unb.fest-assert-1.5.0-SNAPSHOT",
-        "//tools/swing-testing/fest-swing/lib:unb.fest-util-1.3.0-SNAPSHOT",
+        "//tools/swing-testing/fest-swing/lib:unb.fest",
         "//tools/swing-testing/fest-swing/lib:unb.jcip-annotations-1.0-1",
     ],
     iml_files = ["fest-swing.iml"],
@@ -51,9 +49,7 @@ iml_module(
     deps = [
         "//prebuilts/studio/intellij-sdk:studio-sdk",
         "//tools/swing-testing/fest-swing/lib:unb.fest-reflect-2.0-SNAPSHOT",
-        "//tools/swing-testing/fest-swing/lib:unb.annotations-13.0",
-        "//tools/swing-testing/fest-swing/lib:unb.fest-assert-1.5.0-SNAPSHOT",
-        "//tools/swing-testing/fest-swing/lib:unb.fest-util-1.3.0-SNAPSHOT",
+        "//tools/swing-testing/fest-swing/lib:unb.fest",
         "//tools/adt/idea/.idea/libraries:unb.mockito[test]",
         "//tools/swing-testing/fest-swing/lib:unb.MultithreadedTC-1.01[test]",
         "//tools/swing-testing/fest-swing/lib:unb.jcip-annotations-1.0-1",
