@@ -53,13 +53,30 @@ java_import(
 
 # managed by go/iml_to_build [unb]
 java_import(
-    name = "unb.fest",
-    # do not sort: must match IML order
-    jars = [
-        "annotations-13.0.jar",
-        "fest-assert-1.5.0-SNAPSHOT.jar",
-        "fest-util-1.3.0-SNAPSHOT.jar",
+    name = "unb.annotations-13.0",
+    jars = ["annotations-13.0.jar"],
+    tags = [
+        "manual",
+        "unb",
     ],
+    visibility = ["//visibility:public"],
+)
+
+# managed by go/iml_to_build [unb]
+java_import(
+    name = "unb.fest-assert-1.5.0-SNAPSHOT",
+    jars = ["fest-assert-1.5.0-SNAPSHOT.jar"],
+    tags = [
+        "manual",
+        "unb",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# managed by go/iml_to_build [unb]
+java_import(
+    name = "unb.fest-util-1.3.0-SNAPSHOT",
+    jars = ["fest-util-1.3.0-SNAPSHOT.jar"],
     tags = [
         "manual",
         "unb",
