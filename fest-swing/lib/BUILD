@@ -56,9 +56,9 @@ java_import(
     name = "unb.fest",
     # do not sort: must match IML order
     jars = [
-        "annotations-13.0.jar",
         "fest-assert-1.5.0-SNAPSHOT.jar",
         "fest-util-1.3.0-SNAPSHOT.jar",
+        "annotations-13.0.jar",
     ],
     tags = [
         "manual",
