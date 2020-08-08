@@ -107,118 +107,7 @@ public class ToolkitStub extends Toolkit {
 
   public ToolkitStub() {}
 
-    @Override
-    protected DesktopPeer createDesktopPeer(Desktop target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected ButtonPeer createButton(Button target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected TextFieldPeer createTextField(TextField target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected LabelPeer createLabel(Label target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected ListPeer createList(java.awt.List target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected CheckboxPeer createCheckbox(Checkbox target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected ScrollbarPeer createScrollbar(Scrollbar target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected ScrollPanePeer createScrollPane(ScrollPane target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected TextAreaPeer createTextArea(TextArea target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected ChoicePeer createChoice(Choice target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected FramePeer createFrame(Frame target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected CanvasPeer createCanvas(Canvas target) {
-        return null;
-    }
-
-    @Override
-    protected PanelPeer createPanel(Panel target) {
-        return null;
-    }
-
-    @Override
-    protected WindowPeer createWindow(Window target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected DialogPeer createDialog(Dialog target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected MenuBarPeer createMenuBar(MenuBar target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected MenuPeer createMenu(Menu target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected PopupMenuPeer createPopupMenu(PopupMenu target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected MenuItemPeer createMenuItem(MenuItem target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected FileDialogPeer createFileDialog(FileDialog target) throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected CheckboxMenuItemPeer createCheckboxMenuItem(CheckboxMenuItem target)
-            throws HeadlessException {
-        return null;
-    }
-
-    @Override
-    protected FontPeer getFontPeer(String name, int style) {
-        return null;
-    }
-
-    public void eventQueue(EventQueue newEventQueue) {
+  public void eventQueue(EventQueue newEventQueue) {
     eventQueue = newEventQueue;
   }
 
@@ -260,13 +149,7 @@ public class ToolkitStub extends Toolkit {
     return eventQueue;
   }
 
-    @Override
-    public DragSourceContextPeer createDragSourceContextPeer(DragGestureEvent dge)
-            throws InvalidDnDOperationException {
-        return null;
-    }
-
-    private Map<AWTEventListener, Long> eventListeners() {
+  private Map<AWTEventListener, Long> eventListeners() {
     return eventListeners;
   }
 
