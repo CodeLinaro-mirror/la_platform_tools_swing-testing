@@ -37,8 +37,6 @@ iml_module(
         "manual",
         "unb",
     ],
-    test_resources = ["src/test/resources"],
-    test_srcs = ["src/test/java"],
     test_tags = ["manual"],
     visibility = ["//visibility:public"],
     exports = ["//tools/swing-testing/fest-swing/lib:unb.fest-reflect-2.0-SNAPSHOT"],
