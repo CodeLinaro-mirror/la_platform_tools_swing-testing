@@ -24,7 +24,7 @@ iml_module(
 
 # managed by go/iml_to_build [unb]
 iml_module(
-    name = "unb.fest-swing",
+    name = "fest-swing",
     srcs = ["src/main/java"],
     bundled_deps = [
         "//tools/swing-testing/fest-swing/lib:unb.fest-reflect-2.0-SNAPSHOT",
@@ -33,11 +33,7 @@ iml_module(
     ],
     iml_files = ["fest-swing.iml"],
     javacopts = ["-XepAllErrorsAsWarnings"],
-    tags = [
-        "manual",
-        "unb",
-    ],
-    test_tags = ["manual"],
+    project = "unb",
     visibility = ["//visibility:public"],
     exports = ["//tools/swing-testing/fest-swing/lib:unb.fest-reflect-2.0-SNAPSHOT"],
     # do not sort: must match IML order
