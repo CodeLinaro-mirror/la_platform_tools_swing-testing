@@ -4,11 +4,6 @@ load("//tools/base/bazel:bazel.bzl", "iml_module")
 iml_module(
     name = "fest-swing",
     srcs = ["src/main/java"],
-    bundled_deps = [
-        "//tools/swing-testing/fest-swing/lib:fest-reflect-2.0-SNAPSHOT",
-        "//tools/swing-testing/fest-swing/lib:fest",
-        "//tools/swing-testing/fest-swing/lib:jcip-annotations-1.0-1",
-    ],
     iml_files = ["fest-swing.iml"],
     javacopts = ["-XepAllErrorsAsWarnings"],
     visibility = ["//visibility:public"],
