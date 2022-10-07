@@ -17,7 +17,7 @@ package org.fest.swing.security;
 import static org.fest.util.Arrays.array;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import org.junit.Before;
@@ -68,7 +68,7 @@ public class NoExitSecurityManager_checkExit_Test {
     StackTraceElement[] stackTrace = array(methodInRuntime("availableProcessors"));
     when(stackTraces.stackTraceInCurrentThread()).thenReturn(stackTrace);
     securityManager.checkExit(0);
-    verifyZeroInteractions(hook);
+    verifyNoInteractions(hook);
   }
 
   private StackTraceElement methodInRuntime(String methodName) {
@@ -81,6 +81,6 @@ public class NoExitSecurityManager_checkExit_Test {
     StackTraceElement[] stackTrace = array(e);
     when(stackTraces.stackTraceInCurrentThread()).thenReturn(stackTrace);
     securityManager.checkExit(0);
-    verifyZeroInteractions(hook);
+    verifyNoInteractions(hook);
   }
 }

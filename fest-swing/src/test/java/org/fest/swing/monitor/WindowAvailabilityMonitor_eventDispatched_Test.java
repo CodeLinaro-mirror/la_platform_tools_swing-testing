@@ -16,7 +16,7 @@ package org.fest.swing.monitor;
 
 import static org.fest.swing.edt.GuiActionRunner.execute;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.awt.Component;
 import java.awt.event.KeyEvent;
@@ -77,7 +77,7 @@ public class WindowAvailabilityMonitor_eventDispatched_Test extends WindowAvaila
   @Test
   public void should_not_mark_source_Window_as_ready_if_event_is_not_MouseEvent() {
     monitor.eventDispatched(new KeyEvent(window, 8, 9238, 0, 0, 'a'));
-    verifyZeroInteractions(windows);
+    verifyNoInteractions(windows);
   }
 
   private MouseEvent mouseEvent(Component source) {

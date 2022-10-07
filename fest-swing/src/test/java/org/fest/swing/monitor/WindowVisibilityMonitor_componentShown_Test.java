@@ -15,7 +15,7 @@
 package org.fest.swing.monitor;
 
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import org.junit.Test;
 
@@ -34,6 +34,6 @@ public class WindowVisibilityMonitor_componentShown_Test extends WindowVisibilit
   @Test
   public void should_not_mark_Window_as_showing_if_Component_shown_is_not_Window() {
     monitor.componentShown(componentEventWithTextFieldAsSource());
-    verifyZeroInteractions(windows);
+    verifyNoInteractions(windows);
   }
 }
