@@ -18,7 +18,7 @@ import static org.fest.swing.test.awt.TestAWTEvents.singletonAWTEventMock;
 import static org.fest.swing.test.awt.Toolkits.newToolkitMock;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.awt.AWTEvent;
@@ -58,6 +58,6 @@ public class EventNormalizer_eventDispatched_Test extends EventNormalizer_TestCa
   public void should_not_delegate_event_if_it_is_a_duplicate_dispose() {
     when(disposedWindowMonitor.isDuplicateDispose(event)).thenReturn(true);
     eventNormalizer.eventDispatched(event);
-    verifyZeroInteractions(delegateEventListener);
+    verifyNoInteractions(delegateEventListener);
   }
 }

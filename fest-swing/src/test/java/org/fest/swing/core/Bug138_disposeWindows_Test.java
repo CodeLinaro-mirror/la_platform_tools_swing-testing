@@ -19,7 +19,7 @@ import static org.fest.swing.test.builder.JFrames.frame;
 import static org.fest.swing.test.task.WindowDestroyTask.hideAndDisposeInEDT;
 import static org.fest.util.Lists.newArrayList;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.awt.Container;
@@ -69,6 +69,6 @@ public class Bug138_disposeWindows_Test extends EDTSafeTestCase {
   @Test
   public void should_not_dispose_windows() {
     robot.cleanUpWithoutDisposingWindows();
-    verifyZeroInteractions(hierarchy);
+    verifyNoInteractions(hierarchy);
   }
 }

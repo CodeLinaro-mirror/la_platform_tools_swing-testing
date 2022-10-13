@@ -18,7 +18,7 @@ import static org.fest.assertions.Assertions.assertThat;
 import static org.fest.swing.core.TestRobots.newRobotMock;
 import static org.fest.swing.util.Platform.controlOrCommandKey;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import org.fest.swing.core.Robot;
 import org.junit.Before;
@@ -43,7 +43,7 @@ public class MultipleSelectionTemplate_multiSelect_Test {
     template = new MultipleSelection(robot, 1);
     template.multiSelect();
     assertThat(template.timesSelected).isEqualTo(1);
-    verifyZeroInteractions(robot);
+    verifyNoInteractions(robot);
   }
 
   @Test
