@@ -6,6 +6,7 @@ iml_module(
     srcs = ["src/main/java"],
     iml_files = ["fest-swing.iml"],
     javacopts = ["-XepAllErrorsAsWarnings"],
+    lint_baseline = "lint_baseline.xml",
     visibility = ["//visibility:public"],
     exports = ["//tools/swing-testing/fest-swing/lib:fest-reflect-2.0-SNAPSHOT"],
     # do not sort: must match IML order
