@@ -11,7 +11,8 @@ iml_module(
     exports = ["//tools/swing-testing/fest-swing/lib:fest-reflect-2.0-SNAPSHOT"],
     # do not sort: must match IML order
     deps = [
-        "//prebuilts/studio/intellij-sdk:studio-sdk",
+        "@intellij//:intellij-sdk",
+        "@intellij//:com.intellij.java",
         "//tools/swing-testing/fest-swing/lib:fest-reflect-2.0-SNAPSHOT",
         "//tools/swing-testing/fest-swing/lib:fest",
         "//tools/adt/idea/.idea/libraries:mockito[test]",
