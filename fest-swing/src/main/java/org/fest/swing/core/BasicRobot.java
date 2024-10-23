@@ -49,7 +49,6 @@ import static org.fest.util.Lists.newArrayList;
 import static org.fest.util.Preconditions.checkNotNull;
 import static org.fest.util.Strings.concat;
 
-import java.applet.Applet;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -66,12 +65,10 @@ import java.util.List;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
 import javax.swing.KeyStroke;
-import javax.swing.text.DefaultEditorKit;
 
 import org.fest.swing.annotation.RunsInCurrentThread;
 import org.fest.swing.annotation.RunsInEDT;
@@ -245,27 +242,9 @@ public class BasicRobot implements Robot {
   @Override
   public void close(@NotNull Window w) {
     WindowEvent event = new WindowEvent(w, WINDOW_CLOSING);
-    // If the window contains an applet, send the event on the applet's queue instead to ensure a shutdown from the
-    // applet's context (assists AppletViewer cleanup).
-    Component applet = findAppletDescendent(w);
-    EventQueue eventQueue = windowMonitor.eventQueueFor(applet != null ? applet : w);
+    EventQueue eventQueue = windowMonitor.eventQueueFor(w);
     checkNotNull(eventQueue).postEvent(event);
     waitForIdle();
-  }
-
-  /**
-   * Returns the {@code Applet} descendant of the given AWT {@code Container}, if any.
-   * 
-   * @param c the given {@code Container}.
-   * @return the {@code Applet} descendant of the given AWT {@code Container}, or {@code null} if none is found.
-   */
-  @RunsInEDT
-  private @Nullable Applet findAppletDescendent(@NotNull Container c) {
-    List<Component> found = newArrayList(finder.findAll(c, new TypeMatcher(Applet.class)));
-    if (found.size() == 1) {
-      return (Applet) found.get(0);
-    }
-    return null;
   }
 
   /** {@inheritDoc} */

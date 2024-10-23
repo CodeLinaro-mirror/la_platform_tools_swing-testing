@@ -204,16 +204,6 @@ public class AWT {
   }
 
   /**
-   * Returns {@code true} if the given component is an Applet viewer.
-   * 
-   * @param c the component to check.
-   * @return {@code true} if the given component is an Applet viewer, {@code false} otherwise.
-   */
-  public static boolean isAppletViewer(@Nullable Component c) {
-    return c != null && "sun.applet.AppletViewer".equals(c.getClass().getName());
-  }
-
-  /**
    * Returns whether the given component is the default Swing hidden frame.
    * 
    * @param c the component to check.

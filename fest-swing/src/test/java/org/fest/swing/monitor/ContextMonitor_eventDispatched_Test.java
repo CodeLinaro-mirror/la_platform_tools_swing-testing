@@ -29,7 +29,6 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-import java.applet.Applet;
 import java.awt.EventQueue;
 import java.awt.FileDialog;
 import java.awt.Window;
@@ -113,15 +112,6 @@ public class ContextMonitor_eventDispatched_Test extends EDTSafeTestCase {
     monitor.eventDispatched(new ComponentEvent(window, WINDOW_CLOSED));
     verify(context).removeContextFor(window);
     verify(windows).markAsClosed(window);
-  }
-
-  @Test
-  public void shouldProcessEventWithIdEqualToWindowClosedAndWithNotRootWindow() {
-    final Applet applet = new Applet();
-    window.add(applet);
-    when(context.storedQueueFor(applet)).thenReturn(applet.getToolkit().getSystemEventQueue());
-    monitor.eventDispatched(new ComponentEvent(applet, WINDOW_CLOSED));
-    verifyNoMoreInteractions(windows);
   }
 
   @Test

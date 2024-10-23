@@ -25,7 +25,6 @@ import static java.awt.event.WindowEvent.WINDOW_OPENED;
 import static org.fest.swing.listener.WeakEventListener.attachAsWeakEventListener;
 import static org.fest.swing.query.ComponentParentQuery.parentOf;
 
-import java.applet.Applet;
 import java.awt.AWTEvent;
 import java.awt.Component;
 import java.awt.FileDialog;
@@ -70,7 +69,7 @@ final class ContextMonitor implements AWTEventListener {
     // beyond OPENED in order to catch windows that have already opened by the time we start listening but which are not
     // in the Frame.getFrames list (i.e. they are on a different context). Specifically watch for COMPONENT_SHOWN on
     // applets, since we may not get frame events for them.
-    if (!(component instanceof Applet) && !(component instanceof Window)) {
+    if (!(component instanceof Window)) {
       return;
     }
     processEvent(event);
