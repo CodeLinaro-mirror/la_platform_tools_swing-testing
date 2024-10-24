@@ -14,7 +14,6 @@
  */
 package org.fest.swing.hierarchy;
 
-import static org.fest.swing.awt.AWT.isAppletViewer;
 import static org.fest.swing.awt.AWT.isSharedInvisibleFrame;
 import static org.fest.util.Lists.newArrayList;
 
@@ -128,9 +127,6 @@ public class ExistingHierarchy implements ComponentHierarchy {
   @Override
   @RunsInCurrentThread
   public void dispose(@NotNull Window w) {
-    if (isAppletViewer(w)) {
-      return;
-    }
     for (Window owned : w.getOwnedWindows()) {
       if (owned != null) {
         dispose(owned);
