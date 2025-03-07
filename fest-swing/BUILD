@@ -15,8 +15,8 @@ iml_module(
         "@intellij//:com.intellij.java",
         "//tools/swing-testing/fest-swing/lib:fest-reflect-2.0-SNAPSHOT",
         "//tools/swing-testing/fest-swing/lib:fest",
+        "//tools/swing-testing/fest-swing/lib:jcip-annotations-1.0-1",
         "//tools/adt/idea/.idea/libraries:mockito[test]",
         "//tools/swing-testing/fest-swing/lib:MultithreadedTC-1.01[test]",
-        "//tools/swing-testing/fest-swing/lib:jcip-annotations-1.0-1",
     ],
 )
