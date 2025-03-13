@@ -19,6 +19,8 @@ import static javax.swing.SwingUtilities.isEventDispatchThread;
 import static org.fest.swing.exception.UnexpectedException.unexpected;
 import static org.fest.util.Throwables.appendStackTraceInCurentThreadToThrowable;
 
+import com.intellij.openapi.application.ApplicationManager;
+import com.intellij.openapi.application.ModalityState;
 import java.util.concurrent.CountDownLatch;
 
 import net.jcip.annotations.GuardedBy;
@@ -117,7 +119,7 @@ public class GuiActionRunner {
     }
     final CountDownLatch latch = new CountDownLatch(1);
     action.executionNotification(latch);
-    invokeLater(action);
+    ApplicationManager.getApplication().invokeLater(action, ModalityState.any());
     try {
       latch.await();
     } catch (InterruptedException e) {
